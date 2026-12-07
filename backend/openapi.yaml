@@ -100,6 +100,296 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/analytics/activity:
+    get:
+      operationId: analytics_activity_retrieve
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: currency
+        schema:
+          enum:
+          - EUR
+          - AOA
+          type: string
+          minLength: 1
+        description: |-
+          * `EUR` - Euro
+          * `AOA` - Kwanza
+      - in: query
+        name: end
+        schema:
+          type: string
+          format: date
+        description: Included
+        required: true
+      - in: query
+        name: start
+        schema:
+          type: string
+          format: date
+        required: true
+      - in: query
+        name: status
+        schema:
+          enum:
+          - pending
+          - awaiting_payment
+          - confirmed
+          - checked_in
+          - checked_out
+          - cancelled
+          - no_show
+          type: string
+          minLength: 1
+        description: |-
+          * `pending` - Pending
+          * `awaiting_payment` - Awaiting Payment
+          * `confirmed` - Confirmed
+          * `checked_in` - Checked In
+          * `checked_out` - Checked Out
+          * `cancelled` - Cancelled
+          * `no_show` - No Show
+      tags:
+      - analytics
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Activity'
+          description: ''
+  /api/v1/analytics/export:
+    get:
+      operationId: analytics_export_retrieve
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: currency
+        schema:
+          enum:
+          - EUR
+          - AOA
+          type: string
+          minLength: 1
+        description: |-
+          * `EUR` - Euro
+          * `AOA` - Kwanza
+      - in: query
+        name: end
+        schema:
+          type: string
+          format: date
+        description: Included
+        required: true
+      - in: query
+        name: report
+        schema:
+          enum:
+          - charges
+          - payments
+          - reservations
+          type: string
+          minLength: 1
+        description: |-
+          * `charges` - charges
+          * `payments` - payments
+          * `reservations` - reservations
+        required: true
+      - in: query
+        name: start
+        schema:
+          type: string
+          format: date
+        required: true
+      - in: query
+        name: status
+        schema:
+          enum:
+          - pending
+          - awaiting_payment
+          - confirmed
+          - checked_in
+          - checked_out
+          - cancelled
+          - no_show
+          type: string
+          minLength: 1
+        description: |-
+          * `pending` - Pending
+          * `awaiting_payment` - Awaiting Payment
+          * `confirmed` - Confirmed
+          * `checked_in` - Checked In
+          * `checked_out` - Checked Out
+          * `cancelled` - Cancelled
+          * `no_show` - No Show
+      tags:
+      - analytics
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            text/csv:
+              schema:
+                type: string
+          description: ''
+  /api/v1/analytics/financial:
+    get:
+      operationId: analytics_financial_list
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: currency
+        schema:
+          enum:
+          - EUR
+          - AOA
+          type: string
+          minLength: 1
+        description: |-
+          * `EUR` - Euro
+          * `AOA` - Kwanza
+      - in: query
+        name: end
+        schema:
+          type: string
+          format: date
+        description: Included
+        required: true
+      - in: query
+        name: start
+        schema:
+          type: string
+          format: date
+        required: true
+      - in: query
+        name: status
+        schema:
+          enum:
+          - pending
+          - awaiting_payment
+          - confirmed
+          - checked_in
+          - checked_out
+          - cancelled
+          - no_show
+          type: string
+          minLength: 1
+        description: |-
+          * `pending` - Pending
+          * `awaiting_payment` - Awaiting Payment
+          * `confirmed` - Confirmed
+          * `checked_in` - Checked In
+          * `checked_out` - Checked Out
+          * `cancelled` - Cancelled
+          * `no_show` - No Show
+      tags:
+      - analytics
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Financial'
+          description: ''
+  /api/v1/analytics/operations:
+    get:
+      operationId: analytics_operations_retrieve
+      tags:
+      - analytics
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TodayFigures'
+          description: ''
+  /api/v1/analytics/performance:
+    get:
+      operationId: analytics_performance_retrieve
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: currency
+        schema:
+          enum:
+          - EUR
+          - AOA
+          type: string
+          minLength: 1
+        description: |-
+          * `EUR` - Euro
+          * `AOA` - Kwanza
+      - in: query
+        name: end
+        schema:
+          type: string
+          format: date
+        description: Included
+        required: true
+      - in: query
+        name: start
+        schema:
+          type: string
+          format: date
+        required: true
+      - in: query
+        name: status
+        schema:
+          enum:
+          - pending
+          - awaiting_payment
+          - confirmed
+          - checked_in
+          - checked_out
+          - cancelled
+          - no_show
+          type: string
+          minLength: 1
+        description: |-
+          * `pending` - Pending
+          * `awaiting_payment` - Awaiting Payment
+          * `confirmed` - Confirmed
+          * `checked_in` - Checked In
+          * `checked_out` - Checked Out
+          * `cancelled` - Cancelled
+          * `no_show` - No Show
+      tags:
+      - analytics
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Performance'
+          description: ''
   /api/v1/audit-logs:
     get:
       operationId: audit_logs_list
@@ -1353,6 +1643,28 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Revealed'
+          description: ''
+  /api/v1/health/jobs:
+    get:
+      operationId: health_jobs_retrieve
+      description: 'For uptime monitoring: 503 when emails and other background work
+        are not getting done.'
+      tags:
+      - health
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
           description: ''
   /api/v1/health/live:
     get:
@@ -4561,6 +4873,35 @@ paths:
           description: No response body
 components:
   schemas:
+    Activity:
+      type: object
+      properties:
+        arrivals:
+          type: integer
+        departures:
+          type: integer
+        no_shows:
+          type: integer
+        tasks:
+          type: array
+          items:
+            $ref: '#/components/schemas/TaskCount'
+        maintenance_opened:
+          type: integer
+        maintenance_resolved:
+          type: integer
+        maintenance_open:
+          type: array
+          items:
+            $ref: '#/components/schemas/PriorityCount'
+      required:
+      - arrivals
+      - departures
+      - maintenance_open
+      - maintenance_opened
+      - maintenance_resolved
+      - no_shows
+      - tasks
     AdapterEnum:
       enum:
       - manual
@@ -5179,6 +5520,23 @@ components:
       - max_occupancy
       - name
       - slug
+    CategoryRevenue:
+      type: object
+      properties:
+        category:
+          type: string
+          format: uuid
+          nullable: true
+        name:
+          type: object
+          additionalProperties:
+            type: string
+        room_revenue:
+          type: string
+      required:
+      - category
+      - name
+      - room_revenue
     ChargeRequestRequest:
       type: object
       properties:
@@ -5904,6 +6262,56 @@ components:
           $ref: '#/components/schemas/OutcomeEnum'
       required:
       - outcome
+    Financial:
+      type: object
+      properties:
+        currency:
+          type: string
+        revenue:
+          $ref: '#/components/schemas/Revenue'
+        tax:
+          type: string
+        tourist_tax:
+          type: string
+        charged:
+          type: string
+        received:
+          type: string
+        received_by_method:
+          type: array
+          items:
+            $ref: '#/components/schemas/MethodTotal'
+        refunded:
+          type: string
+        net_received:
+          type: string
+        owed:
+          $ref: '#/components/schemas/Owed'
+        by_category:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryRevenue'
+        today:
+          type: string
+        month:
+          type: string
+        year:
+          type: string
+      required:
+      - by_category
+      - charged
+      - currency
+      - month
+      - net_received
+      - owed
+      - received
+      - received_by_method
+      - refunded
+      - revenue
+      - tax
+      - today
+      - tourist_tax
+      - year
     FiscalProvider:
       type: object
       properties:
@@ -6744,6 +7152,16 @@ components:
       - id
       - name
       - status
+    MethodTotal:
+      type: object
+      properties:
+        method:
+          type: string
+        amount:
+          type: string
+      required:
+      - amount
+      - method
     ModeEnum:
       enum:
       - sandbox
@@ -6962,6 +7380,25 @@ components:
         * `failed` - failed
         * `processing` - processing
         * `expired` - expired
+    Owed:
+      type: object
+      properties:
+        departed:
+          type: string
+        in_house:
+          type: string
+        upcoming:
+          type: string
+        credit:
+          type: string
+        total:
+          type: string
+      required:
+      - credit
+      - departed
+      - in_house
+      - total
+      - upcoming
     PaginatedAuditLogList:
       type: object
       required:
@@ -7950,6 +8387,47 @@ components:
         * `percent` - percent
         * `nights` - nights
         * `fixed` - fixed
+    Performance:
+      type: object
+      properties:
+        available_nights:
+          type: integer
+        sold_nights:
+          type: integer
+        occupancy:
+          type: string
+          nullable: true
+        average_stay:
+          type: string
+          nullable: true
+        bookings:
+          type: integer
+        cancelled:
+          type: integer
+        no_show:
+          type: integer
+        cancellation_rate:
+          type: string
+          nullable: true
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/Source'
+        currencies:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoomRevenue'
+      required:
+      - available_nights
+      - average_stay
+      - bookings
+      - cancellation_rate
+      - cancelled
+      - currencies
+      - no_show
+      - occupancy
+      - sold_nights
+      - sources
     PermissionsEnum:
       enum:
       - accounts.manage
@@ -8108,6 +8586,16 @@ components:
         * `per_person` - Per Person
         * `per_person_night` - Per Person Night
         * `per_unit` - Per Unit
+    PriorityCount:
+      type: object
+      properties:
+        priority:
+          type: string
+        count:
+          type: integer
+      required:
+      - count
+      - priority
     ProgressRequest:
       type: object
       properties:
@@ -9441,6 +9929,25 @@ components:
           type: string
       required:
       - number
+    Revenue:
+      type: object
+      properties:
+        room:
+          type: string
+        service:
+          type: string
+        penalty:
+          type: string
+        adjustment:
+          type: string
+        total:
+          type: string
+      required:
+      - adjustment
+      - penalty
+      - room
+      - service
+      - total
     Role:
       type: object
       properties:
@@ -9674,6 +10181,27 @@ components:
       - check_in
       - check_out
       - rate_plan
+    RoomRevenue:
+      type: object
+      properties:
+        currency:
+          type: string
+        room_revenue:
+          type: string
+        nights:
+          type: integer
+        adr:
+          type: string
+          nullable: true
+        revpar:
+          type: string
+          nullable: true
+      required:
+      - adr
+      - currency
+      - nights
+      - revpar
+      - room_revenue
     ScheduleRequest:
       type: object
       properties:
@@ -9957,6 +10485,16 @@ components:
           type: boolean
       required:
       - image
+    Source:
+      type: object
+      properties:
+        source:
+          type: string
+        bookings:
+          type: integer
+      required:
+      - bookings
+      - source
     SourceEnum:
       enum:
       - website
@@ -10102,6 +10640,19 @@ components:
       - id
       - room
       - room_number
+      - type
+    TaskCount:
+      type: object
+      properties:
+        type:
+          type: string
+        status:
+          type: string
+        count:
+          type: integer
+      required:
+      - count
+      - status
       - type
     TaskCreateRequest:
       type: object
@@ -10402,6 +10953,45 @@ components:
       - date
       - departures
       - in_house
+    TodayFigures:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        rooms:
+          type: integer
+        occupied:
+          type: integer
+        available:
+          type: integer
+        out_of_order:
+          type: integer
+        arrivals_expected:
+          type: integer
+        arrivals_done:
+          type: integer
+        departures_expected:
+          type: integer
+        departures_done:
+          type: integer
+        pending_reservations:
+          type: integer
+        occupancy:
+          type: string
+          nullable: true
+      required:
+      - arrivals_done
+      - arrivals_expected
+      - available
+      - date
+      - departures_done
+      - departures_expected
+      - occupancy
+      - occupied
+      - out_of_order
+      - pending_reservations
+      - rooms
     TouristRule:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.

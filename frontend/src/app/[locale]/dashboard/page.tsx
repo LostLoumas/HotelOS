@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { RevenueFigures, TodayFigures } from "@/components/overview-figures";
 import { Card, PageTitle } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
@@ -39,7 +40,13 @@ export default function OverviewPage() {
         </Card>
       ) : (
         hotel && (
-          <>
+          <div className="flex flex-col gap-6">
+            {can("analytics.operations") && (
+              <>
+                <TodayFigures />
+                {can("analytics.financial") && <RevenueFigures />}
+              </>
+            )}
             <Card title={hotel.name}>
               <dl className="grid gap-4 text-sm sm:grid-cols-4">
                 {[
@@ -55,7 +62,7 @@ export default function OverviewPage() {
                 ))}
               </dl>
             </Card>
-          </>
+          </div>
         )
       )}
     </>

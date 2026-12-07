@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 
 from django.db.models import Q
 
+from apps.core.csvfile import safe_cell
 from apps.guests.models import Guest
 
 from .models import RoomGuest
@@ -47,12 +48,6 @@ def _names(guest: Guest) -> tuple[str, str]:
     return surname, given
 
 
-def _cell(value) -> str:
-    """Spreadsheets must not read a guest's text as a formula."""
-    text = "" if value is None else str(value)
-    return f"'{text}" if text.startswith(("=", "+", "-", "@", "\t", "\r")) else text
-
-
 def rows(hotel, start: date, end: date) -> list[dict]:
     zone = ZoneInfo(hotel.timezone or "UTC")
     period = (start, end)
@@ -85,5 +80,5 @@ def rows(hotel, start: date, end: date) -> list[dict]:
             departure,
             " ".join(missing(guest)),
         ]
-        result.append({key: _cell(v) for key, v in zip(COLUMNS, values, strict=True)})
+        result.append({key: safe_cell(v) for key, v in zip(COLUMNS, values, strict=True)})
     return result

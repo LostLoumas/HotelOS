@@ -23,6 +23,7 @@ const NAV = [
     permission: "payments.view payments.configure invoices.configure",
   },
   { href: "/dashboard/invoices", key: "invoices", permission: "invoices.view" },
+  { href: "/dashboard/reports", key: "reports", permission: "analytics.operations" },
   { href: "/dashboard/rooms", key: "rooms", permission: "rooms.view" },
   { href: "/dashboard/rates", key: "rates", permission: "rates.view" },
   { href: "/dashboard/taxes", key: "taxes", permission: "tax.view" },

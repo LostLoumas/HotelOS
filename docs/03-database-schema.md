@@ -89,7 +89,6 @@ a child or tourist-tax rule needs it.
 | `reservation_room_guest` | reservation_room_id, guest_id, is_primary | one primary per room |
 | `status_history` | reservation_id, reservation_room_id, from_status, to_status, actor_id, reason | append-only |
 | `reservation_note` | reservation_id, author_id, body, pinned | internal only |
-| `stay_night` (Phase 6) | reservation_room_id, date, category_id, net_room_revenue money, state | unique (reservation_room_id, date) |
 
 ## 3.7 taxation
 

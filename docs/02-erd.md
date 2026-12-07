@@ -37,7 +37,6 @@ erDiagram
   RESERVATION_ROOM ||--o{ ROOM_ALLOCATION : occupies
   RESERVATION_ROOM }o--o{ GUEST : "occupied by"
   RESERVATION_ROOM ||--o{ PRICE_SNAPSHOT : priced_by
-  RESERVATION_ROOM ||--o{ STAY_NIGHT : yields
   QUOTE ||--o| RESERVATION : converts_to
   HOLD ||--|{ ROOM_ALLOCATION : reserves
   HOLD ||--o| RESERVATION : becomes

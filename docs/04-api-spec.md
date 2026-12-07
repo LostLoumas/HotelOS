@@ -150,16 +150,17 @@ reservation. Search, quotes, holds and bookings answer `booking_closed` until th
 | `POST /maintenance/requests/{id}/comments` | `maintenance.report` | Notes |
 | `POST, DELETE /maintenance/requests/{id}/block` | `maintenance.block` | Block dates (refused if stays cannot be moved), or release |
 | `GET /analytics/operations` | `analytics.operations` | Today's figures |
+| `GET /analytics/activity` | `analytics.operations` | Arrivals, departures, cleaning and maintenance in a period |
 | `GET /analytics/financial` | `analytics.financial` | Revenue, payments, balances, refunds; per currency |
 | `GET /analytics/performance` | `analytics.operations` | Occupancy, length of stay, cancellations, sources; ADR and RevPAR need `analytics.financial` |
-| `POST /reports`, `GET /reports/{id}` | `reports.export` | Asynchronous export |
+| `GET /analytics/export?report=charges\|payments\|reservations` | `reports.export` | CSV of the underlying rows, without guest names; audited |
 | `GET /audit-logs` | `audit.view` | Search |
 
-Analytics endpoints accept `from`, `to`, `currency`, `category`, `status`. Money totals are returned
-per currency. A converted total is returned only when the request names a target currency and a rate,
-and the response repeats the rate and its timestamp.
+Period endpoints need `start` and `end` (up to a year) and accept `currency`, `category`, `status`.
+Money totals are returned per currency. Nothing is converted.
 
 ## 4.10 Language and platform
 
 `GET /public/i18n/locales` lists enabled locales. Interface strings live in the frontend; translated
-content is returned in the requested locale. `GET /health/live` and `/health/ready` are public.
+content is returned in the requested locale. `GET /health/live`, `/health/ready` and
+`/health/jobs` (503 when background work is stuck) are public.

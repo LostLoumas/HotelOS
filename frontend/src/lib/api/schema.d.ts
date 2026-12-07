@@ -36,6 +36,86 @@ export interface paths {
         patch: operations["amenities_partial_update"];
         trace?: never;
     };
+    "/api/v1/analytics/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["analytics_activity_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["analytics_export_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/financial": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["analytics_financial_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/operations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["analytics_operations_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/performance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["analytics_performance_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/audit-logs": {
         parameters: {
             query?: never;
@@ -757,6 +837,23 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["guests_documents_reveal_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/health/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description For uptime monitoring: 503 when emails and other background work are not getting done. */
+        get: operations["health_jobs_retrieve"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2413,6 +2510,15 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        Activity: {
+            arrivals: number;
+            departures: number;
+            no_shows: number;
+            tasks: components["schemas"]["TaskCount"][];
+            maintenance_opened: number;
+            maintenance_resolved: number;
+            maintenance_open: components["schemas"]["PriorityCount"][];
+        };
         /**
          * @description * `manual` - Recorded by hand
          *     * `fake` - Test only
@@ -2657,6 +2763,14 @@ export interface components {
             sort_order?: number;
             is_published?: boolean;
             amenities?: string[];
+        };
+        CategoryRevenue: {
+            /** Format: uuid */
+            category: string | null;
+            name: {
+                [key: string]: string;
+            };
+            room_revenue: string;
         };
         ChargeRequestRequest: {
             /** Format: uuid */
@@ -2964,6 +3078,22 @@ export interface components {
         };
         FakeOutcomeRequest: {
             outcome: components["schemas"]["OutcomeEnum"];
+        };
+        Financial: {
+            currency: string;
+            revenue: components["schemas"]["Revenue"];
+            tax: string;
+            tourist_tax: string;
+            charged: string;
+            received: string;
+            received_by_method: components["schemas"]["MethodTotal"][];
+            refunded: string;
+            net_received: string;
+            owed: components["schemas"]["Owed"];
+            by_category: components["schemas"]["CategoryRevenue"][];
+            today: string;
+            month: string;
+            year: string;
         };
         FiscalProvider: {
             adapter: string;
@@ -3309,6 +3439,10 @@ export interface components {
             default_currency: string;
             configured: boolean;
         };
+        MethodTotal: {
+            method: string;
+            amount: string;
+        };
         /**
          * @description * `sandbox` - sandbox
          *     * `live` - live
@@ -3405,6 +3539,13 @@ export interface components {
          * @enum {string}
          */
         OutcomeEnum: "paid" | "failed" | "processing" | "expired";
+        Owed: {
+            departed: string;
+            in_house: string;
+            upcoming: string;
+            credit: string;
+            total: string;
+        };
         PaginatedAuditLogList: {
             /**
              * Format: uri
@@ -3922,6 +4063,18 @@ export interface components {
          * @enum {string}
          */
         PenaltyTypeEnum: "percent" | "nights" | "fixed";
+        Performance: {
+            available_nights: number;
+            sold_nights: number;
+            occupancy: string | null;
+            average_stay: string | null;
+            bookings: number;
+            cancelled: number;
+            no_show: number;
+            cancellation_rate: string | null;
+            sources: components["schemas"]["Source"][];
+            currencies: components["schemas"]["RoomRevenue"][];
+        };
         /**
          * @description * `accounts.manage` - accounts.manage
          *     * `analytics.financial` - analytics.financial
@@ -4005,6 +4158,10 @@ export interface components {
          * @enum {string}
          */
         PriceBasisEnum: "per_stay" | "per_night" | "per_person" | "per_person_night" | "per_unit";
+        PriorityCount: {
+            priority: string;
+            count: number;
+        };
         ProgressRequest: {
             status: components["schemas"]["ProgressStatusEnum"];
             note?: string;
@@ -4514,6 +4671,13 @@ export interface components {
         Revealed: {
             number: string;
         };
+        Revenue: {
+            room: string;
+            service: string;
+            penalty: string;
+            adjustment: string;
+            total: string;
+        };
         Role: {
             /** Format: uuid */
             readonly id: string;
@@ -4600,6 +4764,13 @@ export interface components {
             children_ages?: number[];
             services?: components["schemas"]["ServiceSelectionRequest"][];
             tourist_exempt?: number;
+        };
+        RoomRevenue: {
+            currency: string;
+            room_revenue: string;
+            nights: number;
+            adr: string | null;
+            revpar: string | null;
         };
         ScheduleRequest: {
             /** Format: date */
@@ -4734,6 +4905,10 @@ export interface components {
             image: string;
             is_hero?: boolean;
         };
+        Source: {
+            source: string;
+            bookings: number;
+        };
         /**
          * @description * `website` - Website
          *     * `walk_in` - Walk In
@@ -4800,6 +4975,11 @@ export interface components {
             assignee_name: string;
             notes?: string;
             events: components["schemas"]["Event"][];
+        };
+        TaskCount: {
+            type: string;
+            status: string;
+            count: number;
         };
         TaskCreateRequest: {
             /** Format: uuid */
@@ -4943,6 +5123,20 @@ export interface components {
             arrivals: components["schemas"]["DeskStay"][];
             departures: components["schemas"]["DeskStay"][];
             in_house: components["schemas"]["DeskStay"][];
+        };
+        TodayFigures: {
+            /** Format: date */
+            date: string;
+            rooms: number;
+            occupied: number;
+            available: number;
+            out_of_order: number;
+            arrivals_expected: number;
+            arrivals_done: number;
+            departures_expected: number;
+            departures_done: number;
+            pending_reservations: number;
+            occupancy: string | null;
         };
         /** @description Relations can only point at records of the signed-in user's hotel. */
         TouristRule: {
@@ -5117,6 +5311,187 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Amenity"];
+                };
+            };
+        };
+    };
+    analytics_activity_retrieve: {
+        parameters: {
+            query: {
+                category?: string;
+                /**
+                 * @description * `EUR` - Euro
+                 *     * `AOA` - Kwanza
+                 */
+                currency?: "EUR" | "AOA";
+                /** @description Included */
+                end: string;
+                start: string;
+                /**
+                 * @description * `pending` - Pending
+                 *     * `awaiting_payment` - Awaiting Payment
+                 *     * `confirmed` - Confirmed
+                 *     * `checked_in` - Checked In
+                 *     * `checked_out` - Checked Out
+                 *     * `cancelled` - Cancelled
+                 *     * `no_show` - No Show
+                 */
+                status?: "pending" | "awaiting_payment" | "confirmed" | "checked_in" | "checked_out" | "cancelled" | "no_show";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Activity"];
+                };
+            };
+        };
+    };
+    analytics_export_retrieve: {
+        parameters: {
+            query: {
+                category?: string;
+                /**
+                 * @description * `EUR` - Euro
+                 *     * `AOA` - Kwanza
+                 */
+                currency?: "EUR" | "AOA";
+                /** @description Included */
+                end: string;
+                /**
+                 * @description * `charges` - charges
+                 *     * `payments` - payments
+                 *     * `reservations` - reservations
+                 */
+                report: "charges" | "payments" | "reservations";
+                start: string;
+                /**
+                 * @description * `pending` - Pending
+                 *     * `awaiting_payment` - Awaiting Payment
+                 *     * `confirmed` - Confirmed
+                 *     * `checked_in` - Checked In
+                 *     * `checked_out` - Checked Out
+                 *     * `cancelled` - Cancelled
+                 *     * `no_show` - No Show
+                 */
+                status?: "pending" | "awaiting_payment" | "confirmed" | "checked_in" | "checked_out" | "cancelled" | "no_show";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+        };
+    };
+    analytics_financial_list: {
+        parameters: {
+            query: {
+                category?: string;
+                /**
+                 * @description * `EUR` - Euro
+                 *     * `AOA` - Kwanza
+                 */
+                currency?: "EUR" | "AOA";
+                /** @description Included */
+                end: string;
+                start: string;
+                /**
+                 * @description * `pending` - Pending
+                 *     * `awaiting_payment` - Awaiting Payment
+                 *     * `confirmed` - Confirmed
+                 *     * `checked_in` - Checked In
+                 *     * `checked_out` - Checked Out
+                 *     * `cancelled` - Cancelled
+                 *     * `no_show` - No Show
+                 */
+                status?: "pending" | "awaiting_payment" | "confirmed" | "checked_in" | "checked_out" | "cancelled" | "no_show";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Financial"][];
+                };
+            };
+        };
+    };
+    analytics_operations_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TodayFigures"];
+                };
+            };
+        };
+    };
+    analytics_performance_retrieve: {
+        parameters: {
+            query: {
+                category?: string;
+                /**
+                 * @description * `EUR` - Euro
+                 *     * `AOA` - Kwanza
+                 */
+                currency?: "EUR" | "AOA";
+                /** @description Included */
+                end: string;
+                start: string;
+                /**
+                 * @description * `pending` - Pending
+                 *     * `awaiting_payment` - Awaiting Payment
+                 *     * `confirmed` - Confirmed
+                 *     * `checked_in` - Checked In
+                 *     * `checked_out` - Checked Out
+                 *     * `cancelled` - Cancelled
+                 *     * `no_show` - No Show
+                 */
+                status?: "pending" | "awaiting_payment" | "confirmed" | "checked_in" | "checked_out" | "cancelled" | "no_show";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Performance"];
                 };
             };
         };
@@ -6402,6 +6777,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Revealed"];
+                };
+            };
+        };
+    };
+    health_jobs_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Health"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Health"];
                 };
             };
         };

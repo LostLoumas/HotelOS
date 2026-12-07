@@ -3,9 +3,10 @@
 Hotel reservation and management system for a hotel in Portugal or Angola.
 
 - Design documents: [docs/](docs/README.md)
-- Current state: **Phases 1 to 5**: rooms, rates, taxes, availability, staff reservations,
+- Staff guide: [English](docs/12-staff-guide.md), [Português](docs/12-staff-guide.pt.md)
+- Current state: **Phases 1 to 7**, not yet deployed: rooms, rates, taxes, availability, staff reservations,
   calendar, maintenance, the public website with online booking, bills, payments, refunds,
-  reconciliation, invoice records, front desk, housekeeping, guest profiles and data requests.
+  reconciliation, invoice records, front desk, housekeeping, guest profiles, data requests and reports.
   The guest-register export is a spreadsheet; nothing is sent to any authority. The Stripe connection has **not been run against a real Stripe
   account**, there is no Multicaixa connection, and HotelOS does not issue fiscal invoices: they come
   from your certified software. See the [phase notes](docs/09-roadmap.md).
@@ -62,6 +63,9 @@ In development, emails (invitations, password links) are printed in the API term
 `celery -A config worker -B`. Set `DJANGO_SETTINGS_MODULE=config.settings.prod` for every production process.
 
 ## Production note
+
+[docs/11-operations.md](docs/11-operations.md) has the Docker Compose setup, backups, monitoring and go-live
+checklist. It has not been run yet. If you deploy another way:
 
 Put a reverse proxy (Caddy, nginx or a load balancer) in front that sends `/api` straight to Django
 and **overwrites** `X-Forwarded-For`, then set `NUM_PROXIES=1`. Without it, rate limits and the

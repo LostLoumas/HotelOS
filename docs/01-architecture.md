@@ -163,7 +163,7 @@ Cancelling a reservation releases only its own allocation, so a maintenance bloc
 | Documents | Private bucket, short-lived signed URLs, every access audited |
 | Audit | Append-only table; a trigger blocks `UPDATE` and `DELETE` |
 | Card data | Hosted fields or redirect only. Card numbers never reach our servers |
-| Backups | Continuous WAL archiving plus nightly dump, encrypted, off-site, with a scheduled restore test |
+| Backups | Nightly encrypted dump with a restore drill ([operations](11-operations.md)). Continuous WAL archiving and automatic off-site copies are not set up |
 
 ## 1.7 Cross-cutting rules
 
@@ -171,4 +171,4 @@ Cancelling a reservation releases only its own allocation, so a maintenance bloc
 - **Time:** timestamps in UTC. Stay dates are plain dates in the hotel's timezone.
 - **Future multi-hotel:** every business table carries `hotel_id` and every query is scoped by it. Version 1 creates one hotel and has no hotel switcher.
 - **Side effects:** events are written to an outbox table in the same transaction as the change, then delivered by Celery. A rolled-back booking never sends an email.
-- **Analytics:** reads from transactional tables and a `stay_night` fact table. No separate warehouse in version 1.
+- **Analytics:** reads the transactional tables directly. No fact table or separate warehouse in version 1.

@@ -394,7 +394,8 @@ class HoldSerializer(serializers.Serializer):
 
 
 class Holds(_Throttled):
-    throttle_scope = "booking"
+    # Tighter than the rest: a hold takes rooms off sale without asking who the visitor is.
+    throttle_scope = "holds"
 
     @extend_schema(request=HoldRequestSerializer, responses={201: HoldSerializer})
     def post(self, request):

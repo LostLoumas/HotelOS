@@ -15,6 +15,7 @@ DOC = Path(__file__).resolve().parents[2] / "docs" / "05-permissions.md"
 PUBLIC = {
     "health/live",
     "health/ready",
+    "health/jobs",
     "schema",
     "public/hotel",
     "public/i18n/locales",

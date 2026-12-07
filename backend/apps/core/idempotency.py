@@ -20,6 +20,8 @@ def run_once(scope: str, key: str, request_data: dict, action: Callable[[], dict
     """
     if not key:
         raise DomainError("idempotency_key_required", "Send an Idempotency-Key header.")
+    if len(key) > IdempotencyRecord._meta.get_field("key").max_length:
+        raise DomainError("idempotency_key_required", "The Idempotency-Key is too long.")
     digest = hashlib.sha256(
         json.dumps(request_data, sort_keys=True, default=str).encode()
     ).hexdigest()

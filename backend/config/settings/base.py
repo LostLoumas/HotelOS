@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "apps.maintenance",
     "apps.housekeeping",
     "apps.privacy",
+    "apps.analytics",
 ]
 
 MIDDLEWARE = [
@@ -111,7 +112,18 @@ CELERY_BEAT_SCHEDULE = {
     "check-payments": {"task": "apps.payments.tasks.check_open", "schedule": 300.0},
     "check-invoices": {"task": "apps.invoicing.tasks.check_unknown", "schedule": 600.0},
     "release-expired": {"task": "apps.availability.tasks.release_expired", "schedule": 60.0},
+    "purge-delivered": {"task": "apps.core.tasks.purge", "schedule": 86400.0},
     "purge-documents": {"task": "apps.privacy.tasks.purge_documents", "schedule": 86400.0},
+}
+
+# Without this, Django only emails errors when DEBUG is off, and nothing reaches the server logs.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"line": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"}},
+    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "line"}},
+    "root": {"handlers": ["console"], "level": env("LOG_LEVEL", "INFO")},
+    "loggers": {"django": {"handlers": ["console"], "level": "INFO", "propagate": False}},
 }
 
 # Public room photos. Under /api so that the web app's proxy serves them in development.
@@ -136,6 +148,7 @@ REST_FRAMEWORK = {
         "public": "120/min",
         "search": "300/min",
         "booking": "60/min",
+        "holds": "30/hour",
         "links": "20/min",
     },
     # Reverse proxies that overwrite or append X-Forwarded-For. 0 ignores the header, which

@@ -64,6 +64,26 @@ Phase 5 notes:
 - An adviser must confirm the period for answering a data request (30 days is assumed) and what each
   country's guest register requires.
 
+Phase 6 notes:
+
+- Figures are calculated from the bills and bookings when asked; there is no `stay_night` table.
+- **Revenue** is charges without tax, dated by the night or day of service. Tourist tax is shown apart
+  and is not revenue. A correction is dated like the charge it reverses, so a past period can change.
+- **Occupancy** is nights sold (including confirmed future bookings) over rooms times nights, less
+  maintenance blocks. Rooms added or removed later change past percentages, and "out of service"
+  is only known from today on.
+- **Balances** are as of now. Payments and balances of a group booking cannot be split by room type.
+- Exports are CSV, made when requested. There is no PDF, scheduled report or currency conversion.
+- There is no audit-log screen yet; the audit log can be read through the API.
+
+Phase 7 notes:
+
+- **Not yet met:** the restore drill and the production stack run only in CI, which has not run.
+  The go-live checklist in [11-operations.md](11-operations.md) is open.
+- One server with Docker Compose. No hosting provider is chosen and nothing is deployed.
+- Nightly backups only; no continuous archiving and no automatic off-site copy.
+- The security review was a code review, not a penetration test.
+
 Security controls are built in from Phase 1. Phase 7 reviews them rather than adding them.
 
 ## Phase 1 work breakdown

@@ -17,6 +17,7 @@ dependencies = [
     "tzdata",
     "pillow>=11",
     "stripe>=12",
+    "gunicorn>=23",
 ]
 
 [dependency-groups]
@@ -52,6 +53,7 @@ root_package = "apps"
 name = "Modules only depend downwards"
 type = "layers"
 layers = [
+    "apps.analytics",
     "apps.privacy",
     "apps.housekeeping",
     "apps.maintenance",
