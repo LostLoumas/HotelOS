@@ -1,6 +1,6 @@
 # HotelOS design pack
 
-Status: approved. **Phase 1 is built**; later phases are not.
+Status: approved. **Phases 1 and 2 are built**; later phases are not.
 
 | # | Deliverable |
 |---|---|

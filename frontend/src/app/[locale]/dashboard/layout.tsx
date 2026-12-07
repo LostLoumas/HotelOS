@@ -11,6 +11,12 @@ import { SessionContext, type Me } from "@/lib/session";
 
 const NAV = [
   { href: "/dashboard", key: "overview", permission: null },
+  { href: "/dashboard/calendar", key: "calendar", permission: "reservations.view" },
+  { href: "/dashboard/reservations", key: "reservations", permission: "reservations.view" },
+  { href: "/dashboard/rooms", key: "rooms", permission: "rooms.view" },
+  { href: "/dashboard/rates", key: "rates", permission: "rates.view" },
+  { href: "/dashboard/taxes", key: "taxes", permission: "tax.view" },
+  { href: "/dashboard/maintenance", key: "maintenance", permission: "maintenance.report" },
   { href: "/dashboard/users", key: "users", permission: "accounts.manage" },
   { href: "/dashboard/settings", key: "settings", permission: "hotel.view" },
   { href: "/dashboard/security", key: "security", permission: null },
@@ -68,7 +74,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
     <SessionContext.Provider value={{ me, reload }}>
       <div className="min-h-dvh md:grid md:grid-cols-[14rem_1fr]">
-        <aside className="flex flex-col gap-4 bg-ink p-4 text-paper md:sticky md:top-0 md:h-dvh">
+        <aside className="flex flex-col gap-4 bg-ink p-4 text-paper md:sticky md:top-0 md:h-dvh md:overflow-y-auto">
           <div>
             <p className="font-display text-xl">{me.hotel?.name || "HotelOS"}</p>
             <p className="text-xs text-paper/60">{me.full_name}</p>
@@ -78,7 +84,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
+                aria-current={
+                  pathname === item.href ||
+                  (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`))
+                    ? "page"
+                    : undefined
+                }
                 className="rounded-md px-3 py-2 text-sm text-paper/75 hover:bg-paper/10 aria-[current=page]:bg-paper/15 aria-[current=page]:text-paper"
               >
                 {t(item.key)}

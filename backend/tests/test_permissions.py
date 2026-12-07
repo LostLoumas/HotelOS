@@ -32,7 +32,7 @@ def endpoints(patterns=None, prefix=""):
         route = prefix + str(pattern.pattern)
         if hasattr(pattern, "url_patterns"):
             yield from endpoints(pattern.url_patterns, route)
-        else:
+        elif route.startswith("api/v1/"):  # media files are served outside the API
             yield route.removeprefix("api/v1/"), pattern.callback.view_class
 
 
@@ -41,7 +41,9 @@ PROTECTED = [
     for route, view in endpoints()
     if route not in PUBLIC
     for method in METHODS
-    if hasattr(view, method) and method.upper() in getattr(view, "required_permissions", {})
+    if method in view.http_method_names
+    and hasattr(view, method)
+    and method.upper() in getattr(view, "required_permissions", {})
 ]
 
 
@@ -63,7 +65,7 @@ def test_every_endpoint_declares_its_access():
         assert view.permission_classes != [AllowAny], f"{route} is public but not listed"
         declared = getattr(view, "required_permissions", {})
         for method in METHODS:
-            if hasattr(view, method):
+            if hasattr(view, method) and method in view.http_method_names:
                 assert method.upper() in declared, f"{method.upper()} {route} declares nothing"
         for code in declared.values():
             assert code == SIGNED_IN or code in catalog.MATRIX, f"{route}: unknown {code}"

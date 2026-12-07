@@ -17,6 +17,10 @@ Two changes from the brief's ordering:
 - The tax engine moves from Phase 4 to Phase 2, because prices cannot be correct without it.
 - Folio charges are created in Phase 2; payments against them arrive in Phase 4.
 
+Phase 2 notes: check-in and check-out arrive with the front desk (Phase 5), guest identity documents
+with the GDPR tools (Phase 5), and public booking endpoints with the website (Phase 3). Holds exist in
+the availability engine but have no public endpoint yet.
+
 Security controls are built in from Phase 1. Phase 7 reviews them rather than adding them.
 
 ## Phase 1 work breakdown

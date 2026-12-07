@@ -55,7 +55,6 @@ export default function OverviewPage() {
                 ))}
               </dl>
             </Card>
-            <p className="mt-4 text-sm text-muted">{t("next")}</p>
           </>
         )
       )}

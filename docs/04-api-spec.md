@@ -16,6 +16,8 @@ frontend client is generated from it.
 In the tables, **Access** is a permission code from [05-permissions.md](05-permissions.md),
 `public`, `auth` (any signed-in user) or `booking` (signed booking link or the owning guest account).
 
+Configuration lists (rooms, rates, tax, services) are returned whole rather than paginated.
+
 ## 4.2 Authentication and users
 
 | Method and path | Access | Purpose |
@@ -51,9 +53,9 @@ In the tables, **Access** is a permission code from [05-permissions.md](05-permi
 | `GET /public/room-categories`, `/public/room-categories/{slug}` | public | Listings and detail |
 | `GET /public/room-categories/{slug}/calendar` | public | Availability and price by day |
 | `GET /public/services` | public | Bookable extras |
-| `GET, POST, PATCH /room-categories`, `/rooms`, `/amenities` | `rooms.view` / `rooms.manage` | Inventory |
-| `POST, DELETE /room-categories/{id}/photos` | `rooms.manage` | Photos |
-| `GET, POST, PATCH /rate-plans`, `/rate-rules`, `/promotions`, `/policies` | `rates.view` / `rates.manage` | Pricing setup |
+| `GET, POST /room-categories`, `/rooms`, `/amenities`; `GET, PATCH, DELETE …/{id}` | `rooms.view` / `rooms.manage` | Inventory |
+| `POST /room-categories/{id}/photos`, `DELETE /photos/{id}` | `rooms.manage` | Photos |
+| `GET, POST /rate-plans`, `/rate-rules`, `/occupancy-fees`, `/length-discounts`, `/promotions`, `/cancellation-policies`, `/deposit-policies`; `GET, PATCH, DELETE …/{id}` | `rates.view` / `rates.manage` | Pricing setup; plans and promotions are deactivated, not deleted |
 | `GET, POST, PATCH /services` | `services.view` / `services.manage` | Hotel services |
 
 ## 4.5 Booking (public)
@@ -80,14 +82,14 @@ same transaction that creates the reservation.
 |---|---|---|
 | `GET /reservations`, `/reservations/{id}` | `reservations.view` | Search by reference, guest, date, status, source |
 | `POST /reservations` | `reservations.create` | Walk-in, phone, manual, group |
-| `PATCH /reservations/{id}` | `reservations.modify` | Dates, occupancy, rooms (re-priced, new snapshot) |
+| `GET /availability`, `POST /quotes` | `reservations.view` / `reservations.create` | Free rooms and server-side prices for staff |
+| `PATCH /reservation-rooms/{id}` | `reservations.modify` | Dates, occupancy, rooms (re-priced, new snapshot) |
 | `POST /reservations/{id}/confirm` | `reservations.modify` | Manual confirmation |
-| `POST /reservations/{id}/cancel` | `reservations.cancel` | Cancel with penalty |
-| `POST /reservations/{id}/waive-penalty` | `reservations.override` | Waive or change a penalty or price |
+| `POST /reservations/{id}/cancel` | `reservations.cancel` | Cancel with penalty; waiving it needs `reservations.override` |
 | `POST /reservation-rooms/{id}/assign` | `frontdesk.operate` | Assign and pin a room |
 | `POST /reservation-rooms/{id}/check-in`, `/check-out`, `/no-show` | `frontdesk.operate` | Arrival and departure |
-| `GET, POST /reservations/{id}/notes` | `reservations.view` / `reservations.modify` | Internal notes |
-| `GET /calendar?from&to` | `reservations.view` | Room-by-date grid |
+| `POST /reservations/{id}/notes` | `reservations.modify` | Internal notes |
+| `GET /calendar?start&days` | `reservations.view` | Room-by-date grid |
 | `GET /frontdesk/today` | `frontdesk.operate` | Arrivals, departures, in-house |
 
 ## 4.7 Guests
@@ -133,7 +135,7 @@ same transaction that creates the reservation.
 | `POST /housekeeping/tasks/{id}/inspection` | `housekeeping.inspect` | Inspect |
 | `GET, POST /maintenance/requests` | `maintenance.report` | Report and follow |
 | `PATCH /maintenance/requests/{id}` | `maintenance.work` | Progress and notes |
-| `POST /maintenance/requests/{id}/block` | `maintenance.block` | Block dates; returns conflicts |
+| `POST, DELETE /maintenance/requests/{id}/block` | `maintenance.block` | Block dates (refused if stays cannot be moved), or release |
 | `GET /analytics/operations` | `analytics.operations` | Today's figures |
 | `GET /analytics/financial` | `analytics.financial` | Revenue, payments, balances, refunds; per currency |
 | `GET /analytics/performance` | `analytics.operations` | Occupancy, length of stay, cancellations, sources; ADR and RevPAR need `analytics.financial` |

@@ -35,6 +35,15 @@ INSTALLED_APPS = [
     "apps.localization",
     "apps.hotels",
     "apps.accounts",
+    "apps.rooms",
+    "apps.availability",
+    "apps.guests",
+    "apps.taxation",
+    "apps.services",
+    "apps.pricing",
+    "apps.payments",
+    "apps.reservations",
+    "apps.maintenance",
 ]
 
 MIDDLEWARE = [
@@ -89,7 +98,13 @@ CELERY_BROKER_URL = REDIS_URL or "memory://"
 CELERY_TASK_ALWAYS_EAGER = not REDIS_URL
 CELERY_BEAT_SCHEDULE = {
     "dispatch-outbox": {"task": "apps.core.tasks.dispatch_outbox", "schedule": 30.0},
+    "expire-unpaid": {"task": "apps.reservations.tasks.expire_unpaid", "schedule": 60.0},
+    "release-expired": {"task": "apps.availability.tasks.release_expired", "schedule": 60.0},
 }
+
+# Public room photos. Under /api so that the web app's proxy serves them in development.
+MEDIA_ROOT = env("MEDIA_ROOT") or BASE_DIR / "media"
+MEDIA_URL = env("MEDIA_URL", "/api/media/")
 
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "HotelOS <no-reply@hotelos.test>")
 
@@ -118,6 +133,8 @@ SPECTACULAR_SETTINGS = {
         "LocaleEnum": "apps.localization.countries.LOCALE_CHOICES",
         "CurrencyEnum": "apps.core.money.CURRENCY_CHOICES",
         "CountryEnum": "apps.localization.countries.COUNTRY_CHOICES",
+        "ReservationStatusEnum": "apps.reservations.models.Status",
+        "MaintenanceStatusEnum": "apps.maintenance.models.MaintenanceRequest.Status",
     },
 }
 

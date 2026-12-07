@@ -5,7 +5,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { Button, Card, Input, inputClass, Notice, PageTitle, Select } from "@/components/ui";
+import { Button, Card, ConfirmButton, Input, inputClass, Notice, PageTitle, Select } from "@/components/ui";
 import { routing, type Locale } from "@/i18n/routing";
 import { api, unwrap, type Schemas } from "@/lib/api/client";
 import { applyServerErrors, useMessages } from "@/lib/forms";
@@ -26,25 +26,6 @@ function useRoleName() {
   const locale = useLocale();
   return (role: { code: string; name: Record<string, string> }) =>
     t.has(role.code) ? t(role.code) : (role.name[locale] ?? Object.values(role.name)[0]);
-}
-
-/** A destructive action that asks for a second click. */
-function ConfirmButton({ label, onConfirm }: { label: string; onConfirm: () => void }) {
-  const t = useTranslations("users");
-  const [armed, setArmed] = useState(false);
-  return (
-    <Button
-      variant={armed ? "danger" : "secondary"}
-      className="min-h-8 px-3 text-xs"
-      onBlur={() => setArmed(false)}
-      onClick={() => {
-        if (armed) onConfirm();
-        setArmed(!armed);
-      }}
-    >
-      {armed ? `${t("confirm")}: ${label}` : label}
-    </Button>
-  );
 }
 
 function InviteForm({ roles, onInvited }: { roles: Role[]; onInvited: () => void }) {
@@ -233,6 +214,7 @@ export default function UsersPage() {
                         {manageable && (
                           <div className="flex gap-2">
                             <ConfirmButton
+                              confirm={t("confirm")}
                               label={t(person.is_active ? "deactivate" : "activate")}
                               onConfirm={() =>
                                 act(() =>
@@ -247,6 +229,7 @@ export default function UsersPage() {
                             />
                             {person.two_factor_enabled && (
                               <ConfirmButton
+                              confirm={t("confirm")}
                                 label={t("reset2fa")}
                                 onConfirm={() =>
                                   act(() =>

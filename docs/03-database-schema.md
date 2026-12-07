@@ -47,8 +47,8 @@ of type `block`, so the "exactly one source" rule always holds.
 |---|---|---|
 | `cancellation_policy` | name i18n, tiers JSONB (`days_before`, `penalty_type`, `value`), no_show_penalty | validated schema |
 | `deposit_policy` | type (`percent`,`nights`,`fixed`), value, due (`on_booking`,`days_before`), due_days | |
-| `rate_plan` | code, name i18n, currency, cancellation_policy_id, deposit_policy_id, min_stay, max_stay, channels[], is_active | unique (hotel_id, code) |
-| `rate_rule` | rate_plan_id, category_id, kind (`standard`,`seasonal`,`weekend`,`event`,`promo`), dates `DATERANGE`, weekdays[], nightly_price money, priority, closed_to_arrival | price ≥ 0 |
+| `rate_plan` | code, name i18n, currency, cancellation_policy_id, deposit_policy_id, min_stay, max_stay, is_public, is_active | unique (hotel_id, code) |
+| `rate_rule` | rate_plan_id, category_id, kind (`standard`,`seasonal`,`weekend`,`event`,`promo`), start_date, end_date (inclusive), weekdays[], nightly_price money, priority, closed_to_arrival | price ≥ 0 |
 | `occupancy_fee` | rate_plan_id, guest_type (`adult`,`child`), age_from, age_to, amount money, basis | no overlapping age bands |
 | `promotion` | code, discount_type, value, booking_window, stay_window, min_nights, usage_limit, used_count | unique (hotel_id, code) |
 | `length_discount` | rate_plan_id, min_nights, percent | unique (rate_plan_id, min_nights) |
@@ -69,6 +69,8 @@ used, tourist tax, deposit terms and cancellation terms.
 | `consent` | guest_id, purpose, granted, source, recorded_at | append-only |
 | `data_request` | guest_id, type (`access`,`correction`,`erasure`), status, due_at, resolved_by, outcome_note | |
 
+`guest_document`, `consent` and `data_request` arrive in Phase 5.
+
 Erasure **anonymises** the guest where invoices or legal registers must be kept. Reservation history
 and special requests come from reservations. `birth_date` is collected only when a legal register or
 a child or tourist-tax rule needs it.
@@ -82,7 +84,7 @@ a child or tourist-tax rule needs it.
 | `reservation_room_guest` | reservation_room_id, guest_id, is_primary | one primary per room |
 | `status_history` | reservation_id, reservation_room_id, from_status, to_status, actor_id, reason | append-only |
 | `reservation_note` | reservation_id, author_id, body, pinned | internal only |
-| `stay_night` | reservation_room_id, date, category_id, net_room_revenue money, state | unique (reservation_room_id, date) |
+| `stay_night` (Phase 6) | reservation_room_id, date, category_id, net_room_revenue money, state | unique (reservation_room_id, date) |
 
 ## 3.7 taxation
 
@@ -90,8 +92,8 @@ a child or tourist-tax rule needs it.
 |---|---|---|
 | `tax_jurisdiction` | country_code, region, municipality | unique triple |
 | `tax_category` | code (`accommodation`,`food`,`beverage`,`spa`,`transport`,`other`…), name i18n | |
-| `tax_rate` | jurisdiction_id, category_id, tax_code, rate NUMERIC(7,4), exemption_reason, conditions JSONB, valid `DATERANGE`, verified_by, verified_at | no overlap for (jurisdiction, category, conditions) |
-| `tourist_tax_rule` | jurisdiction_id, basis (`person_night`,`room_night`,`percent`), amount, currency, max_nights, min_age, exemptions JSONB, season JSONB, vat_treatment, valid `DATERANGE`, verified_by | no overlap per jurisdiction |
+| `tax_rate` | jurisdiction_id, category_id, tax_code, rate NUMERIC(7,4), exemption_reason, note, valid_from, valid_to (inclusive), verified_by, verified_at | no overlap for (jurisdiction, category); verified rows only allow ending the period |
+| `tourist_tax_rule` | jurisdiction_id, basis (`person_night`,`room_night`,`percent`), amount, currency, max_nights, min_age, months[], vat_category_id, note, valid_from, valid_to, verified_by, verified_at | no overlap per jurisdiction |
 
 ## 3.8 payments
 

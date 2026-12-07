@@ -105,7 +105,9 @@ day do not collide. No application bug can get two active claims on one room pas
 
 Guests book a **category**. The room number is provisional until check-in, or until staff pin it.
 Step 4 means early provisional assignment never makes a sellable stay look unavailable.
-Checked-in and pinned allocations never move.
+Checked-in and pinned allocations never move, and neither does a stay arriving today or earlier,
+because the guest may already be in the room; staff reassign those by hand. Repacking is therefore
+best effort around the stays that are fixed.
 
 **Holds** expire after a configurable time (default 15 minutes). Offline methods get their own
 deadline (for example, a Multibanco reference or a bank transfer measured in days). When a hold

@@ -3,7 +3,9 @@
 Hotel reservation and management system for a hotel in Portugal or Angola.
 
 - Design documents: [docs/](docs/README.md)
-- Current state: **Phase 1 (foundation)**. Rooms, rates and reservations are not built yet.
+- Current state: **Phases 1 and 2** (foundation and hotel core): rooms, rates, taxes, availability,
+  staff reservations, calendar and maintenance blocks. There is no public booking website and no
+  payment or fiscal integration yet.
 
 ## Run it locally
 
@@ -36,6 +38,11 @@ npm install --prefix frontend && npm run dev --prefix frontend
 ```
 
 Open <http://localhost:3000>, sign in, set up two-factor authentication, then run the hotel setup.
+
+To take a first booking, add in this order: tax rates (**Taxes**), a room category and rooms
+(**Rooms**), a cancellation policy, rate plan and nightly price (**Rates**). Tax rates are never
+pre-filled; ask an accountant for them. Run `uv run --directory backend python manage.py migrate`
+again after pulling changes.
 
 In development, emails (invitations, password links) are printed in the API terminal, and without
 `REDIS_URL` background jobs run inline. Production needs Redis plus a Celery worker and beat:

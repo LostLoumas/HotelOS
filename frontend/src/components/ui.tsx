@@ -1,4 +1,6 @@
-import { useId } from "react";
+"use client";
+
+import { useId, useState } from "react";
 
 const buttonStyles = {
   primary: "bg-bronze text-surface hover:bg-bronze-dark",
@@ -122,4 +124,96 @@ export function Card({ title, children }: { title?: string; children: React.Reac
 
 export function PageTitle({ children }: { children: React.ReactNode }) {
   return <h1 className="mb-6 text-3xl">{children}</h1>;
+}
+
+export function Checkbox({
+  label,
+  ...props
+}: { label: string } & React.ComponentProps<"input">) {
+  return (
+    <label className="flex min-h-10 items-center gap-2 text-sm">
+      <input type="checkbox" className="size-4 accent-bronze" {...props} />
+      {label}
+    </label>
+  );
+}
+
+export function Textarea({ label, ...props }: FieldProps & React.ComponentProps<"textarea">) {
+  const id = useId();
+  return (
+    <FieldShell id={id} label={label} error={props.error} hint={props.hint}>
+      <textarea id={id} rows={3} className={`${inputClass} py-2`} {...props} />
+    </FieldShell>
+  );
+}
+
+export function Table({ head, children }: { head: string[]; children: React.ReactNode }) {
+  return (
+    <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+      <table className="w-full text-left text-sm [&_td]:px-4 [&_td]:py-3 [&_tbody_tr]:border-b [&_tbody_tr]:border-line [&_tbody_tr:last-child]:border-0">
+        <thead className="border-b border-line text-muted">
+          <tr>
+            {head.map((heading, index) => (
+              <th key={index} scope="col" className="px-4 py-3 font-medium">
+                {heading}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>{children}</tbody>
+      </table>
+    </div>
+  );
+}
+
+export function Tabs<K extends string>({
+  tabs,
+  value,
+  onChange,
+}: {
+  tabs: { key: K; label: string }[];
+  value: K;
+  onChange: (key: K) => void;
+}) {
+  return (
+    <div className="mb-5 flex flex-wrap gap-x-5 border-b border-line">
+      {tabs.map((tab) => (
+        <button
+          key={tab.key}
+          type="button"
+          aria-pressed={tab.key === value}
+          onClick={() => onChange(tab.key)}
+          className="-mb-px border-b-2 border-transparent py-2 text-sm text-muted aria-pressed:border-bronze aria-pressed:text-ink"
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** A destructive action that asks for a second click. */
+export function ConfirmButton({
+  label,
+  confirm,
+  onConfirm,
+}: {
+  label: string;
+  confirm: string;
+  onConfirm: () => void;
+}) {
+  const [armed, setArmed] = useState(false);
+  return (
+    <Button
+      variant={armed ? "danger" : "secondary"}
+      className="min-h-8 px-3 text-xs"
+      onBlur={() => setArmed(false)}
+      onClick={() => {
+        if (armed) onConfirm();
+        setArmed(!armed);
+      }}
+    >
+      {armed ? `${confirm}: ${label}` : label}
+    </Button>
+  );
 }

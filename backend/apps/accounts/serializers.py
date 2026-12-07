@@ -46,6 +46,7 @@ class MeHotelSerializer(serializers.Serializer):
     name = serializers.CharField()
     status = serializers.CharField()
     country_code = serializers.CharField(allow_blank=True)
+    default_currency = serializers.CharField(allow_blank=True)
     configured = serializers.BooleanField(source="is_configured")
 
 

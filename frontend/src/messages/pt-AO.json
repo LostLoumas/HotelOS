@@ -8,5 +8,11 @@
   },
   "overview": {
     "statusLive": "Activo"
+  },
+  "f": {
+    "is_active": "Activo"
+  },
+  "resource": {
+    "actions": "Acções"
   }
 }

@@ -81,3 +81,32 @@ export async function unwrap<T>(
   }
   return data as T;
 }
+
+/** For screens whose path is chosen at run time; everything else uses the typed `api`. */
+export async function request<T>(
+  method: "GET" | "POST" | "PATCH" | "DELETE",
+  path: string,
+  body?: unknown,
+  headers: Record<string, string> = {},
+): Promise<T> {
+  const form = body instanceof FormData;
+  const send = authFetch(
+    new Request(new URL(`/api/v1${path}`, location.origin), {
+      method,
+      headers: form || body === undefined ? headers : { "Content-Type": "application/json", ...headers },
+      body: form ? body : body === undefined ? undefined : JSON.stringify(body),
+    }),
+  );
+  return unwrap<T>(
+    send.then(async (response) => {
+      const text = await response.text();
+      let parsed: unknown;
+      try {
+        parsed = text ? JSON.parse(text) : undefined;
+      } catch {
+        parsed = undefined;
+      }
+      return response.ok ? { data: parsed as T, response } : { error: parsed, response };
+    }),
+  );
+}

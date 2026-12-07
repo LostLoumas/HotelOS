@@ -4,6 +4,38 @@
  */
 
 export interface paths {
+    "/api/v1/amenities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["amenities_list"];
+        put?: never;
+        post: operations["amenities_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/amenities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["amenities_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["amenities_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["amenities_partial_update"];
+        trace?: never;
+    };
     "/api/v1/audit-logs": {
         parameters: {
             query?: never;
@@ -200,6 +232,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["availability_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["calendar_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cancellation-policies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["cancellation_policies_list"];
+        put?: never;
+        post: operations["cancellation_policies_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cancellation-policies/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["cancellation_policies_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["cancellation_policies_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["cancellation_policies_partial_update"];
+        trace?: never;
+    };
     "/api/v1/countries/{code}/profile": {
         parameters: {
             query?: never;
@@ -216,6 +312,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/deposit-policies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["deposit_policies_list"];
+        put?: never;
+        post: operations["deposit_policies_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/deposit-policies/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["deposit_policies_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["deposit_policies_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["deposit_policies_partial_update"];
+        trace?: never;
+    };
     "/api/v1/exchange-rates": {
         parameters: {
             query?: never;
@@ -230,6 +358,56 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/folios/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["folios_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["guests_list"];
+        put?: never;
+        post: operations["guests_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description For records that are deactivated rather than deleted. */
+        get: operations["guests_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description For records that are deactivated rather than deleted. */
+        patch: operations["guests_partial_update"];
         trace?: never;
     };
     "/api/v1/health/live": {
@@ -296,6 +474,168 @@ export interface paths {
         patch: operations["hotel_settings_partial_update"];
         trace?: never;
     };
+    "/api/v1/length-discounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["length_discounts_list"];
+        put?: never;
+        post: operations["length_discounts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/length-discounts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["length_discounts_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["length_discounts_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["length_discounts_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/maintenance/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["maintenance_requests_list"];
+        put?: never;
+        post: operations["maintenance_requests_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/maintenance/requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["maintenance_requests_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/maintenance/requests/{id}/block": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["maintenance_requests_block_create"];
+        delete: operations["maintenance_requests_block_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/occupancy-fees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["occupancy_fees_list"];
+        put?: never;
+        post: operations["occupancy_fees_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/occupancy-fees/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["occupancy_fees_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["occupancy_fees_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["occupancy_fees_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/photos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["photos_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/promotions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["promotions_list"];
+        put?: never;
+        post: operations["promotions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/promotions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description For records that are deactivated rather than deleted. */
+        get: operations["promotions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description For records that are deactivated rather than deleted. */
+        patch: operations["promotions_partial_update"];
+        trace?: never;
+    };
     "/api/v1/public/hotel": {
         parameters: {
             query?: never;
@@ -322,6 +662,200 @@ export interface paths {
         get: operations["public_i18n_locales_retrieve"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["quotes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rate-plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["rate_plans_list"];
+        put?: never;
+        post: operations["rate_plans_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rate-plans/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description For records that are deactivated rather than deleted. */
+        get: operations["rate_plans_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description For records that are deactivated rather than deleted. */
+        patch: operations["rate_plans_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/rate-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["rate_rules_list"];
+        put?: never;
+        post: operations["rate_rules_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rate-rules/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["rate_rules_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["rate_rules_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["rate_rules_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/reservation-rooms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["reservation_rooms_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/reservation-rooms/{id}/assign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reservation_rooms_assign_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["reservations_list"];
+        put?: never;
+        post: operations["reservations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["reservations_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservations/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reservations_cancel_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservations/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reservations_confirm_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservations/{id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reservations_notes_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -360,6 +894,120 @@ export interface paths {
         patch: operations["roles_partial_update"];
         trace?: never;
     };
+    "/api/v1/room-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["room_categories_list"];
+        put?: never;
+        post: operations["room_categories_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/room-categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["room_categories_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["room_categories_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["room_categories_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/room-categories/{id}/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["room_categories_photos_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rooms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["rooms_list"];
+        put?: never;
+        post: operations["rooms_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rooms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["rooms_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["rooms_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["rooms_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["services_list"];
+        put?: never;
+        post: operations["services_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/services/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description For records that are deactivated rather than deleted. */
+        get: operations["services_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description For records that are deactivated rather than deleted. */
+        patch: operations["services_partial_update"];
+        trace?: never;
+    };
     "/api/v1/setup": {
         parameters: {
             query?: never;
@@ -386,6 +1034,134 @@ export interface paths {
         get: operations["setup_status_retrieve"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["tax_categories_list"];
+        put?: never;
+        post: operations["tax_categories_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax/jurisdictions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["tax_jurisdictions_list"];
+        put?: never;
+        post: operations["tax_jurisdictions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax/rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["tax_rates_list"];
+        put?: never;
+        post: operations["tax_rates_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax/rates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["tax_rates_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["tax_rates_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["tax_rates_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/tax/rates/{id}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["tax_rates_verify_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax/tourist-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["tax_tourist_rules_list"];
+        put?: never;
+        post: operations["tax_tourist_rules_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax/tourist-rules/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["tax_tourist_rules_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["tax_tourist_rules_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["tax_tourist_rules_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/tax/tourist-rules/{id}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["tax_tourist_rules_verify_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -456,6 +1232,28 @@ export interface components {
             postal_code?: string;
             city?: string;
         };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        Amenity: {
+            /** Format: uuid */
+            readonly id: string;
+            code: string;
+            name: {
+                [key: string]: unknown;
+            };
+            icon?: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        AmenityRequest: {
+            code: string;
+            name: {
+                [key: string]: unknown;
+            };
+            icon?: string;
+        };
+        AssignRequest: {
+            /** Format: uuid */
+            room: string;
+        };
         AuditLog: {
             /** Format: uuid */
             readonly id: string;
@@ -469,8 +1267,133 @@ export interface components {
             changes?: unknown;
             ip?: string | null;
         };
+        Availability: {
+            /** Format: uuid */
+            category: string;
+            code: string;
+            name: unknown;
+            available: number;
+            offers: components["schemas"]["Offer"][];
+        };
+        /**
+         * @description * `person_night` - Person Night
+         *     * `room_night` - Room Night
+         *     * `percent` - Percent
+         * @enum {string}
+         */
+        BasisEnum: "person_night" | "room_night" | "percent";
         /** @enum {unknown} */
         BlankEnum: "";
+        BlockRequest: {
+            /** Format: date */
+            start: string;
+            /**
+             * Format: date
+             * @description First night the room is sellable again
+             */
+            end: string;
+        };
+        Calendar: {
+            /** Format: date */
+            start: string;
+            /** Format: date */
+            end: string;
+            /** Format: date */
+            today: string;
+            rooms: components["schemas"]["CalendarRoom"][];
+            entries: components["schemas"]["CalendarEntry"][];
+        };
+        CalendarEntry: {
+            /** Format: uuid */
+            room: string;
+            kind: string;
+            /** Format: date */
+            start: string;
+            /** Format: date */
+            end: string;
+            /** Format: uuid */
+            reservation_id: string | null;
+            label: string;
+            status: string;
+            pinned: boolean;
+            /** Format: uuid */
+            request_id: string | null;
+        };
+        CalendarRoom: {
+            /** Format: uuid */
+            id: string;
+            number: string;
+            category: string;
+            service_state: string;
+        };
+        CancelRequest: {
+            reason?: string;
+            waive_penalty?: boolean;
+            version?: number;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        CancellationPolicy: {
+            /** Format: uuid */
+            readonly id: string;
+            name: {
+                [key: string]: unknown;
+            };
+            tiers?: components["schemas"]["Tier"][];
+            /** Format: decimal */
+            no_show_percent?: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        CancellationPolicyRequest: {
+            name: {
+                [key: string]: unknown;
+            };
+            tiers?: components["schemas"]["TierRequest"][];
+            /** Format: decimal */
+            no_show_percent?: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        Category: {
+            /** Format: uuid */
+            readonly id: string;
+            code: string;
+            slug: string;
+            name: {
+                [key: string]: unknown;
+            };
+            description?: {
+                [key: string]: unknown;
+            };
+            max_adults: number;
+            max_children?: number;
+            max_occupancy: number;
+            base_occupancy: number;
+            size_m2?: number | null;
+            beds?: string[];
+            sort_order?: number;
+            is_published?: boolean;
+            amenities?: string[];
+            readonly photos: components["schemas"]["Photo"][];
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        CategoryRequest: {
+            code: string;
+            slug: string;
+            name: {
+                [key: string]: unknown;
+            };
+            description?: {
+                [key: string]: unknown;
+            };
+            max_adults: number;
+            max_children?: number;
+            max_occupancy: number;
+            base_occupancy: number;
+            size_m2?: number | null;
+            beds?: string[];
+            sort_order?: number;
+            is_published?: boolean;
+            amenities?: string[];
+        };
         /**
          * @description * `PT` - Portugal
          *     * `AO` - Angola
@@ -495,6 +1418,43 @@ export interface components {
          * @enum {string}
          */
         CurrencyEnum: "EUR" | "AOA";
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        DepositPolicy: {
+            /** Format: uuid */
+            readonly id: string;
+            name: {
+                [key: string]: unknown;
+            };
+            type: components["schemas"]["DepositPolicyTypeEnum"];
+            /** Format: decimal */
+            value: string;
+            /** @description Empty: due on booking */
+            due_days_before?: number | null;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        DepositPolicyRequest: {
+            name: {
+                [key: string]: unknown;
+            };
+            type: components["schemas"]["DepositPolicyTypeEnum"];
+            /** Format: decimal */
+            value: string;
+            /** @description Empty: due on booking */
+            due_days_before?: number | null;
+        };
+        /**
+         * @description * `percent` - Percent
+         *     * `nights` - Nights
+         *     * `fixed` - Fixed
+         * @enum {string}
+         */
+        DepositPolicyTypeEnum: "percent" | "nights" | "fixed";
+        /**
+         * @description * `percent` - percent
+         *     * `fixed` - fixed
+         * @enum {string}
+         */
+        DiscountTypeEnum: "percent" | "fixed";
         EmailRequest: {
             /** Format: email */
             email: string;
@@ -521,8 +1481,86 @@ export interface components {
             effective_at: string;
             source: string;
         };
+        Folio: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            reservation: string;
+            currency: components["schemas"]["CurrencyEnum"];
+            status?: components["schemas"]["FolioStatusEnum"];
+            charges: components["schemas"]["FolioCharge"][];
+            readonly balance: string;
+        };
+        FolioCharge: {
+            /** Format: uuid */
+            readonly id: string;
+            type: components["schemas"]["FolioChargeTypeEnum"];
+            /** Format: date */
+            service_date: string;
+            quantity: number;
+            /** Format: decimal */
+            unit_price: string;
+            /** Format: decimal */
+            net: string;
+            /** Format: decimal */
+            tax: string;
+            /** Format: decimal */
+            gross: string;
+            /** Format: uuid */
+            reverses?: string | null;
+        };
+        /**
+         * @description * `room` - Room
+         *     * `service` - Service
+         *     * `tourist_tax` - Tourist Tax
+         *     * `penalty` - Penalty
+         *     * `adjustment` - Adjustment
+         * @enum {string}
+         */
+        FolioChargeTypeEnum: "room" | "service" | "tourist_tax" | "penalty" | "adjustment";
+        /**
+         * @description * `open` - open
+         *     * `closed` - closed
+         * @enum {string}
+         */
+        FolioStatusEnum: "open" | "closed";
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        Guest: {
+            /** Format: uuid */
+            readonly id: string;
+            full_name: string;
+            email?: string;
+            phone?: string;
+            nationality?: string;
+            residence_country?: string;
+            nif?: string;
+            preferred_locale?: components["schemas"]["LocaleEnum"] | components["schemas"]["BlankEnum"];
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        GuestRequest: {
+            full_name: string;
+            email?: string;
+            phone?: string;
+            nationality?: string;
+            residence_country?: string;
+            nif?: string;
+            preferred_locale?: components["schemas"]["LocaleEnum"] | components["schemas"]["BlankEnum"];
+        };
+        /**
+         * @description * `adult` - adult
+         *     * `child` - child
+         * @enum {string}
+         */
+        GuestTypeEnum: "adult" | "child";
         Health: {
             status: string;
+        };
+        History: {
+            from_status?: string;
+            to_status: string;
+            reason?: string;
+            /** Format: date-time */
+            readonly created_at: string;
         };
         Hotel: {
             /** Format: uuid */
@@ -538,7 +1576,7 @@ export interface components {
             timezone?: string;
             default_currency?: components["schemas"]["CurrencyEnum"];
             default_locale?: components["schemas"]["LocaleEnum"];
-            readonly status: components["schemas"]["StatusEnum"];
+            readonly status: components["schemas"]["HotelStatusEnum"];
         };
         HotelSettings: {
             enabled_locales?: components["schemas"]["LocaleEnum"][];
@@ -554,6 +1592,20 @@ export interface components {
             booking_cutoff?: string | null;
             branding?: unknown;
         };
+        /**
+         * @description * `setup` - Setup
+         *     * `live` - Live
+         * @enum {string}
+         */
+        HotelStatusEnum: "setup" | "live";
+        /**
+         * @description * `dirty` - Dirty
+         *     * `cleaning` - Cleaning
+         *     * `clean` - Clean
+         *     * `inspected` - Inspected
+         * @enum {string}
+         */
+        HousekeepingStatusEnum: "dirty" | "cleaning" | "clean" | "inspected";
         InviteRequest: {
             /** Format: email */
             email: string;
@@ -562,6 +1614,36 @@ export interface components {
             role: string;
             /** @default pt-PT */
             preferred_locale: components["schemas"]["LocaleEnum"];
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        Jurisdiction: {
+            /** Format: uuid */
+            readonly id: string;
+            country_code: string;
+            municipality?: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        JurisdictionRequest: {
+            country_code: string;
+            municipality?: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        LengthDiscount: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            rate_plan: string;
+            min_nights: number;
+            /** Format: decimal */
+            percent: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        LengthDiscountRequest: {
+            /** Format: uuid */
+            rate_plan: string;
+            min_nights: number;
+            /** Format: decimal */
+            percent: string;
         };
         /**
          * @description * `pt-PT` - Português (Portugal)
@@ -581,6 +1663,44 @@ export interface components {
             /** @default  */
             otp: string;
         };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        Maintenance: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            room: string;
+            readonly room_number: string;
+            type?: components["schemas"]["MaintenanceTypeEnum"];
+            title: string;
+            description?: string;
+            priority?: components["schemas"]["PriorityEnum"];
+            readonly status: components["schemas"]["MaintenanceStatusEnum"];
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        MaintenanceRequest: {
+            /** Format: uuid */
+            room: string;
+            type?: components["schemas"]["MaintenanceTypeEnum"];
+            title: string;
+            description?: string;
+            priority?: components["schemas"]["PriorityEnum"];
+        };
+        /**
+         * @description * `open` - Open
+         *     * `in_progress` - In Progress
+         *     * `resolved` - Resolved
+         *     * `cancelled` - Cancelled
+         * @enum {string}
+         */
+        MaintenanceStatusEnum: "open" | "in_progress" | "resolved" | "cancelled";
+        /**
+         * @description * `repair` - Repair
+         *     * `block` - Block
+         * @enum {string}
+         */
+        MaintenanceTypeEnum: "repair" | "block";
         Me: {
             /** Format: uuid */
             id: string;
@@ -600,7 +1720,65 @@ export interface components {
             name: string;
             status: string;
             country_code: string;
+            default_currency: string;
             configured: boolean;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        NewGuestRequest: {
+            full_name: string;
+            email?: string;
+            phone?: string;
+            nationality?: string;
+            residence_country?: string;
+            nif?: string;
+            preferred_locale?: components["schemas"]["LocaleEnum"] | components["schemas"]["BlankEnum"];
+        };
+        Note: {
+            /** Format: uuid */
+            readonly id: string;
+            body: string;
+            readonly author_name: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        NoteRequest: {
+            body: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        OccupancyFee: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            rate_plan: string;
+            guest_type: components["schemas"]["GuestTypeEnum"];
+            age_from?: number;
+            age_to?: number;
+            /**
+             * Format: decimal
+             * @description Per night
+             */
+            amount: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        OccupancyFeeRequest: {
+            /** Format: uuid */
+            rate_plan: string;
+            guest_type: components["schemas"]["GuestTypeEnum"];
+            age_from?: number;
+            age_to?: number;
+            /**
+             * Format: decimal
+             * @description Per night
+             */
+            amount: string;
+        };
+        Offer: {
+            /** Format: uuid */
+            rate_plan: string;
+            name: unknown;
+            currency: string;
+            total: string | null;
+            unavailable_code: string | null;
         };
         OtpRequest: {
             code: string;
@@ -631,6 +1809,32 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["ExchangeRate"][];
         };
+        PaginatedGuestList: {
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cD00ODY%3D"
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+             */
+            previous?: string | null;
+            results: components["schemas"]["Guest"][];
+        };
+        PaginatedReservationSummaryList: {
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cD00ODY%3D"
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+             */
+            previous?: string | null;
+            results: components["schemas"]["ReservationSummary"][];
+        };
         PaginatedSessionList: {
             /**
              * Format: uri
@@ -656,6 +1860,64 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Staff"][];
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedAmenityRequest: {
+            code?: string;
+            name?: {
+                [key: string]: unknown;
+            };
+            icon?: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedCancellationPolicyRequest: {
+            name?: {
+                [key: string]: unknown;
+            };
+            tiers?: components["schemas"]["TierRequest"][];
+            /** Format: decimal */
+            no_show_percent?: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedCategoryRequest: {
+            code?: string;
+            slug?: string;
+            name?: {
+                [key: string]: unknown;
+            };
+            description?: {
+                [key: string]: unknown;
+            };
+            max_adults?: number;
+            max_children?: number;
+            max_occupancy?: number;
+            base_occupancy?: number;
+            size_m2?: number | null;
+            beds?: string[];
+            sort_order?: number;
+            is_published?: boolean;
+            amenities?: string[];
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedDepositPolicyRequest: {
+            name?: {
+                [key: string]: unknown;
+            };
+            type?: components["schemas"]["DepositPolicyTypeEnum"];
+            /** Format: decimal */
+            value?: string;
+            /** @description Empty: due on booking */
+            due_days_before?: number | null;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedGuestRequest: {
+            full_name?: string;
+            email?: string;
+            phone?: string;
+            nationality?: string;
+            residence_country?: string;
+            nif?: string;
+            preferred_locale?: components["schemas"]["LocaleEnum"] | components["schemas"]["BlankEnum"];
         };
         PatchedHotelRequest: {
             name?: string;
@@ -684,9 +1946,88 @@ export interface components {
             booking_cutoff?: string | null;
             branding?: unknown;
         };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedLengthDiscountRequest: {
+            /** Format: uuid */
+            rate_plan?: string;
+            min_nights?: number;
+            /** Format: decimal */
+            percent?: string;
+        };
+        PatchedMaintenanceUpdateRequest: {
+            status?: components["schemas"]["MaintenanceStatusEnum"];
+        };
         PatchedMeUpdateRequest: {
             full_name?: string;
             preferred_locale?: components["schemas"]["LocaleEnum"];
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedOccupancyFeeRequest: {
+            /** Format: uuid */
+            rate_plan?: string;
+            guest_type?: components["schemas"]["GuestTypeEnum"];
+            age_from?: number;
+            age_to?: number;
+            /**
+             * Format: decimal
+             * @description Per night
+             */
+            amount?: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedPromotionRequest: {
+            code?: string;
+            discount_type?: components["schemas"]["DiscountTypeEnum"];
+            /** Format: decimal */
+            value?: string;
+            currency?: components["schemas"]["CurrencyEnum"] | components["schemas"]["BlankEnum"];
+            /** Format: date */
+            book_from?: string | null;
+            /** Format: date */
+            book_to?: string | null;
+            /** Format: date */
+            stay_from?: string | null;
+            /** Format: date */
+            stay_to?: string | null;
+            min_nights?: number;
+            usage_limit?: number | null;
+            is_active?: boolean;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedRatePlanRequest: {
+            code?: string;
+            name?: {
+                [key: string]: unknown;
+            };
+            currency?: components["schemas"]["CurrencyEnum"];
+            /** Format: uuid */
+            cancellation_policy?: string;
+            /** Format: uuid */
+            deposit_policy?: string | null;
+            min_stay?: number;
+            max_stay?: number | null;
+            is_public?: boolean;
+            is_active?: boolean;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedRateRuleRequest: {
+            /** Format: uuid */
+            rate_plan?: string;
+            /** Format: uuid */
+            category?: string;
+            kind?: components["schemas"]["RateRuleKindEnum"];
+            /** Format: date */
+            start_date?: string | null;
+            /**
+             * Format: date
+             * @description Last night, inclusive
+             */
+            end_date?: string | null;
+            weekdays?: number[];
+            /** Format: decimal */
+            nightly_price?: string;
+            priority?: number;
+            closed_to_arrival?: boolean;
         };
         PatchedRoleWriteRequest: {
             code?: string;
@@ -695,6 +2036,44 @@ export interface components {
             };
             permissions?: components["schemas"]["PermissionsEnum"][];
         };
+        PatchedRoomChangeRequest: {
+            version?: number;
+            /** Format: uuid */
+            category?: string;
+            /** Format: uuid */
+            rate_plan?: string;
+            /** Format: date */
+            check_in?: string;
+            /** Format: date */
+            check_out?: string;
+            adults?: number;
+            children_ages?: number[];
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedRoomRequest: {
+            number?: string;
+            /** Format: uuid */
+            category?: string;
+            floor?: string;
+            service_state?: components["schemas"]["ServiceStateEnum"];
+            notes?: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedServiceRequest: {
+            code?: string;
+            kind?: components["schemas"]["ServiceKindEnum"];
+            name?: {
+                [key: string]: unknown;
+            };
+            /** Format: decimal */
+            price?: string;
+            currency?: components["schemas"]["CurrencyEnum"];
+            price_basis?: components["schemas"]["PriceBasisEnum"];
+            /** Format: uuid */
+            tax_category?: string;
+            bookable_online?: boolean;
+            is_active?: boolean;
+        };
         PatchedStaffUpdateRequest: {
             full_name?: string;
             /** Format: uuid */
@@ -702,6 +2081,60 @@ export interface components {
             preferred_locale?: components["schemas"]["LocaleEnum"];
             is_active?: boolean;
         };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedTaxRateRequest: {
+            /** Format: uuid */
+            jurisdiction?: string;
+            /** Format: uuid */
+            category?: string;
+            tax_code?: string;
+            /**
+             * Format: decimal
+             * @description Percent
+             */
+            rate?: string;
+            exemption_reason?: string;
+            /** Format: date */
+            valid_from?: string;
+            /**
+             * Format: date
+             * @description Inclusive. Empty: open ended.
+             */
+            valid_to?: string | null;
+            note?: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PatchedTouristRuleRequest: {
+            /** Format: uuid */
+            jurisdiction?: string;
+            basis?: components["schemas"]["BasisEnum"];
+            /**
+             * Format: decimal
+             * @description Money, or percent
+             */
+            amount?: string;
+            currency?: components["schemas"]["CurrencyEnum"];
+            max_nights?: number | null;
+            min_age?: number;
+            months?: number[];
+            /** Format: uuid */
+            vat_category?: string | null;
+            /** Format: date */
+            valid_from?: string;
+            /**
+             * Format: date
+             * @description Inclusive. Empty: open ended.
+             */
+            valid_to?: string | null;
+            note?: string;
+        };
+        /**
+         * @description * `percent` - percent
+         *     * `nights` - nights
+         *     * `fixed` - fixed
+         * @enum {string}
+         */
+        PenaltyTypeEnum: "percent" | "nights" | "fixed";
         /**
          * @description * `accounts.manage` - accounts.manage
          *     * `analytics.financial` - analytics.financial
@@ -757,6 +2190,83 @@ export interface components {
          * @enum {string}
          */
         PermissionsEnum: "accounts.manage" | "analytics.financial" | "analytics.operations" | "audit.view" | "charges.post" | "charges.reverse" | "finance.configure" | "finance.view" | "frontdesk.operate" | "guests.documents" | "guests.manage" | "guests.view" | "hotel.configure" | "hotel.setup" | "hotel.view" | "housekeeping.inspect" | "housekeeping.manage" | "housekeeping.view" | "housekeeping.work" | "invoices.configure" | "invoices.correct" | "invoices.export" | "invoices.issue" | "invoices.view" | "maintenance.block" | "maintenance.report" | "maintenance.work" | "payments.configure" | "payments.confirm_offline" | "payments.reconcile" | "payments.refund" | "payments.refund_approve" | "payments.take" | "payments.view" | "privacy.manage" | "rates.manage" | "rates.view" | "reports.export" | "reservations.cancel" | "reservations.create" | "reservations.modify" | "reservations.override" | "reservations.view" | "roles.manage" | "rooms.manage" | "rooms.view" | "services.manage" | "services.view" | "tax.configure" | "tax.verify" | "tax.view";
+        Photo: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly url: string;
+            alt?: {
+                [key: string]: unknown;
+            };
+            sort_order?: number;
+        };
+        PhotoRequest: {
+            alt?: {
+                [key: string]: unknown;
+            };
+            sort_order?: number;
+        };
+        PhotoUploadRequest: {
+            /** Format: binary */
+            image: string;
+        };
+        /**
+         * @description * `per_stay` - Per Stay
+         *     * `per_night` - Per Night
+         *     * `per_person` - Per Person
+         *     * `per_person_night` - Per Person Night
+         *     * `per_unit` - Per Unit
+         * @enum {string}
+         */
+        PriceBasisEnum: "per_stay" | "per_night" | "per_person" | "per_person_night" | "per_unit";
+        /**
+         * @description * `low` - Low
+         *     * `normal` - Normal
+         *     * `high` - High
+         *     * `urgent` - Urgent
+         * @enum {string}
+         */
+        PriorityEnum: "low" | "normal" | "high" | "urgent";
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        Promotion: {
+            /** Format: uuid */
+            readonly id: string;
+            code: string;
+            discount_type: components["schemas"]["DiscountTypeEnum"];
+            /** Format: decimal */
+            value: string;
+            currency?: components["schemas"]["CurrencyEnum"] | components["schemas"]["BlankEnum"];
+            /** Format: date */
+            book_from?: string | null;
+            /** Format: date */
+            book_to?: string | null;
+            /** Format: date */
+            stay_from?: string | null;
+            /** Format: date */
+            stay_to?: string | null;
+            min_nights?: number;
+            usage_limit?: number | null;
+            readonly used_count: number;
+            is_active?: boolean;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        PromotionRequest: {
+            code: string;
+            discount_type: components["schemas"]["DiscountTypeEnum"];
+            /** Format: decimal */
+            value: string;
+            currency?: components["schemas"]["CurrencyEnum"] | components["schemas"]["BlankEnum"];
+            /** Format: date */
+            book_from?: string | null;
+            /** Format: date */
+            book_to?: string | null;
+            /** Format: date */
+            stay_from?: string | null;
+            /** Format: date */
+            stay_to?: string | null;
+            min_nights?: number;
+            usage_limit?: number | null;
+            is_active?: boolean;
+        };
         PublicHotel: {
             name?: string;
             country_code?: components["schemas"]["CountryEnum"] | components["schemas"]["BlankEnum"];
@@ -767,6 +2277,178 @@ export interface components {
             default_currency?: components["schemas"]["CurrencyEnum"] | components["schemas"]["BlankEnum"];
             default_locale?: components["schemas"]["LocaleEnum"] | components["schemas"]["BlankEnum"];
             enabled_locales: string[];
+        };
+        Quote: {
+            /** Format: uuid */
+            id: string;
+            currency: string;
+            /** Format: decimal */
+            total: string;
+            /** Format: date-time */
+            expires_at: string;
+            result: unknown;
+        };
+        QuoteRequestRequest: {
+            rooms: components["schemas"]["RoomRequestRequest"][];
+            promo_code?: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        RatePlan: {
+            /** Format: uuid */
+            readonly id: string;
+            code: string;
+            name: {
+                [key: string]: unknown;
+            };
+            currency: components["schemas"]["CurrencyEnum"];
+            /** Format: uuid */
+            cancellation_policy: string;
+            /** Format: uuid */
+            deposit_policy?: string | null;
+            min_stay?: number;
+            max_stay?: number | null;
+            is_public?: boolean;
+            is_active?: boolean;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        RatePlanRequest: {
+            code: string;
+            name: {
+                [key: string]: unknown;
+            };
+            currency: components["schemas"]["CurrencyEnum"];
+            /** Format: uuid */
+            cancellation_policy: string;
+            /** Format: uuid */
+            deposit_policy?: string | null;
+            min_stay?: number;
+            max_stay?: number | null;
+            is_public?: boolean;
+            is_active?: boolean;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        RateRule: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            rate_plan: string;
+            /** Format: uuid */
+            category: string;
+            kind: components["schemas"]["RateRuleKindEnum"];
+            /** Format: date */
+            start_date?: string | null;
+            /**
+             * Format: date
+             * @description Last night, inclusive
+             */
+            end_date?: string | null;
+            weekdays?: number[];
+            /** Format: decimal */
+            nightly_price: string;
+            priority?: number;
+            closed_to_arrival?: boolean;
+        };
+        /**
+         * @description * `standard` - Standard
+         *     * `seasonal` - Seasonal
+         *     * `weekend` - Weekend
+         *     * `event` - Event
+         *     * `promo` - Promo
+         * @enum {string}
+         */
+        RateRuleKindEnum: "standard" | "seasonal" | "weekend" | "event" | "promo";
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        RateRuleRequest: {
+            /** Format: uuid */
+            rate_plan: string;
+            /** Format: uuid */
+            category: string;
+            kind: components["schemas"]["RateRuleKindEnum"];
+            /** Format: date */
+            start_date?: string | null;
+            /**
+             * Format: date
+             * @description Last night, inclusive
+             */
+            end_date?: string | null;
+            weekdays?: number[];
+            /** Format: decimal */
+            nightly_price: string;
+            priority?: number;
+            closed_to_arrival?: boolean;
+        };
+        Reservation: {
+            /** Format: uuid */
+            readonly id: string;
+            reference: string;
+            guest_name: string;
+            status: components["schemas"]["ReservationStatusEnum"];
+            source: components["schemas"]["SourceEnum"];
+            currency: components["schemas"]["CurrencyEnum"];
+            readonly check_in: string;
+            readonly check_out: string;
+            readonly rooms_count: number;
+            readonly total: string;
+            version?: number;
+            locale: components["schemas"]["LocaleEnum"];
+            group_name?: string;
+            promo_code?: string;
+            special_requests?: string;
+            /** Format: date-time */
+            payment_due_at?: string | null;
+            guest: components["schemas"]["Guest"];
+            rooms: components["schemas"]["RoomLine"][];
+            notes: components["schemas"]["Note"][];
+            history: components["schemas"]["History"][];
+            readonly folio_id: string | null;
+            readonly cancellation_penalty: string;
+        };
+        ReservationCreateRequest: {
+            rooms: components["schemas"]["RoomRequestRequest"][];
+            promo_code?: string;
+            /** Format: uuid */
+            guest_id?: string;
+            guest?: components["schemas"]["NewGuestRequest"];
+            source: components["schemas"]["SourceEnum"];
+            status?: components["schemas"]["ReservationCreateStatusEnum"];
+            /** Format: date-time */
+            payment_due_at?: string;
+            locale?: components["schemas"]["LocaleEnum"];
+            group_name?: string;
+            special_requests?: string;
+            /** Format: decimal */
+            expected_total?: string;
+        };
+        /**
+         * @description * `confirmed` - confirmed
+         *     * `awaiting_payment` - awaiting_payment
+         *     * `pending` - pending
+         * @enum {string}
+         */
+        ReservationCreateStatusEnum: "confirmed" | "awaiting_payment" | "pending";
+        /**
+         * @description * `pending` - Pending
+         *     * `awaiting_payment` - Awaiting Payment
+         *     * `confirmed` - Confirmed
+         *     * `checked_in` - Checked In
+         *     * `checked_out` - Checked Out
+         *     * `cancelled` - Cancelled
+         *     * `no_show` - No Show
+         * @enum {string}
+         */
+        ReservationStatusEnum: "pending" | "awaiting_payment" | "confirmed" | "checked_in" | "checked_out" | "cancelled" | "no_show";
+        ReservationSummary: {
+            /** Format: uuid */
+            readonly id: string;
+            reference: string;
+            guest_name: string;
+            status: components["schemas"]["ReservationStatusEnum"];
+            source: components["schemas"]["SourceEnum"];
+            currency: components["schemas"]["CurrencyEnum"];
+            readonly check_in: string;
+            readonly check_out: string;
+            readonly rooms_count: number;
+            readonly total: string;
         };
         ResetPasswordRequest: {
             uid: string;
@@ -798,6 +2480,122 @@ export interface components {
             };
             permissions: components["schemas"]["PermissionsEnum"][];
         };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        Room: {
+            /** Format: uuid */
+            readonly id: string;
+            number: string;
+            /** Format: uuid */
+            category: string;
+            floor?: string;
+            service_state?: components["schemas"]["ServiceStateEnum"];
+            readonly housekeeping_status: components["schemas"]["HousekeepingStatusEnum"];
+            notes?: string;
+        };
+        RoomLine: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            category: string;
+            category_name: unknown;
+            /** Format: uuid */
+            rate_plan: string;
+            /** Format: date */
+            check_in: string;
+            /** Format: date */
+            check_out: string;
+            adults: number;
+            children_ages?: number[];
+            status: components["schemas"]["ReservationStatusEnum"];
+            readonly room_id: string | null;
+            readonly room_number: string | null;
+            readonly pinned: boolean;
+            readonly price: {
+                [key: string]: unknown;
+            };
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        RoomRequest: {
+            number: string;
+            /** Format: uuid */
+            category: string;
+            floor?: string;
+            service_state?: components["schemas"]["ServiceStateEnum"];
+            notes?: string;
+        };
+        RoomRequestRequest: {
+            /** Format: uuid */
+            category: string;
+            /** Format: uuid */
+            rate_plan: string;
+            /** Format: date */
+            check_in: string;
+            /** Format: date */
+            check_out: string;
+            adults: number;
+            children_ages?: number[];
+            services?: components["schemas"]["ServiceSelectionRequest"][];
+            tourist_exempt?: number;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        Service: {
+            /** Format: uuid */
+            readonly id: string;
+            code: string;
+            kind: components["schemas"]["ServiceKindEnum"];
+            name: {
+                [key: string]: unknown;
+            };
+            /** Format: decimal */
+            price: string;
+            currency: components["schemas"]["CurrencyEnum"];
+            price_basis: components["schemas"]["PriceBasisEnum"];
+            /** Format: uuid */
+            tax_category: string;
+            bookable_online?: boolean;
+            is_active?: boolean;
+        };
+        /**
+         * @description * `breakfast` - Breakfast
+         *     * `restaurant` - Restaurant
+         *     * `laundry` - Laundry
+         *     * `transfer` - Transfer
+         *     * `parking` - Parking
+         *     * `spa` - Spa
+         *     * `room_service` - Room Service
+         *     * `extra_bed` - Extra Bed
+         *     * `tour` - Tour
+         *     * `other` - Other
+         * @enum {string}
+         */
+        ServiceKindEnum: "breakfast" | "restaurant" | "laundry" | "transfer" | "parking" | "spa" | "room_service" | "extra_bed" | "tour" | "other";
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        ServiceRequest: {
+            code: string;
+            kind: components["schemas"]["ServiceKindEnum"];
+            name: {
+                [key: string]: unknown;
+            };
+            /** Format: decimal */
+            price: string;
+            currency: components["schemas"]["CurrencyEnum"];
+            price_basis: components["schemas"]["PriceBasisEnum"];
+            /** Format: uuid */
+            tax_category: string;
+            bookable_online?: boolean;
+            is_active?: boolean;
+        };
+        ServiceSelectionRequest: {
+            /** Format: uuid */
+            service: string;
+            quantity: number;
+        };
+        /**
+         * @description * `in_service` - In Service
+         *     * `out_of_service` - Out Of Service
+         * @enum {string}
+         */
+        ServiceStateEnum: "in_service" | "out_of_service";
         Session: {
             /** Format: uuid */
             readonly id: string;
@@ -825,6 +2623,16 @@ export interface components {
         SetupStatus: {
             configured: boolean;
         };
+        /**
+         * @description * `website` - Website
+         *     * `walk_in` - Walk In
+         *     * `phone` - Phone
+         *     * `email` - Email
+         *     * `staff` - Staff
+         *     * `other` - Other
+         * @enum {string}
+         */
+        SourceEnum: "website" | "walk_in" | "phone" | "email" | "staff" | "other";
         /** @description A staff member, identified by membership id. */
         Staff: {
             /** Format: uuid */
@@ -839,15 +2647,140 @@ export interface components {
             /** Format: date-time */
             last_login: string | null;
         };
-        /**
-         * @description * `setup` - Setup
-         *     * `live` - Live
-         * @enum {string}
-         */
-        StatusEnum: "setup" | "live";
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        TaxCategory: {
+            /** Format: uuid */
+            readonly id: string;
+            code: string;
+            name: {
+                [key: string]: unknown;
+            };
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        TaxCategoryRequest: {
+            code: string;
+            name: {
+                [key: string]: unknown;
+            };
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        TaxRate: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            jurisdiction: string;
+            /** Format: uuid */
+            category: string;
+            tax_code: string;
+            /**
+             * Format: decimal
+             * @description Percent
+             */
+            rate: string;
+            exemption_reason?: string;
+            /** Format: date */
+            valid_from: string;
+            /**
+             * Format: date
+             * @description Inclusive. Empty: open ended.
+             */
+            valid_to?: string | null;
+            note?: string;
+            readonly verified: boolean;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        TaxRateRequest: {
+            /** Format: uuid */
+            jurisdiction: string;
+            /** Format: uuid */
+            category: string;
+            tax_code: string;
+            /**
+             * Format: decimal
+             * @description Percent
+             */
+            rate: string;
+            exemption_reason?: string;
+            /** Format: date */
+            valid_from: string;
+            /**
+             * Format: date
+             * @description Inclusive. Empty: open ended.
+             */
+            valid_to?: string | null;
+            note?: string;
+        };
+        Tier: {
+            days_before: number;
+            penalty_type: components["schemas"]["PenaltyTypeEnum"];
+            /** Format: decimal */
+            value: string;
+        };
+        TierRequest: {
+            days_before: number;
+            penalty_type: components["schemas"]["PenaltyTypeEnum"];
+            /** Format: decimal */
+            value: string;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        TouristRule: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            jurisdiction: string;
+            basis: components["schemas"]["BasisEnum"];
+            /**
+             * Format: decimal
+             * @description Money, or percent
+             */
+            amount: string;
+            currency: components["schemas"]["CurrencyEnum"];
+            max_nights?: number | null;
+            min_age?: number;
+            months?: number[];
+            /** Format: uuid */
+            vat_category?: string | null;
+            /** Format: date */
+            valid_from: string;
+            /**
+             * Format: date
+             * @description Inclusive. Empty: open ended.
+             */
+            valid_to?: string | null;
+            note?: string;
+            readonly verified: boolean;
+        };
+        /** @description Relations can only point at records of the signed-in user's hotel. */
+        TouristRuleRequest: {
+            /** Format: uuid */
+            jurisdiction: string;
+            basis: components["schemas"]["BasisEnum"];
+            /**
+             * Format: decimal
+             * @description Money, or percent
+             */
+            amount: string;
+            currency: components["schemas"]["CurrencyEnum"];
+            max_nights?: number | null;
+            min_age?: number;
+            months?: number[];
+            /** Format: uuid */
+            vat_category?: string | null;
+            /** Format: date */
+            valid_from: string;
+            /**
+             * Format: date
+             * @description Inclusive. Empty: open ended.
+             */
+            valid_to?: string | null;
+            note?: string;
+        };
         TwoFactorSetup: {
             secret: string;
             otpauth_uri: string;
+        };
+        VersionRequest: {
+            version?: number;
         };
     };
     responses: never;
@@ -858,6 +2791,114 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    amenities_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Amenity"][];
+                };
+            };
+        };
+    };
+    amenities_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AmenityRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Amenity"];
+                };
+            };
+        };
+    };
+    amenities_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Amenity"];
+                };
+            };
+        };
+    };
+    amenities_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    amenities_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAmenityRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Amenity"];
+                };
+            };
+        };
+    };
     audit_logs_list: {
         parameters: {
             query?: {
@@ -1130,6 +3171,160 @@ export interface operations {
             };
         };
     };
+    availability_list: {
+        parameters: {
+            query: {
+                adults?: number;
+                check_in: string;
+                check_out: string;
+                children_ages?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Availability"][];
+                };
+            };
+        };
+    };
+    calendar_retrieve: {
+        parameters: {
+            query?: {
+                days?: number;
+                start?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Calendar"];
+                };
+            };
+        };
+    };
+    cancellation_policies_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CancellationPolicy"][];
+                };
+            };
+        };
+    };
+    cancellation_policies_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancellationPolicyRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CancellationPolicy"];
+                };
+            };
+        };
+    };
+    cancellation_policies_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CancellationPolicy"];
+                };
+            };
+        };
+    };
+    cancellation_policies_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    cancellation_policies_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCancellationPolicyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CancellationPolicy"];
+                };
+            };
+        };
+    };
     countries_profile_retrieve: {
         parameters: {
             query?: never;
@@ -1147,6 +3342,114 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CountryProfile"];
+                };
+            };
+        };
+    };
+    deposit_policies_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepositPolicy"][];
+                };
+            };
+        };
+    };
+    deposit_policies_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DepositPolicyRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepositPolicy"];
+                };
+            };
+        };
+    };
+    deposit_policies_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepositPolicy"];
+                };
+            };
+        };
+    };
+    deposit_policies_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deposit_policies_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedDepositPolicyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DepositPolicy"];
                 };
             };
         };
@@ -1194,6 +3497,120 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExchangeRate"];
+                };
+            };
+        };
+    };
+    folios_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Folio"];
+                };
+            };
+        };
+    };
+    guests_list: {
+        parameters: {
+            query?: {
+                /** @description The pagination cursor value. */
+                cursor?: string;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedGuestList"];
+                };
+            };
+        };
+    };
+    guests_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Guest"];
+                };
+            };
+        };
+    };
+    guests_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Guest"];
+                };
+            };
+        };
+    };
+    guests_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedGuestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Guest"];
                 };
             };
         };
@@ -1320,6 +3737,441 @@ export interface operations {
             };
         };
     };
+    length_discounts_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LengthDiscount"][];
+                };
+            };
+        };
+    };
+    length_discounts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LengthDiscountRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LengthDiscount"];
+                };
+            };
+        };
+    };
+    length_discounts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LengthDiscount"];
+                };
+            };
+        };
+    };
+    length_discounts_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    length_discounts_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedLengthDiscountRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LengthDiscount"];
+                };
+            };
+        };
+    };
+    maintenance_requests_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Maintenance"][];
+                };
+            };
+        };
+    };
+    maintenance_requests_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MaintenanceRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Maintenance"];
+                };
+            };
+        };
+    };
+    maintenance_requests_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMaintenanceUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Maintenance"];
+                };
+            };
+        };
+    };
+    maintenance_requests_block_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BlockRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    maintenance_requests_block_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    occupancy_fees_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OccupancyFee"][];
+                };
+            };
+        };
+    };
+    occupancy_fees_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OccupancyFeeRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OccupancyFee"];
+                };
+            };
+        };
+    };
+    occupancy_fees_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OccupancyFee"];
+                };
+            };
+        };
+    };
+    occupancy_fees_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    occupancy_fees_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedOccupancyFeeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OccupancyFee"];
+                };
+            };
+        };
+    };
+    photos_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    promotions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Promotion"][];
+                };
+            };
+        };
+    };
+    promotions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PromotionRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Promotion"];
+                };
+            };
+        };
+    };
+    promotions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Promotion"];
+                };
+            };
+        };
+    };
+    promotions_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedPromotionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Promotion"];
+                };
+            };
+        };
+    };
     public_hotel_retrieve: {
         parameters: {
             query?: never;
@@ -1354,6 +4206,423 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Locales"];
+                };
+            };
+        };
+    };
+    quotes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuoteRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Quote"];
+                };
+            };
+        };
+    };
+    rate_plans_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RatePlan"][];
+                };
+            };
+        };
+    };
+    rate_plans_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RatePlanRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RatePlan"];
+                };
+            };
+        };
+    };
+    rate_plans_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RatePlan"];
+                };
+            };
+        };
+    };
+    rate_plans_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedRatePlanRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RatePlan"];
+                };
+            };
+        };
+    };
+    rate_rules_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateRule"][];
+                };
+            };
+        };
+    };
+    rate_rules_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RateRuleRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateRule"];
+                };
+            };
+        };
+    };
+    rate_rules_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateRule"];
+                };
+            };
+        };
+    };
+    rate_rules_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    rate_rules_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedRateRuleRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RateRule"];
+                };
+            };
+        };
+    };
+    reservation_rooms_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedRoomChangeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reservation"];
+                };
+            };
+        };
+    };
+    reservation_rooms_assign_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reservation"];
+                };
+            };
+        };
+    };
+    reservations_list: {
+        parameters: {
+            query?: {
+                /** @description The pagination cursor value. */
+                cursor?: string;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                q?: string;
+                source?: string;
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedReservationSummaryList"];
+                };
+            };
+        };
+    };
+    reservations_create: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReservationCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reservation"];
+                };
+            };
+        };
+    };
+    reservations_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reservation"];
+                };
+            };
+        };
+    };
+    reservations_cancel_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CancelRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reservation"];
+                };
+            };
+        };
+    };
+    reservations_confirm_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["VersionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reservation"];
+                };
+            };
+        };
+    };
+    reservations_notes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Note"];
                 };
             };
         };
@@ -1425,6 +4694,335 @@ export interface operations {
             };
         };
     };
+    room_categories_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"][];
+                };
+            };
+        };
+    };
+    room_categories_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+        };
+    };
+    room_categories_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+        };
+    };
+    room_categories_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    room_categories_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCategoryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+        };
+    };
+    room_categories_photos_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["PhotoUploadRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Photo"];
+                };
+            };
+        };
+    };
+    rooms_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Room"][];
+                };
+            };
+        };
+    };
+    rooms_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoomRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Room"];
+                };
+            };
+        };
+    };
+    rooms_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Room"];
+                };
+            };
+        };
+    };
+    rooms_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    rooms_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedRoomRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Room"];
+                };
+            };
+        };
+    };
+    services_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Service"][];
+                };
+            };
+        };
+    };
+    services_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServiceRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Service"];
+                };
+            };
+        };
+    };
+    services_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Service"];
+                };
+            };
+        };
+    };
+    services_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedServiceRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Service"];
+                };
+            };
+        };
+    };
     setup_create: {
         parameters: {
             query?: never;
@@ -1463,6 +5061,348 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SetupStatus"];
+                };
+            };
+        };
+    };
+    tax_categories_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxCategory"][];
+                };
+            };
+        };
+    };
+    tax_categories_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaxCategoryRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxCategory"];
+                };
+            };
+        };
+    };
+    tax_jurisdictions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Jurisdiction"][];
+                };
+            };
+        };
+    };
+    tax_jurisdictions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JurisdictionRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Jurisdiction"];
+                };
+            };
+        };
+    };
+    tax_rates_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRate"][];
+                };
+            };
+        };
+    };
+    tax_rates_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaxRateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRate"];
+                };
+            };
+        };
+    };
+    tax_rates_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRate"];
+                };
+            };
+        };
+    };
+    tax_rates_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    tax_rates_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTaxRateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRate"];
+                };
+            };
+        };
+    };
+    tax_rates_verify_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRate"];
+                };
+            };
+        };
+    };
+    tax_tourist_rules_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TouristRule"][];
+                };
+            };
+        };
+    };
+    tax_tourist_rules_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TouristRuleRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TouristRule"];
+                };
+            };
+        };
+    };
+    tax_tourist_rules_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TouristRule"];
+                };
+            };
+        };
+    };
+    tax_tourist_rules_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    tax_tourist_rules_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTouristRuleRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TouristRule"];
+                };
+            };
+        };
+    };
+    tax_tourist_rules_verify_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TouristRule"];
                 };
             };
         };

@@ -1,9 +1,14 @@
+import logging
+
 from django.core.exceptions import PermissionDenied
+from django.db import IntegrityError
+from django.db.models import ProtectedError
 from django.http import Http404, JsonResponse
 from rest_framework import exceptions
 from rest_framework.response import Response
 
 CONTENT_TYPE = "application/problem+json"
+logger = logging.getLogger(__name__)
 
 
 class DomainError(Exception):
@@ -37,6 +42,12 @@ def problem_exception_handler(exc, context):
     from rest_framework.views import set_rollback
 
     headers = {}
+    if isinstance(exc, ProtectedError):
+        exc = DomainError("in_use", "Other records depend on this one.", status=409)
+    elif isinstance(exc, IntegrityError):
+        # A database constraint (uniqueness, overlap) refused the write.
+        logger.info("Integrity error: %s", exc)
+        exc = DomainError("conflict", "This conflicts with an existing record.", status=409)
     if isinstance(exc, DomainError):
         body = _body(exc.status, exc.code, exc.detail, exc.errors)
     else:

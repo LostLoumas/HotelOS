@@ -5,6 +5,7 @@
 .claude/settings.local.json
 
 backend/.venv/
+backend/media/
 backend/.coverage
 backend/.pytest_cache/
 backend/.ruff_cache/
