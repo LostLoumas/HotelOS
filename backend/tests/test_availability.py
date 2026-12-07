@@ -138,7 +138,7 @@ def test_unpaid_booking_is_cancelled_when_the_room_is_needed(db):
     world = World(rooms=1)
     due = timezone.now() + timedelta(days=1)
     unpaid = book(world, status="awaiting_payment", payment_due_at=due)
-    assert not unpaid.folios.exists()
+    assert not unpaid.folios.get().charges.exists()
     past = timezone.now() - timedelta(seconds=1)
     Reservation.objects.update(payment_due_at=past)
     RoomAllocation.objects.update(expires_at=past)

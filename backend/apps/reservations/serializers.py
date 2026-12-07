@@ -2,8 +2,9 @@ from rest_framework import serializers
 
 from apps.guests.api import GuestSerializer
 from apps.localization.countries import LOCALE_CHOICES
+from apps.payments import services as ledger
 
-from . import services
+from . import billing, services
 from .models import Reservation, ReservationNote, ReservationRoom, Status, StatusHistory
 
 
@@ -157,6 +158,7 @@ class ReservationSerializer(ReservationSummarySerializer):
     history = HistorySerializer(many=True)
     folio_id = serializers.SerializerMethodField()
     cancellation_penalty = serializers.SerializerMethodField()
+    outstanding = serializers.SerializerMethodField()
 
     class Meta(ReservationSummarySerializer.Meta):
         fields = [
@@ -174,11 +176,19 @@ class ReservationSerializer(ReservationSummarySerializer):
             "history",
             "folio_id",
             "cancellation_penalty",
+            "outstanding",
         ]
 
     def get_folio_id(self, r) -> str | None:
         folio = r.folios.first()
         return str(folio.id) if folio else None
+
+    def get_outstanding(self, r) -> str:
+        """Still to be collected, counting money already on its way."""
+        folio = r.folios.first()
+        if not folio:
+            return "0.00"
+        return f"{billing.expected(r, folio) - ledger.committed(folio):.2f}"
 
     def get_cancellation_penalty(self, r) -> str:
         return f"{services.penalty_for(r):.2f}"

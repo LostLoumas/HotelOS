@@ -13,7 +13,6 @@ class PaymentProvider(Protocol):
     def verify_webhook(self, headers: Mapping, body: bytes) -> VerifiedEvent: ...
     def fetch_status(self, provider_ref: str) -> ProviderStatus: ...
     def refund(self, provider_ref: str, amount: Money, key: str) -> RefundResult: ...
-    def fetch_settlements(self, period: DateRange) -> Iterable[Settlement]: ...
 ```
 
 `ProviderAction` tells the UI what to do next: `redirect`, `embed_iframe`, `show_reference`,
@@ -23,10 +22,18 @@ class PaymentProvider(Protocol):
 
 | Adapter | Methods | Status at Phase 4 |
 |---|---|---|
-| `fake` | all, with scripted outcomes | Built first; used in development and tests |
-| `offline` | cash, TPA, bank transfer | Fully working; staff record and confirm |
-| `stripe` (PT) | card, MB WAY, Multibanco | Real sandbox integration; confirm the merchant account is eligible for each method |
-| `emis_gpo` (AO) | Multicaixa Express, QR | Built only from the specification EMIS supplies during onboarding |
+| `fake` | all, with scripted outcomes | Built; only when `PAYMENTS_ALLOW_FAKE` is on (development and tests) |
+| offline (no adapter) | cash, TPA, bank transfer | Working; staff record and confirm |
+| `stripe` (PT, EUR) | card, MB WAY, Multibanco | Built on hosted Checkout; **not yet run against a Stripe account**. Confirm the merchant account is eligible for each method |
+| `emis_gpo` (AO) | Multicaixa Express, QR | Not built; waits for the specification EMIS supplies during onboarding |
+
+**Connecting Stripe.** In **Payments → Settings**, save the secret key and webhook signing secret
+(test keys in test mode; the key prefix must match the mode). The page then shows the webhook address,
+`/api/v1/webhooks/payments/stripe/{account}`. Register it in Stripe for these events:
+`checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+`checkout.session.async_payment_failed`, `checkout.session.expired`, `refund.updated`, `refund.failed`.
+Enable each payment method in the Stripe Dashboard. Multibanco is offered only for arrivals more than
+8 days ahead, because its reference stays payable for 7 days.
 
 Alternatives for Portugal if Stripe is not suitable: ifthenpay, Eupago or SIBS Gateway.
 
@@ -73,7 +80,7 @@ sequenceDiagram
 
 - Deposits are ordinary payments with `purpose=deposit`, driven by the rate plan's deposit policy.
 - Refunds are separate rows, idempotent, capped at the amount paid, permission-checked and audited. Cash, TPA and transfer refunds are recorded manually with a reference.
-- Reconciliation imports provider settlements or a bank CSV, matches by reference and amount, records fees, and lists exceptions. Currencies are never mixed in a batch.
+- Reconciliation takes a pasted CSV (provider settlements or a bank export), matches by reference and amount, records fees, and lists exceptions. Currencies are never mixed in a batch.
 
 ## 7.6 Currency
 
@@ -83,5 +90,4 @@ this online.
 
 ## 7.7 Card data
 
-Hosted fields or redirect only. HotelOS stores the provider reference, brand and last four digits at
-most.
+Hosted fields or redirect only. HotelOS stores the provider reference; no card data.

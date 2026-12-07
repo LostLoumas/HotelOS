@@ -31,6 +31,10 @@ PUBLIC = {
     "public/bookings/<str:reference>",
     "public/bookings/<str:reference>/cancel",
     "public/booking-links",
+    "public/bookings/<str:reference>/payments",
+    "public/payments/<uuid:pk>/status",
+    "public/fake-payments/<uuid:pk>",
+    "webhooks/payments/<slug:provider>/<uuid:account>",
     "auth/csrf",
     "auth/login",
     "auth/refresh",
@@ -91,7 +95,11 @@ def test_anonymous_requests_are_refused(client, db):
 
 
 def _fill(route):
-    return route.replace("<uuid:pk>", str(uuid.uuid4())).replace("<str:code>", "PT")
+    return (
+        route.replace("<uuid:pk>", str(uuid.uuid4()))
+        .replace("<str:code>", "PT")
+        .replace("<slug:provider>", "fake")
+    )
 
 
 @pytest.mark.parametrize("abbreviation", catalog.ROLES)

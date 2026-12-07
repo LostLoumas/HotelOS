@@ -3,6 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { Bill } from "@/components/bill";
 import { PriceLines, type Price } from "@/components/price-lines";
 import { RecordForm, type Row } from "@/components/resource";
 import {
@@ -191,6 +192,16 @@ export default function ReservationPage() {
             </Card>
           );
         })}
+
+        {can("payments.view") && reservation.folio_id && (
+          <Bill
+            // Reload the bill when the booking itself changes.
+            key={`${reservation.folio_id}-${version}`}
+            folioId={reservation.folio_id}
+            outstanding={reservation.outstanding}
+            onChange={reload}
+          />
+        )}
 
         {can("reservations.cancel") && OPEN.includes(status) && (
           <Card title={t("cancelTitle")}>

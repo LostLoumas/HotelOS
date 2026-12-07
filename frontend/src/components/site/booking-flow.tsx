@@ -16,6 +16,7 @@ import { useDisplay } from "@/lib/format";
 import { randomKey } from "@/lib/random";
 import { useLoad } from "@/lib/use-load";
 import { NightStrip } from "./night-strip";
+import { PayPanel } from "./pay-panel";
 import { defaultStay, StayFields, stayQuery, type Stay } from "./search-form";
 import { CancellationTerms } from "./terms";
 
@@ -683,10 +684,13 @@ function Review({
                     checked={method === value}
                     onChange={() => setMethod(value)}
                   />
-                  {t(value as "at_hotel" | "bank_transfer")}
+                  {t(value as "at_hotel")}
                 </label>
               ))}
               {method === "bank_transfer" && <p className="text-sm text-muted">{t("bankHint")}</p>}
+              {method && method !== "bank_transfer" && method !== "at_hotel" && (
+                <p className="text-sm text-muted">{t("onlineHint")}</p>
+              )}
             </fieldset>
           )}
           <div>
@@ -741,6 +745,18 @@ function Done({
       <div className="w-full max-w-md">
         <NightStrip checkIn={stay.check_in} checkOut={stay.check_out} />
       </div>
+      {Number(booking.due_now) > 0 && booking.pay_methods.length > 0 && (
+        <PayPanel
+          reference={booking.reference}
+          token={booking.token}
+          amount={booking.due_now}
+          currency={booking.currency}
+          // The way of paying they picked comes first.
+          methods={[...booking.pay_methods].sort(
+            (a, b) => Number(b === booking.payment_method) - Number(a === booking.payment_method),
+          )}
+        />
+      )}
       <p>{t("email", { email: booking.email })}</p>
       {booking.bank_details && booking.payment_due_at && (
         <Notice>

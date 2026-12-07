@@ -3,9 +3,11 @@
 Hotel reservation and management system for a hotel in Portugal or Angola.
 
 - Design documents: [docs/](docs/README.md)
-- Current state: **Phases 1 to 3**: rooms, rates, taxes, availability, staff reservations,
-  calendar, maintenance blocks, and the public website with online booking. Guests pay at the hotel
-  or by bank transfer; there is no online payment or fiscal integration yet.
+- Current state: **Phases 1 to 4**: rooms, rates, taxes, availability, staff reservations,
+  calendar, maintenance blocks, the public website with online booking, bills, payments, refunds,
+  reconciliation and invoice records. The Stripe connection has **not been run against a real Stripe
+  account**, there is no Multicaixa connection, and HotelOS does not issue fiscal invoices: they come
+  from your certified software. See the [Phase 4 notes](docs/09-roadmap.md).
 
 ## Run it locally
 
@@ -45,8 +47,11 @@ To take a first booking, add in this order: tax rates (**Taxes**), a room catego
 pre-filled; ask an accountant for them.
 
 To open online booking, also publish a room category, then go to **Website**: write the privacy
-notice and booking terms, choose how guests pay, have the accountant verify the tax rate (**Taxes**),
+notice and booking terms, choose how guests pay, set up invoicing (**Payments → Settings**), have the accountant verify the tax rate (**Taxes**),
 and press **Open online booking**. From then on only verified tax rates are used.
+
+To try online payment in development, activate **Test gateway** under **Payments → Settings**; no money
+moves. For Stripe, see [docs/07-payments.md](docs/07-payments.md).
 
 Run `uv run --directory backend python manage.py migrate`
 again after pulling changes.

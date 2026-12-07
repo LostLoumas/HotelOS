@@ -1,6 +1,8 @@
 # HotelOS design pack
 
-Status: approved. **Phases 1 to 3 are built**; later phases are not.
+Status: approved. **Phases 1 to 4 are built**; later phases are not. Phase 4 has not met its exit
+test: no payment has run against a real Stripe sandbox, and no certified invoicing provider is
+connected (see [09-roadmap.md](09-roadmap.md)).
 
 | # | Deliverable |
 |---|---|

@@ -35,6 +35,21 @@ Phase 3 notes:
   Before launch (Phase 7), consider a bot check on holds and bookings: someone could otherwise hold
   rooms repeatedly, or send confirmation emails to an address that is not theirs.
 
+Phase 4 notes:
+
+- **Not yet met:** the Stripe adapter is tested against mocks and signature checks only. It needs a
+  sandbox account, with each method enabled in the Stripe Dashboard, and an end-to-end run.
+- No EMIS adapter: there is no specification yet. An Angolan hotel runs on bank transfer, TPA and cash.
+- No certified invoicing provider. Staff issue invoices in their certified software and record the
+  numbers, or use the test adapter in development. No SAF-T export or e-invoicing.
+- A credit note always credits the whole invoice.
+- Cancellation penalties are posted without tax, and deposits are not invoiced separately. The
+  accountant must confirm how both are to be treated.
+- Second approval for refunds is off until the hotel sets a limit per currency.
+- Reconciliation takes a pasted CSV; provider settlements are not fetched.
+- Money held on a cancelled booking is flagged for staff, who refund it by hand.
+- Opening online booking now also requires invoicing to be set up.
+
 Security controls are built in from Phase 1. Phase 7 reviews them rather than adding them.
 
 ## Phase 1 work breakdown

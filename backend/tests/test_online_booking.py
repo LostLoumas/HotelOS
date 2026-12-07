@@ -270,7 +270,12 @@ def test_go_live_needs_the_whole_checklist(db):
     owner = client_for(build_user(world.hotel))
     state = owner.get("/api/v1/website/go-live").data
     assert not state["live"]
-    assert {i["code"] for i in state["items"] if not i["ok"]} >= {"tax", "payment", "legal"}
+    assert {i["code"] for i in state["items"] if not i["ok"]} >= {
+        "tax",
+        "payment",
+        "legal",
+        "fiscal",
+    }
     refused = owner.post("/api/v1/website/go-live", {"live": True}, format="json")
     assert refused.data["code"] == "not_ready"
 
@@ -285,6 +290,8 @@ def test_go_live_needs_the_whole_checklist(db):
         format="json",
     )
     assert saved.status_code == 200, saved.data
+    invoicing = owner.patch("/api/v1/fiscal/provider", {"adapter": "manual"}, format="json")
+    assert invoicing.status_code == 200, invoicing.data
     hotel = Hotel.objects.select_related("settings").get(pk=world.hotel.pk)
     assert all(i["ok"] for i in website.checklist(hotel)), website.checklist(hotel)
     assert owner.post("/api/v1/website/go-live", {"live": True}, format="json").data["live"]

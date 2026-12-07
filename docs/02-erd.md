@@ -65,7 +65,6 @@ erDiagram
 erDiagram
   FOLIO ||--o{ FOLIO_CHARGE : accrues
   FOLIO ||--o{ PAYMENT : settled_by
-  PAYMENT ||--o{ PAYMENT_ATTEMPT : tries
   PAYMENT ||--o{ REFUND : reversed_by
   PROVIDER_ACCOUNT ||--o{ PAYMENT : processes
   PROVIDER_ACCOUNT ||--o{ WEBHOOK_EVENT : receives

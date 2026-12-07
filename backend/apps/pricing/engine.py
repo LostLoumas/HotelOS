@@ -195,6 +195,14 @@ def _deposit(policy, room_gross: list[Decimal], total: Decimal, check_in: date, 
     return {"amount": f"{min(amount, total):.2f}", "due_on": due.isoformat()}
 
 
+def extra_line(hotel, service: Service, quantity: int, day: date) -> dict:
+    """One service added to a bill during the stay, taxed as on that day."""
+    lines = _Lines(hotel.settings.prices_include_tax)
+    rate = TaxResolver(hotel).rate(service.tax_category_id, day)
+    lines.add("service", day, quantity, service.price, rate, name=service.name)
+    return lines.items[0]
+
+
 def price(hotel, stay: StayRequest, today: date, resolver: TaxResolver | None = None) -> dict:
     days = _check_stay(stay)
     plan = stay.rate_plan

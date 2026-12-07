@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { NightStrip } from "@/components/site/night-strip";
+import { PayPanel } from "@/components/site/pay-panel";
 import { Button, Notice } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { ApiError, request, type Schemas } from "@/lib/api/client";
@@ -93,6 +94,7 @@ function BookingCard({
 }) {
   const t = useTranslations("site.manage");
   const done = useTranslations("site.done");
+  const pay = useTranslations("site.pay");
   const locale = useLocale();
   const { errorText } = useMessages();
   const { money, day, option } = useDisplay();
@@ -157,6 +159,22 @@ function BookingCard({
           </p>
           <p className="mt-2 font-medium whitespace-pre-line">{booking.bank_details}</p>
         </Notice>
+      )}
+      {Number(booking.paid) > 0 && (
+        <p className="text-sm">
+          {pay("paid", {
+            amount: money(Number(booking.paid) - Number(booking.refunded), booking.currency),
+          })}
+        </p>
+      )}
+      {Number(booking.due_now) > 0 && booking.pay_methods.length > 0 && (
+        <PayPanel
+          reference={booking.reference}
+          token={token}
+          amount={booking.due_now}
+          currency={booking.currency}
+          methods={booking.pay_methods}
+        />
       )}
       {booking.status === "cancelled" && <Notice>{t("cancelled")}</Notice>}
       {failure && <Notice tone="error">{failure}</Notice>}

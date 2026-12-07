@@ -16,6 +16,7 @@ dependencies = [
     "dj-database-url>=2.3",
     "tzdata",
     "pillow>=11",
+    "stripe>=12",
 ]
 
 [dependency-groups]
@@ -53,6 +54,7 @@ type = "layers"
 layers = [
     "apps.maintenance",
     "apps.notifications",
+    "apps.invoicing",
     "apps.reservations",
     "apps.website",
     "apps.payments",

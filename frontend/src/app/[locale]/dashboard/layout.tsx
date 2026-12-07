@@ -13,6 +13,13 @@ const NAV = [
   { href: "/dashboard", key: "overview", permission: null },
   { href: "/dashboard/calendar", key: "calendar", permission: "reservations.view" },
   { href: "/dashboard/reservations", key: "reservations", permission: "reservations.view" },
+  // Settings live here too, and the system administrator may configure without seeing money.
+  {
+    href: "/dashboard/payments",
+    key: "payments",
+    permission: "payments.view payments.configure invoices.configure",
+  },
+  { href: "/dashboard/invoices", key: "invoices", permission: "invoices.view" },
   { href: "/dashboard/rooms", key: "rooms", permission: "rooms.view" },
   { href: "/dashboard/rates", key: "rates", permission: "rates.view" },
   { href: "/dashboard/taxes", key: "taxes", permission: "tax.view" },
@@ -64,7 +71,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   const items = NAV.filter(
     (item) =>
-      !item.permission || (!me.must_set_up_2fa && me.permissions.includes(item.permission)),
+      !item.permission ||
+      (!me.must_set_up_2fa &&
+        item.permission.split(" ").some((code) => me.permissions.includes(code))),
   );
 
   async function signOut() {
@@ -74,8 +83,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <SessionContext.Provider value={{ me, reload }}>
-      <div className="min-h-dvh md:grid md:grid-cols-[14rem_1fr]">
-        <aside className="flex flex-col gap-4 bg-ink p-4 text-paper md:sticky md:top-0 md:h-dvh md:overflow-y-auto">
+      <div className="min-h-dvh md:grid md:grid-cols-[14rem_1fr] print:block">
+        <aside className="flex flex-col print:hidden gap-4 bg-ink p-4 text-paper md:sticky md:top-0 md:h-dvh md:overflow-y-auto">
           <div>
             <p className="font-display text-xl">{me.hotel?.name || "HotelOS"}</p>
             <p className="text-xs text-paper/60">{me.full_name}</p>

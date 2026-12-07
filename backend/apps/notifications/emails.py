@@ -8,6 +8,7 @@ from django.core.mail import EmailMessage
 
 from apps.core import outbox
 from apps.hotels.models import Hotel
+from apps.payments.models import Payment
 from apps.reservations import links
 from apps.reservations.models import Reservation, Status
 from apps.website import services as website
@@ -30,6 +31,13 @@ TEXT = {
         "transfer": "Para confirmar, transfira {amount} até {due}, indicando a referência "
         "{reference}:",
         "at_hotel": "O pagamento é feito no hotel.",
+        "pay_online": "Para confirmar, conclua o pagamento online até {due}.",
+        "received_subject": "Pagamento recebido: reserva {reference}",
+        "received_body": "Recebemos o seu pagamento de {amount} para a reserva {reference}.",
+        "not_fiscal": "Esta mensagem não é uma fatura.",
+        "failed_subject": "Pagamento não concluído: reserva {reference}",
+        "failed_body": "O pagamento de {amount} para a reserva {reference} não foi concluído. "
+        "Pode tentar novamente através da sua reserva.",
         "manage": "Ver ou cancelar a reserva:\n{link}",
         "view": "Ver a reserva:\n{link}",
         "penalty": "Taxa de cancelamento: {amount}",
@@ -51,6 +59,13 @@ TEXT = {
         "total": "Total: {amount}",
         "transfer": "To confirm it, transfer {amount} by {due}, quoting {reference}:",
         "at_hotel": "You pay at the hotel.",
+        "pay_online": "To confirm it, finish your online payment by {due}.",
+        "received_subject": "Payment received: booking {reference}",
+        "received_body": "We received your payment of {amount} for booking {reference}.",
+        "not_fiscal": "This message is not an invoice.",
+        "failed_subject": "Payment not completed: booking {reference}",
+        "failed_body": "Your payment of {amount} for booking {reference} did not go through. "
+        "You can try again from your booking.",
         "manage": "View or cancel your booking:\n{link}",
         "view": "View your booking:\n{link}",
         "penalty": "Cancellation fee: {amount}",
@@ -155,6 +170,12 @@ def send_reservation_email(payload: dict) -> None:
             + "\n"
             + website.content_for(hotel).bank_details
         )
+    if kind == Status.AWAITING_PAYMENT and reservation.payment_method not in (
+        "",
+        "bank_transfer",
+    ):
+        due = reservation.payment_due_at.astimezone(ZoneInfo(hotel.timezone or "UTC"))
+        parts.append(text["pay_online"].format(due=f"{_day(due, language)} {due:%H:%M}"))
     if kind == Status.CONFIRMED and reservation.payment_method == "at_hotel":
         parts.append(text["at_hotel"])
     if penalty := Decimal(payload.get("penalty", "0")):
@@ -163,6 +184,40 @@ def send_reservation_email(payload: dict) -> None:
     parts.append(text[action].format(link=_link(locale, links.booking_token(reservation))))
     subject = text[kind].format(reference=reservation.reference)
     _send(hotel, reservation.guest.email, subject, parts)
+
+
+@outbox.handler("payment.email")
+def send_payment_email(payload: dict) -> None:
+    payment = Payment.objects.select_related(
+        "folio__reservation__guest", "folio__reservation__hotel"
+    ).get(id=payload["payment_id"])
+    reservation = payment.folio.reservation
+    if not reservation.guest.email:
+        return
+    kind = payload["kind"]
+    # Paid in the meantime by another attempt: do not report a failure.
+    if kind == "failed" and reservation.status != Status.AWAITING_PAYMENT:
+        return
+    language = _language(reservation.locale)
+    text = TEXT[language]
+    values = {
+        "reference": reservation.reference,
+        "amount": _money(payment.amount, payment.currency, language),
+    }
+    parts = [
+        text["hello"].format(name=reservation.guest.full_name),
+        text[f"{kind}_body"].format(**values),
+    ]
+    if kind == "received":
+        parts.append(text["not_fiscal"])
+    token = links.booking_token(reservation)
+    parts.append(text["view"].format(link=_link(reservation.locale, token)))
+    _send(
+        reservation.hotel,
+        reservation.guest.email,
+        text[f"{kind}_subject"].format(**values),
+        parts,
+    )
 
 
 @outbox.handler("reservation.access_link")

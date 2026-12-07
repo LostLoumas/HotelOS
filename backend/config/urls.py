@@ -15,6 +15,7 @@ api = [
     path("", include("apps.pricing.urls")),
     path("", include("apps.guests.urls")),
     path("", include("apps.payments.urls")),
+    path("", include("apps.invoicing.urls")),
     path("", include("apps.website.urls")),
     path("", include("apps.reservations.urls")),
     path("", include("apps.maintenance.urls")),

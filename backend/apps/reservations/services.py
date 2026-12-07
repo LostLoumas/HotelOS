@@ -15,6 +15,7 @@ from apps.core.errors import DomainError
 from apps.guests.models import Guest
 from apps.hotels.models import Hotel
 from apps.payments import services as folios
+from apps.payments.models import Folio, Payment
 from apps.pricing import engine
 from apps.pricing.models import PriceSnapshot, Promotion, Quote, RatePlan
 from apps.rooms.models import Room, RoomCategory
@@ -264,6 +265,8 @@ def create(hotel_id, data: dict, actor) -> Reservation:
     availability.allocate(hotel, claims, RoomAllocation.Kind.BOOKING, due)
     _redeem_promotion(hotel, promo_code)
     _history(reservation, "", actor)
+    # The bill exists from the start, so a deposit can be taken before confirmation.
+    folios.folio_for(hotel.id, reservation, reservation.currency)
     if status == Status.CONFIRMED:
         _post_charges(reservation, actor)
     if status != Status.PENDING:
@@ -333,9 +336,57 @@ def cancel(hotel_id, pk, actor, reason="", waive_penalty=False, version=None) ->
                 obj=reservation,
                 changes={"amount": str(penalty)},
             )
+    for folio_id in (
+        Folio.objects.filter(
+            reservation=reservation,
+            payments__status=Payment.Status.PENDING,
+            payments__provider_account__isnull=False,
+        )
+        .values_list("id", flat=True)
+        .distinct()
+    ):
+        # Nobody should be able to finish paying for a cancelled booking.
+        outbox.publish("payment.close", {"folio_id": str(folio_id)})
     if not was_pending:
         charged = penalty if was_confirmed and not waive_penalty else ZERO
         _notify(reservation, Status.CANCELLED, penalty=str(charged))
+    return reservation
+
+
+@transaction.atomic
+def reinstate(hotel_id, pk) -> Reservation:
+    """A payment arrived after the booking expired: book the rooms again if they are still free.
+
+    The only way out of cancelled. Raises when a room is no longer available.
+    """
+    reservation = _locked(hotel_id, pk)
+    if reservation.status != Status.CANCELLED or reservation.cancel_reason != "expired":
+        raise DomainError("invalid_status", "This booking cannot be restored.", status=409)
+    hotel = Hotel.objects.select_related("settings").get(pk=hotel_id)
+    lines = list(reservation.rooms.select_related("category"))
+    if min(line.check_in for line in lines) < availability.business_date(hotel):
+        raise DomainError("invalid_dates", "The arrival date has passed.", status=409)
+    availability.allocate(
+        hotel,
+        [
+            availability.Claim(
+                line.category,
+                availability.stay_range(line.check_in, line.check_out),
+                {"reservation_room": line},
+            )
+            for line in lines
+        ],
+        RoomAllocation.Kind.BOOKING,
+        None,
+    )
+    reservation.status = Status.CONFIRMED
+    reservation.cancelled_at, reservation.cancel_reason = None, ""
+    reservation.version += 1
+    reservation.save()
+    reservation.rooms.update(status=Status.CONFIRMED, updated_at=timezone.now())
+    _history(reservation, Status.CANCELLED, None, "paid_late")
+    _post_charges(reservation, None)
+    _notify(reservation, Status.CONFIRMED)
     return reservation
 
 

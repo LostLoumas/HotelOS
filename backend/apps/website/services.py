@@ -6,6 +6,7 @@ from apps.audit import services as audit
 from apps.availability.services import business_date
 from apps.core.errors import DomainError
 from apps.hotels.models import Hotel
+from apps.payments import services as payments
 from apps.pricing.models import RateRule
 from apps.rooms.models import Room
 from apps.taxation.models import TaxRate
@@ -17,13 +18,29 @@ def content_for(hotel) -> SiteContent:
     return SiteContent.objects.get_or_create(hotel=hotel)[0]
 
 
-def payment_options(content: SiteContent) -> list[str]:
-    options = []
+def payment_options(content: SiteContent, currency: str = "") -> list[str]:
+    """What this hotel accepts online for a currency: its own choices and connected providers."""
+    options = sorted(
+        payments.online_methods(content.hotel, currency or content.hotel.default_currency)
+    )
     if content.pay_at_hotel:
         options.append("at_hotel")
     if content.bank_transfer and content.bank_details.strip():
         options.append("bank_transfer")
     return options
+
+
+_checks: dict = {}
+
+
+def register_check(code: str):
+    """Let a module above this one add an item to the go-live checklist."""
+
+    def register(function):
+        _checks[code] = function
+        return function
+
+    return register
 
 
 def _written(text: dict, locales) -> bool:
@@ -59,6 +76,7 @@ def checklist(hotel) -> list[dict]:
         "payment": bool(payment_options(content)),
         "legal": _written(content.privacy_policy, locales) and _written(content.terms, locales),
     }
+    results.update({code: check(hotel) for code, check in _checks.items()})
     return [{"code": code, "ok": ok} for code, ok in results.items()]
 
 

@@ -19,6 +19,9 @@ from apps.core.errors import DomainError
 from apps.core.views import PublicAPIView
 from apps.hotels.api import public_hotel
 from apps.localization.countries import LOCALE_CHOICES
+from apps.payments import services as ledger
+from apps.payments.models import ONLINE_METHODS, OPEN, Payment
+from apps.payments.providers import ProviderError
 from apps.pricing import engine
 from apps.pricing.models import RatePlan, RateRule
 from apps.rooms.api import AmenitySerializer, PhotoSerializer
@@ -26,7 +29,7 @@ from apps.rooms.models import Room, RoomCategory
 from apps.services.models import Service
 from apps.website import services as website
 
-from . import links, online, services
+from . import billing, links, online, services
 from .models import Reservation, Status
 from .serializers import SearchSerializer, ServiceSelectionSerializer
 
@@ -372,7 +375,7 @@ class Quotes(_Throttled):
                     "deposit": result["deposit"],
                     "expires_at": quote.expires_at,
                     "payment_methods": online.payment_methods(
-                        hotel, data["rooms"], result["deposit"]
+                        hotel, data["rooms"], result["deposit"], quote.currency
                     ),
                     "rooms": result["rooms"],
                 }
@@ -425,7 +428,7 @@ class BookingRequestSerializer(serializers.Serializer):
     hold = serializers.CharField(max_length=64)
     quote = serializers.UUIDField()
     guest = BookingGuestSerializer()
-    payment_method = serializers.ChoiceField(choices=["at_hotel", "bank_transfer"])
+    payment_method = serializers.ChoiceField(choices=["at_hotel", "bank_transfer", *ONLINE_METHODS])
     locale = serializers.ChoiceField(choices=LOCALE_CHOICES)
     special_requests = serializers.CharField(max_length=2000, required=False, allow_blank=True)
     accept_terms = serializers.BooleanField()
@@ -448,6 +451,15 @@ class PublicStaySerializer(serializers.Serializer):
     price = serializers.JSONField()
 
 
+class PublicPaymentSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    status = serializers.CharField()
+    method = serializers.CharField()
+    amount = serializers.CharField()
+    currency = serializers.CharField()
+    instructions = serializers.JSONField()
+
+
 class PublicBookingSerializer(serializers.Serializer):
     reference = serializers.CharField()
     status = serializers.CharField()
@@ -461,7 +473,17 @@ class PublicBookingSerializer(serializers.Serializer):
     bank_details = serializers.CharField(allow_blank=True)
     cancellable = serializers.BooleanField()
     cancellation_penalty = serializers.CharField()
+    paid = serializers.CharField()
+    refunded = serializers.CharField()
+    due_now = serializers.CharField()
+    pay_methods = serializers.ListField(child=serializers.CharField())
+    payment = serializers.SerializerMethodField(allow_null=True)
     rooms = PublicStaySerializer(many=True)
+
+    @extend_schema_field(PublicPaymentSerializer(allow_null=True))
+    def get_payment(self, booking):
+        latest = booking["payment"]
+        return PublicPaymentSerializer(latest).data if latest else None
 
 
 class CreatedBookingSerializer(PublicBookingSerializer):
@@ -479,7 +501,32 @@ def _booking(reservation: Reservation) -> dict:
         reservation.status == Status.AWAITING_PAYMENT
         and reservation.payment_method == "bank_transfer"
     )
+    folio = reservation.folios.filter(currency=reservation.currency).first()
+    paid = refunded = Decimal("0.00")
+    latest = None
+    if folio:
+        paid, refunded = ledger.received(folio), ledger.refunded(folio)
+        latest = folio.payments.first()
+        due = billing.due_now(reservation, folio)
+    else:
+        wanted = {
+            Status.AWAITING_PAYMENT: deposit or total,
+            Status.CONFIRMED: total,
+            Status.CHECKED_IN: total,
+        }
+        due = wanted.get(reservation.status, Decimal("0.00"))
+    pay_methods = []
+    if due > 0:
+        pay_methods = sorted(ledger.online_methods(reservation.hotel, reservation.currency))
+        first = min(line.check_in for line in lines)
+        if (first - availability.business_date(reservation.hotel)).days <= billing.VOUCHER_DAYS:
+            pay_methods = [m for m in pay_methods if m != "multibanco"]
     return {
+        "paid": f"{paid:.2f}",
+        "refunded": f"{refunded:.2f}",
+        "due_now": f"{due:.2f}",
+        "pay_methods": pay_methods,
+        "payment": latest,
         "reference": reservation.reference,
         "status": reservation.status,
         "guest_name": reservation.guest.full_name,
@@ -577,6 +624,54 @@ class BookingCancel(_Throttled):
         data = _valid(CancelRequestSerializer, request.data)
         reservation = online.cancel(_one(request, reference), data["expected_penalty"])
         return Response(PublicBookingSerializer(_booking(reservation)).data)
+
+
+class PayRequestSerializer(serializers.Serializer):
+    method = serializers.ChoiceField(choices=ONLINE_METHODS)
+    locale = serializers.ChoiceField(choices=LOCALE_CHOICES)
+
+
+class BookingPayments(_Throttled):
+    throttle_scope = "booking"
+
+    @extend_schema(
+        parameters=[
+            TOKEN_HEADER,
+            OpenApiParameter("Idempotency-Key", str, "header", required=True),
+        ],
+        request=PayRequestSerializer,
+        responses={201: PublicPaymentSerializer},
+    )
+    def post(self, request, reference):
+        data = _valid(PayRequestSerializer, request.data)
+        payment = billing.pay_online(
+            _one(request, reference),
+            data["method"],
+            request.headers.get("Idempotency-Key", ""),
+            data["locale"],
+        )
+        return Response(PublicPaymentSerializer(payment).data, status=201)
+
+
+class PaymentStatus(_Throttled):
+    """Polled by the return page while a payment is on its way."""
+
+    throttle_scope = "search"
+
+    @extend_schema(parameters=[TOKEN_HEADER], responses=PublicPaymentSerializer)
+    def get(self, request, pk):
+        payment = get_object_or_404(
+            Payment.objects.select_related("provider_account__hotel"),
+            pk=pk,
+            folio__reservation__in=_mine(request).values("id"),
+        )
+        # Ask the provider too, at most every few seconds: callbacks can be late.
+        if payment.status in OPEN and cache.add(f"payment-poll:{payment.id}", 1, 5):
+            try:
+                payment = ledger.refresh(payment)
+            except ProviderError:
+                pass
+        return Response(PublicPaymentSerializer(payment).data)
 
 
 class LinkRequestSerializer(serializers.Serializer):

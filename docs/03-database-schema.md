@@ -104,22 +104,22 @@ a child or tourist-tax rule needs it.
 
 | Table | Columns | Constraints |
 |---|---|---|
-| `folio` | reservation_id, currency, status (`open`,`closed`), payment_status | unique (reservation_id, currency); unique (id, currency) |
-| `folio_charge` | folio_id, currency, type (`room`,`service`,`tourist_tax`,`penalty`,`discount`,`adjustment`), description, service_date, quantity, unit_price, net, tax, gross, tax_rate_id, reverses_id, posted_by | FK (folio_id, currency) → folio; immutable, corrected by reversal |
-| `provider_account` | provider, method_types[], country_code, mode (`sandbox`,`live`), credentials🔒, is_active | |
-| `payment` | folio_id, currency, amount, method, provider_account_id, purpose (`deposit`,`balance`,`full`), status, provider_ref, idempotency_key, expires_at, paid_at, recorded_by, instructions JSONB | FK (folio_id, currency) → folio; amount > 0; unique idempotency_key; unique (provider_account_id, provider_ref) |
-| `payment_attempt` | payment_id, request_meta, response_meta, error_code | secrets and personal data redacted |
-| `refund` | payment_id, currency, amount, status, reason, provider_ref, requested_by, approved_by, idempotency_key | sum of refunds ≤ payment (checked under row lock) |
-| `webhook_event` | provider_account_id, external_id, signature_ok, payload, received_at, processed_at, error | unique (provider_account_id, external_id) |
-| `reconciliation_batch` | provider_account_id, currency, period, source_file_key, status | |
-| `reconciliation_line` | batch_id, payment_id, external_ref, amount, fee, status (`matched`,`mismatch`,`unmatched`) | |
+| `folio` | reservation_id, currency, status (`open`,`closed`); payment status is computed | unique (reservation_id, currency); unique (id, currency) |
+| `folio_charge` | folio_id, currency, type (`room`,`service`,`tourist_tax`,`penalty`,`adjustment`), source_id, description, service_date, quantity, unit_price, net, tax, gross, tax_rate_id, reverses_id, posted_by | FK (folio_id, currency) → folio; immutable, corrected by reversal |
+| `provider_account` | provider, method_types[], mode (`sandbox`,`live`), credentials🔒, is_active | unique (hotel_id, provider) |
+| `payment` | folio_id, currency, amount, method, provider_account_id, purpose (`deposit`,`balance`,`full`), status, provider_ref, reference, attention, idempotency_key, expires_at, paid_at, recorded_by, instructions JSONB | FK (folio_id, currency) → folio; amount > 0; unique idempotency_key; unique (provider_account_id, provider_ref) |
+| `refund` | payment_id, currency, amount, status, reason, reference, provider_ref, requested_by, approved_by, idempotency_key, completed_at | sum of refunds ≤ payment (checked under row lock) |
+| `webhook_event` | provider_account_id, external_id, kind, object_ref, event_type, processed_at (verified events only; bodies are not kept) | unique (provider_account_id, external_id) |
+| `payment_settings` | refund_approval_above JSONB (per currency) | one per hotel |
+| `reconciliation_batch` | provider_account_id (empty for a bank statement), currency, label, created_by | |
+| `reconciliation_line` | batch_id, payment_id, external_ref, amount, fee, status (`matched`,`mismatch`,`unmatched`) | a payment is matched once |
 
 ## 3.9 invoicing
 
 | Table | Columns | Constraints |
 |---|---|---|
-| `fiscal_provider_config` | adapter, country_code, mode, credentials🔒, series_map JSONB | |
-| `fiscal_document` | folio_id, type, status, customer JSONB, currency, net, tax, gross, provider_number, series, atcud, qr_payload, certification_ref, pdf_key, issued_at, corrects_id, idempotency_key | immutable once issued; unique (hotel_id, provider_number) |
+| `fiscal_provider_config` | adapter, credentials🔒, software_name | one per hotel |
+| `fiscal_document` | folio_id, type, status, customer JSONB, currency, net, tax, gross, provider_number, series, atcud, qr_payload, certification_ref, adapter, reason, error, issued_at, corrects_id, idempotency_key, created_by | immutable once issued; unique (hotel_id, provider_number) |
 | `fiscal_document_line` | document_id, folio_charge_id, description, quantity, unit_price, net, tax_code, tax_rate, tax, exemption_reason | |
 | `fiscal_submission` | document_id, attempt, request_hash, response, status, error | append-only |
 

@@ -40,7 +40,7 @@ Profiles contain **no tax rates**.
 ## 6.2 Setup and later changes
 
 1. The wizard asks for the country; the profile pre-fills currency, timezone, locale, tax profile and payment methods.
-2. The hotel starts in `setup` status. Public booking opens only when the **go-live checklist** passes: a contact email, a published room with a public price, a verified accommodation tax rate, a payment method, and a privacy notice and booking terms. A configured fiscal provider joins the list in Phase 4.
+2. The hotel starts in `setup` status. Public booking opens only when the **go-live checklist** passes: a contact email, a published room with a public price, a verified accommodation tax rate, a payment method, and a privacy notice and booking terms. Invoicing must also be set up.
 3. After go-live, currency, timezone and locales can be changed with `hotel.configure`, with a warning and an audit entry. Existing reservations, folios and documents keep their original currency. Rate plans are not converted; a new currency needs new rate plans.
 4. Country cannot be changed after the first reservation, because fiscal history depends on it.
 

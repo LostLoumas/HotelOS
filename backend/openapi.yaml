@@ -647,6 +647,266 @@ paths:
               schema:
                 $ref: '#/components/schemas/ExchangeRate'
           description: ''
+  /api/v1/fiscal-documents:
+    get:
+      operationId: fiscal_documents_list
+      parameters:
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - in: query
+        name: folio
+        schema:
+          type: string
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - fiscal-documents
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDocumentList'
+          description: ''
+  /api/v1/fiscal-documents/{id}:
+    get:
+      operationId: fiscal_documents_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - fiscal-documents
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+  /api/v1/fiscal-documents/{id}/credit-note:
+    post:
+      operationId: fiscal_documents_credit_note_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - fiscal-documents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditReasonRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+  /api/v1/fiscal-documents/{id}/discard:
+    post:
+      operationId: fiscal_documents_discard_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - fiscal-documents
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+  /api/v1/fiscal-documents/{id}/record:
+    post:
+      operationId: fiscal_documents_record_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - fiscal-documents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecordRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+  /api/v1/fiscal-documents/{id}/retry:
+    post:
+      operationId: fiscal_documents_retry_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - fiscal-documents
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+  /api/v1/fiscal/exports/saft:
+    get:
+      operationId: fiscal_exports_saft_retrieve
+      tags:
+      - fiscal
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/fiscal/provider:
+    get:
+      operationId: fiscal_provider_retrieve
+      tags:
+      - fiscal
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FiscalProvider'
+          description: ''
+    patch:
+      operationId: fiscal_provider_partial_update
+      tags:
+      - fiscal
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedFiscalProviderRequest'
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FiscalProvider'
+          description: ''
+  /api/v1/fiscal/report:
+    get:
+      operationId: fiscal_report_list
+      parameters:
+      - in: query
+        name: end
+        schema:
+          type: string
+          format: date
+        required: true
+      - in: query
+        name: start
+        schema:
+          type: string
+          format: date
+        required: true
+      tags:
+      - fiscal
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CurrencyReport'
+          description: ''
+  /api/v1/folio-charges/{id}/reverse:
+    post:
+      operationId: folio_charges_reverse_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - folio-charges
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReasonRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FolioCharge'
+          description: ''
   /api/v1/folios/{id}:
     get:
       operationId: folios_retrieve
@@ -667,6 +927,96 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Folio'
+          description: ''
+  /api/v1/folios/{id}/charges:
+    post:
+      operationId: folios_charges_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - folios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChargeRequestRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Folio'
+          description: ''
+  /api/v1/folios/{id}/fiscal-documents:
+    post:
+      operationId: folios_fiscal_documents_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - folios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerRequest'
+      security:
+      - jwt: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+          description: ''
+  /api/v1/folios/{id}/payments:
+    post:
+      operationId: folios_payments_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - folios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TakePaymentRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
           description: ''
   /api/v1/guests:
     get:
@@ -1148,6 +1498,272 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/payment-providers:
+    get:
+      operationId: payment_providers_list
+      tags:
+      - payment-providers
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Provider'
+          description: ''
+  /api/v1/payment-providers/{provider}:
+    patch:
+      operationId: payment_providers_partial_update
+      parameters:
+      - in: path
+        name: provider
+        schema:
+          type: string
+        required: true
+      tags:
+      - payment-providers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProviderUpdateRequest'
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Provider'
+          description: ''
+  /api/v1/payment-settings:
+    get:
+      operationId: payment_settings_retrieve
+      tags:
+      - payment-settings
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentSettings'
+          description: ''
+    patch:
+      operationId: payment_settings_partial_update
+      tags:
+      - payment-settings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPaymentSettingsRequest'
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentSettings'
+          description: ''
+  /api/v1/payments:
+    get:
+      operationId: payments_list
+      parameters:
+      - in: query
+        name: attention
+        schema:
+          type: boolean
+      - in: query
+        name: currency
+        schema:
+          enum:
+          - EUR
+          - AOA
+          type: string
+          minLength: 1
+        description: |-
+          * `EUR` - Euro
+          * `AOA` - Kwanza
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - in: query
+        name: method
+        schema:
+          enum:
+          - card
+          - mb_way
+          - multibanco
+          - multicaixa_express
+          - qr
+          - cash
+          - tpa
+          - bank_transfer
+          type: string
+          minLength: 1
+        description: |-
+          * `card` - card
+          * `mb_way` - mb_way
+          * `multibanco` - multibanco
+          * `multicaixa_express` - multicaixa_express
+          * `qr` - qr
+          * `cash` - cash
+          * `tpa` - tpa
+          * `bank_transfer` - bank_transfer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          enum:
+          - pending
+          - processing
+          - paid
+          - failed
+          - expired
+          - partially_refunded
+          - refunded
+          type: string
+          minLength: 1
+        description: |-
+          * `pending` - pending
+          * `processing` - processing
+          * `paid` - paid
+          * `failed` - failed
+          * `expired` - expired
+          * `partially_refunded` - partially_refunded
+          * `refunded` - refunded
+      tags:
+      - payments
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPaymentList'
+          description: ''
+  /api/v1/payments/{id}:
+    get:
+      operationId: payments_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payments
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+          description: ''
+  /api/v1/payments/{id}/confirm-offline:
+    post:
+      operationId: payments_confirm_offline_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+          description: ''
+  /api/v1/payments/{id}/refunds:
+    post:
+      operationId: payments_refunds_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefundRequestRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+          description: ''
+  /api/v1/payments/{id}/resolve:
+    post:
+      operationId: payments_resolve_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveNoteRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+          description: ''
   /api/v1/photos/{id}:
     delete:
       operationId: photos_destroy
@@ -1410,6 +2026,67 @@ paths:
               schema:
                 $ref: '#/components/schemas/PublicBooking'
           description: ''
+  /api/v1/public/bookings/{reference}/payments:
+    post:
+      operationId: public_bookings_payments_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-Booking-Token
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: reference
+        schema:
+          type: string
+        required: true
+      tags:
+      - public
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayRequestRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicPayment'
+          description: ''
+  /api/v1/public/fake-payments/{id}:
+    post:
+      operationId: public_fake_payments_create
+      description: The test gateway's buttons. Exists only where the test gateway
+        is allowed.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - public
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FakeOutcomeRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
   /api/v1/public/holds:
     post:
       operationId: public_holds_create
@@ -1473,6 +2150,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Locales'
+          description: ''
+  /api/v1/public/payments/{id}/status:
+    get:
+      operationId: public_payments_status_retrieve
+      description: Polled by the return page while a payment is on its way.
+      parameters:
+      - in: header
+        name: X-Booking-Token
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - public
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicPayment'
           description: ''
   /api/v1/public/quotes:
     post:
@@ -1793,6 +2497,161 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/reconciliation-sources:
+    get:
+      operationId: reconciliation_sources_list
+      description: Providers a statement can come from. Without one, it is the bank's.
+      tags:
+      - reconciliation-sources
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+          description: ''
+  /api/v1/reconciliations:
+    get:
+      operationId: reconciliations_list
+      tags:
+      - reconciliations
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Batch'
+          description: ''
+    post:
+      operationId: reconciliations_create
+      tags:
+      - reconciliations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatementRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchDetail'
+          description: ''
+  /api/v1/reconciliations/{id}:
+    get:
+      operationId: reconciliations_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reconciliations
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchDetail'
+          description: ''
+  /api/v1/reconciliations/{id}/match:
+    post:
+      operationId: reconciliations_match_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reconciliations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MatchRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchDetail'
+          description: ''
+  /api/v1/refunds:
+    get:
+      operationId: refunds_list
+      description: Refunds waiting for a second person first of all.
+      parameters:
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - refunds
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRefundList'
+          description: ''
+  /api/v1/refunds/{id}/approve:
+    post:
+      operationId: refunds_approve_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - refunds
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecisionRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+          description: ''
   /api/v1/reservation-rooms/{id}:
     patch:
       operationId: reservation_rooms_partial_update
@@ -2824,6 +3683,30 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/webhooks/payments/{provider}/{account}:
+    post:
+      operationId: webhooks_payments_create
+      description: Called by providers. The signature over the raw body is the only
+        credential.
+      parameters:
+      - in: path
+        name: account
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: provider
+        schema:
+          type: string
+        required: true
+      tags:
+      - webhooks
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
   /api/v1/website:
     get:
       operationId: website_retrieve
@@ -3040,6 +3923,14 @@ paths:
           description: No response body
 components:
   schemas:
+    AdapterEnum:
+      enum:
+      - manual
+      - fake
+      type: string
+      description: |-
+        * `manual` - Recorded by hand
+        * `fake` - Test only
     Address:
       type: object
       properties:
@@ -3182,6 +4073,90 @@ components:
         * `person_night` - Person Night
         * `room_night` - Room Night
         * `percent` - Percent
+    Batch:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        label:
+          type: string
+          maxLength: 200
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        provider:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        matched:
+          type: integer
+          readOnly: true
+        exceptions:
+          type: integer
+          readOnly: true
+        fees:
+          type: string
+          readOnly: true
+      required:
+      - created_at
+      - currency
+      - exceptions
+      - fees
+      - id
+      - label
+      - matched
+    BatchDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        label:
+          type: string
+          maxLength: 200
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        provider:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        matched:
+          type: integer
+          readOnly: true
+        exceptions:
+          type: integer
+          readOnly: true
+        fees:
+          type: string
+          readOnly: true
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReconciliationLine'
+        unsettled:
+          type: array
+          items: {}
+          description: Money we recorded from this source that no statement shows
+            yet.
+          readOnly: true
+      required:
+      - created_at
+      - currency
+      - exceptions
+      - fees
+      - id
+      - label
+      - lines
+      - matched
+      - unsettled
     BlankEnum:
       enum:
       - ''
@@ -3529,6 +4504,19 @@ components:
       - max_occupancy
       - name
       - slug
+    ChargeRequestRequest:
+      type: object
+      properties:
+        service:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+          maximum: 999
+          minimum: 1
+      required:
+      - quantity
+      - service
     ChecklistItem:
       type: object
       properties:
@@ -3550,6 +4538,16 @@ components:
       required:
       - code
       - ok
+    ConfirmRequest:
+      type: object
+      properties:
+        received:
+          type: boolean
+        reference:
+          type: string
+          maxLength: 100
+      required:
+      - received
     CountryEnum:
       enum:
       - PT
@@ -3626,6 +4624,21 @@ components:
           type: boolean
         cancellation_penalty:
           type: string
+        paid:
+          type: string
+        refunded:
+          type: string
+        due_now:
+          type: string
+        pay_methods:
+          type: array
+          items:
+            type: string
+        payment:
+          allOf:
+          - $ref: '#/components/schemas/PublicPayment'
+          nullable: true
+          readOnly: true
         rooms:
           type: array
           items:
@@ -3638,15 +4651,29 @@ components:
       - cancellation_penalty
       - currency
       - deposit
+      - due_now
       - email
       - guest_name
+      - paid
+      - pay_methods
+      - payment
       - payment_due_at
       - payment_method
       - reference
+      - refunded
       - rooms
       - status
       - token
       - total
+    CreditReasonRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 300
+      required:
+      - reason
     CurrencyEnum:
       enum:
       - EUR
@@ -3655,6 +4682,40 @@ components:
       description: |-
         * `EUR` - Euro
         * `AOA` - Kwanza
+    CurrencyReport:
+      type: object
+      properties:
+        currency:
+          type: string
+        taxes: {}
+        series: {}
+        tourist_tax:
+          type: string
+        not_invoiced:
+          type: string
+        folios_without_document: {}
+      required:
+      - currency
+      - folios_without_document
+      - not_invoiced
+      - series
+      - taxes
+      - tourist_tax
+    CustomerRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 200
+        nif:
+          type: string
+          maxLength: 20
+        address:
+          type: string
+          maxLength: 300
+        country:
+          type: string
+          maxLength: 2
     Day:
       type: object
       properties:
@@ -3674,6 +4735,13 @@ components:
       - currency
       - date
       - price
+    DecisionRequest:
+      type: object
+      properties:
+        approve:
+          type: boolean
+      required:
+      - approve
     DepositPolicy:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -3743,6 +4811,166 @@ components:
       description: |-
         * `percent` - percent
         * `fixed` - fixed
+    Document:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        folio:
+          type: string
+          format: uuid
+        reservation:
+          type: string
+          format: uuid
+        reservation_reference:
+          type: string
+        type:
+          $ref: '#/components/schemas/DocumentTypeEnum'
+        status:
+          $ref: '#/components/schemas/DocumentStatusEnum'
+        adapter:
+          $ref: '#/components/schemas/AdapterEnum'
+        customer: {}
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        net:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        tax:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        gross:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        provider_number:
+          type: string
+          maxLength: 60
+        series:
+          type: string
+          maxLength: 40
+        atcud:
+          type: string
+          maxLength: 80
+        certification_ref:
+          type: string
+          maxLength: 100
+        issued_at:
+          type: string
+          format: date-time
+          nullable: true
+        corrects:
+          type: string
+          format: uuid
+          nullable: true
+        reason:
+          type: string
+          maxLength: 300
+        error:
+          type: string
+          maxLength: 300
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/DocumentLine'
+      required:
+      - adapter
+      - created_at
+      - currency
+      - customer
+      - folio
+      - gross
+      - id
+      - lines
+      - net
+      - reservation
+      - reservation_reference
+      - status
+      - tax
+      - type
+    DocumentLine:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        description:
+          type: string
+          maxLength: 200
+        quantity:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        net:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        tax:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        gross:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        tax_code:
+          type: string
+          maxLength: 20
+        tax_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,4})?$
+        exemption_reason:
+          type: string
+          maxLength: 200
+      required:
+      - description
+      - gross
+      - id
+      - net
+      - quantity
+      - tax
+      - tax_rate
+      - unit_price
+    DocumentStatusEnum:
+      enum:
+      - draft
+      - submitting
+      - issued
+      - failed
+      - unknown
+      - credited
+      - discarded
+      type: string
+      description: |-
+        * `draft` - Draft
+        * `submitting` - Submitting
+        * `issued` - Issued
+        * `failed` - Failed
+        * `unknown` - Unknown
+        * `credited` - Credited
+        * `discarded` - Discarded
+    DocumentTypeEnum:
+      enum:
+      - invoice
+      - credit_note
+      type: string
+      description: |-
+        * `invoice` - Invoice
+        * `credit_note` - Credit Note
     EmailRequest:
       type: object
       properties:
@@ -3809,6 +5037,29 @@ components:
       - quote
       - rate
       - source
+    FakeOutcomeRequest:
+      type: object
+      properties:
+        outcome:
+          $ref: '#/components/schemas/OutcomeEnum'
+      required:
+      - outcome
+    FiscalProvider:
+      type: object
+      properties:
+        adapter:
+          type: string
+        software_name:
+          type: string
+          maxLength: 100
+        options:
+          type: array
+          items:
+            type: string
+          readOnly: true
+      required:
+      - adapter
+      - options
     Folio:
       type: object
       properties:
@@ -3819,6 +5070,8 @@ components:
         reservation:
           type: string
           format: uuid
+        reservation_reference:
+          type: string
         currency:
           $ref: '#/components/schemas/CurrencyEnum'
         status:
@@ -3827,15 +5080,37 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/FolioCharge'
+        payments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Payment'
+        charged:
+          type: string
+          readOnly: true
+        paid:
+          type: string
+          readOnly: true
+        refunded:
+          type: string
+          readOnly: true
         balance:
+          type: string
+          readOnly: true
+        payment_status:
           type: string
           readOnly: true
       required:
       - balance
+      - charged
       - charges
       - currency
       - id
+      - paid
+      - payment_status
+      - payments
+      - refunded
       - reservation
+      - reservation_reference
     FolioCharge:
       type: object
       properties:
@@ -3845,6 +5120,7 @@ components:
           readOnly: true
         type:
           $ref: '#/components/schemas/FolioChargeTypeEnum'
+        description: {}
         service_date:
           type: string
           format: date
@@ -3872,11 +5148,16 @@ components:
           type: string
           format: uuid
           nullable: true
+        reversed:
+          type: boolean
+          readOnly: true
       required:
+      - description
       - gross
       - id
       - net
       - quantity
+      - reversed
       - service_date
       - tax
       - type
@@ -4199,30 +5480,6 @@ components:
           maxLength: 100
       required:
       - country_code
-    KindA43Enum:
-      enum:
-      - breakfast
-      - restaurant
-      - laundry
-      - transfer
-      - parking
-      - spa
-      - room_service
-      - extra_bed
-      - tour
-      - other
-      type: string
-      description: |-
-        * `breakfast` - Breakfast
-        * `restaurant` - Restaurant
-        * `laundry` - Laundry
-        * `transfer` - Transfer
-        * `parking` - Parking
-        * `spa` - Spa
-        * `room_service` - Room Service
-        * `extra_bed` - Extra Bed
-        * `tour` - Tour
-        * `other` - Other
     LengthDiscount:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -4396,6 +5653,18 @@ components:
       description: |-
         * `repair` - Repair
         * `block` - Block
+    MatchRequest:
+      type: object
+      properties:
+        line:
+          type: string
+          format: uuid
+        payment:
+          type: string
+          format: uuid
+      required:
+      - line
+      - payment
     Me:
       type: object
       properties:
@@ -4459,6 +5728,14 @@ components:
       - id
       - name
       - status
+    ModeEnum:
+      enum:
+      - sandbox
+      - live
+      type: string
+      description: |-
+        * `sandbox` - sandbox
+        * `live` - live
     Money:
       type: object
       properties:
@@ -4609,6 +5886,20 @@ components:
       - rate_plan
       - total
       - unavailable_code
+    OnlineMethodEnum:
+      enum:
+      - card
+      - mb_way
+      - multibanco
+      - multicaixa_express
+      - qr
+      type: string
+      description: |-
+        * `card` - card
+        * `mb_way` - mb_way
+        * `multibanco` - multibanco
+        * `multicaixa_express` - multicaixa_express
+        * `qr` - qr
     OtpRequest:
       type: object
       properties:
@@ -4618,6 +5909,18 @@ components:
           maxLength: 10
       required:
       - code
+    OutcomeEnum:
+      enum:
+      - paid
+      - failed
+      - processing
+      - expired
+      type: string
+      description: |-
+        * `paid` - paid
+        * `failed` - failed
+        * `processing` - processing
+        * `expired` - expired
     PaginatedAuditLogList:
       type: object
       required:
@@ -4637,6 +5940,25 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/AuditLog'
+    PaginatedDocumentList:
+      type: object
+      required:
+      - results
+      properties:
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?cursor=cD00ODY%3D"
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
     PaginatedExchangeRateList:
       type: object
       required:
@@ -4675,6 +5997,44 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Guest'
+    PaginatedPaymentList:
+      type: object
+      required:
+      - results
+      properties:
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?cursor=cD00ODY%3D"
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Payment'
+    PaginatedRefundList:
+      type: object
+      required:
+      - results
+      properties:
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?cursor=cD00ODY%3D"
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Refund'
     PaginatedReservationSummaryList:
       type: object
       required:
@@ -4838,6 +6198,14 @@ components:
           minimum: 0
           nullable: true
           description: 'Empty: due on booking'
+    PatchedFiscalProviderRequest:
+      type: object
+      properties:
+        adapter:
+          type: string
+        software_name:
+          type: string
+          maxLength: 100
     PatchedGuestRequest:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -4991,6 +6359,14 @@ components:
           format: decimal
           pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
           description: Per night
+    PatchedPaymentSettingsRequest:
+      type: object
+      properties:
+        refund_approval_above:
+          type: object
+          additionalProperties:
+            type: string
+          description: Amount per currency
     PatchedPromotionRequest:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -5036,6 +6412,23 @@ components:
           nullable: true
         is_active:
           type: boolean
+    PatchedProviderUpdateRequest:
+      type: object
+      properties:
+        method_types:
+          type: array
+          items:
+            $ref: '#/components/schemas/OnlineMethodEnum'
+        mode:
+          $ref: '#/components/schemas/ModeEnum'
+        is_active:
+          type: boolean
+        credentials:
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 300
+          writeOnly: true
     PatchedRatePlanRequest:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -5180,7 +6573,7 @@ components:
           maxLength: 40
           pattern: ^[-a-zA-Z0-9_]+$
         kind:
-          $ref: '#/components/schemas/KindA43Enum'
+          $ref: '#/components/schemas/ServiceKindEnum'
         name:
           type: object
           additionalProperties: {}
@@ -5351,14 +6744,129 @@ components:
         note:
           type: string
           maxLength: 300
+    PayRequestRequest:
+      type: object
+      properties:
+        method:
+          $ref: '#/components/schemas/OnlineMethodEnum'
+        locale:
+          $ref: '#/components/schemas/LocaleEnum'
+      required:
+      - locale
+      - method
+    Payment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        folio:
+          type: string
+          format: uuid
+        reservation:
+          type: string
+          format: uuid
+        reservation_reference:
+          type: string
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        method:
+          $ref: '#/components/schemas/PaymentMethodEnum'
+        provider:
+          type: string
+          readOnly: true
+        purpose:
+          $ref: '#/components/schemas/PurposeEnum'
+        status:
+          $ref: '#/components/schemas/PaymentStatusEnum'
+        reference:
+          type: string
+          description: Slip or transfer number
+          maxLength: 100
+        provider_ref:
+          type: string
+          maxLength: 255
+        instructions: {}
+        attention:
+          type: string
+          description: Needs a person to look
+          maxLength: 30
+        paid_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        refunds:
+          type: array
+          items:
+            $ref: '#/components/schemas/Refund'
+      required:
+      - amount
+      - created_at
+      - currency
+      - folio
+      - id
+      - instructions
+      - method
+      - provider
+      - purpose
+      - refunds
+      - reservation
+      - reservation_reference
     PaymentMethodEnum:
       enum:
       - at_hotel
       - bank_transfer
+      - card
+      - mb_way
+      - multibanco
+      - multicaixa_express
+      - qr
       type: string
       description: |-
         * `at_hotel` - at_hotel
         * `bank_transfer` - bank_transfer
+        * `card` - card
+        * `mb_way` - mb_way
+        * `multibanco` - multibanco
+        * `multicaixa_express` - multicaixa_express
+        * `qr` - qr
+    PaymentSettings:
+      type: object
+      properties:
+        refund_approval_above:
+          type: object
+          additionalProperties:
+            type: string
+          description: Amount per currency
+      required:
+      - refund_approval_above
+    PaymentStatusEnum:
+      enum:
+      - pending
+      - processing
+      - paid
+      - failed
+      - expired
+      - partially_refunded
+      - refunded
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `processing` - Processing
+        * `paid` - Paid
+        * `failed` - Failed
+        * `expired` - Expired
+        * `partially_refunded` - Partially Refunded
+        * `refunded` - Refunded
     PenaltyTypeEnum:
       enum:
       - percent
@@ -5645,6 +7153,47 @@ components:
       - code
       - discount_type
       - value
+    Provider:
+      type: object
+      properties:
+        provider:
+          type: string
+        supported_methods:
+          type: array
+          items:
+            type: string
+        currencies:
+          type: array
+          items:
+            type: string
+        credential_fields:
+          type: array
+          items:
+            type: string
+        configured_fields:
+          type: array
+          items:
+            type: string
+        method_types:
+          type: array
+          items:
+            type: string
+        mode:
+          type: string
+        is_active:
+          type: boolean
+        webhook_path:
+          type: string
+      required:
+      - configured_fields
+      - credential_fields
+      - currencies
+      - is_active
+      - method_types
+      - mode
+      - provider
+      - supported_methods
+      - webhook_path
     PublicAvailability:
       type: object
       properties:
@@ -5703,6 +7252,21 @@ components:
           type: boolean
         cancellation_penalty:
           type: string
+        paid:
+          type: string
+        refunded:
+          type: string
+        due_now:
+          type: string
+        pay_methods:
+          type: array
+          items:
+            type: string
+        payment:
+          allOf:
+          - $ref: '#/components/schemas/PublicPayment'
+          nullable: true
+          readOnly: true
         rooms:
           type: array
           items:
@@ -5713,11 +7277,16 @@ components:
       - cancellation_penalty
       - currency
       - deposit
+      - due_now
       - email
       - guest_name
+      - paid
+      - pay_methods
+      - payment
       - payment_due_at
       - payment_method
       - reference
+      - refunded
       - rooms
       - status
       - total
@@ -5904,6 +7473,28 @@ components:
       - name
       - rate_plan
       - total
+    PublicPayment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+        method:
+          type: string
+        amount:
+          type: string
+        currency:
+          type: string
+        instructions: {}
+      required:
+      - amount
+      - currency
+      - id
+      - instructions
+      - method
+      - status
     PublicQuote:
       type: object
       properties:
@@ -5988,7 +7579,7 @@ components:
           format: uuid
           readOnly: true
         kind:
-          $ref: '#/components/schemas/KindA43Enum'
+          $ref: '#/components/schemas/ServiceKindEnum'
         name: {}
         price:
           type: string
@@ -6104,6 +7695,16 @@ components:
       - check_out
       - children_ages
       - price
+    PurposeEnum:
+      enum:
+      - deposit
+      - balance
+      - full
+      type: string
+      description: |-
+        * `deposit` - Deposit
+        * `balance` - Balance
+        * `full` - Full
     Quote:
       type: object
       properties:
@@ -6323,6 +7924,155 @@ components:
       - kind
       - nightly_price
       - rate_plan
+    ReasonRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 300
+      required:
+      - reason
+    ReconciliationLine:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        external_ref:
+          type: string
+          maxLength: 255
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        fee:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        status:
+          $ref: '#/components/schemas/ReconciliationLineStatusEnum'
+        payment:
+          type: string
+          format: uuid
+          nullable: true
+        reservation_reference:
+          type: string
+          nullable: true
+      required:
+      - amount
+      - external_ref
+      - id
+      - status
+    ReconciliationLineStatusEnum:
+      enum:
+      - matched
+      - mismatch
+      - unmatched
+      type: string
+      description: |-
+        * `matched` - Matched
+        * `mismatch` - Mismatch
+        * `unmatched` - Unmatched
+    RecordRequest:
+      type: object
+      properties:
+        provider_number:
+          type: string
+          minLength: 1
+          maxLength: 60
+        series:
+          type: string
+          maxLength: 40
+        atcud:
+          type: string
+          maxLength: 80
+        certification_ref:
+          type: string
+          maxLength: 100
+      required:
+      - provider_number
+    Refund:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        payment:
+          type: string
+          format: uuid
+        reservation_reference:
+          type: string
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        status:
+          $ref: '#/components/schemas/RefundStatusEnum'
+        reason:
+          type: string
+          maxLength: 300
+        reference:
+          type: string
+          maxLength: 100
+        requested_by:
+          type: string
+          format: uuid
+        requested_by_name:
+          type: string
+        approved_by_name:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount
+      - created_at
+      - currency
+      - id
+      - payment
+      - reason
+      - requested_by
+      - requested_by_name
+      - reservation_reference
+      - status
+    RefundRequestRequest:
+      type: object
+      properties:
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 300
+        reference:
+          type: string
+          maxLength: 100
+      required:
+      - amount
+      - reason
+    RefundStatusEnum:
+      enum:
+      - requested
+      - processing
+      - succeeded
+      - failed
+      - rejected
+      type: string
+      description: |-
+        * `requested` - Requested
+        * `processing` - Processing
+        * `succeeded` - Succeeded
+        * `failed` - Failed
+        * `rejected` - Rejected
     Reservation:
       type: object
       properties:
@@ -6395,6 +8145,10 @@ components:
         cancellation_penalty:
           type: string
           readOnly: true
+        outstanding:
+          type: string
+          description: Still to be collected, counting money already on its way.
+          readOnly: true
       required:
       - cancellation_penalty
       - check_in
@@ -6407,6 +8161,7 @@ components:
       - id
       - locale
       - notes
+      - outstanding
       - reference
       - rooms
       - rooms_count
@@ -6538,6 +8293,15 @@ components:
       - password
       - token
       - uid
+    ResolveNoteRequest:
+      type: object
+      properties:
+        note:
+          type: string
+          minLength: 1
+          maxLength: 300
+      required:
+      - note
     Role:
       type: object
       properties:
@@ -6771,7 +8535,7 @@ components:
           maxLength: 40
           pattern: ^[-a-zA-Z0-9_]+$
         kind:
-          $ref: '#/components/schemas/KindA43Enum'
+          $ref: '#/components/schemas/ServiceKindEnum'
         name:
           type: object
           additionalProperties: {}
@@ -6799,6 +8563,30 @@ components:
       - price
       - price_basis
       - tax_category
+    ServiceKindEnum:
+      enum:
+      - breakfast
+      - restaurant
+      - laundry
+      - transfer
+      - parking
+      - spa
+      - room_service
+      - extra_bed
+      - tour
+      - other
+      type: string
+      description: |-
+        * `breakfast` - Breakfast
+        * `restaurant` - Restaurant
+        * `laundry` - Laundry
+        * `transfer` - Transfer
+        * `parking` - Parking
+        * `spa` - Spa
+        * `room_service` - Room Service
+        * `extra_bed` - Extra Bed
+        * `tour` - Tour
+        * `other` - Other
     ServiceRequest:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -6809,7 +8597,7 @@ components:
           maxLength: 40
           pattern: ^[-a-zA-Z0-9_]+$
         kind:
-          $ref: '#/components/schemas/KindA43Enum'
+          $ref: '#/components/schemas/ServiceKindEnum'
         name:
           type: object
           additionalProperties: {}
@@ -7053,6 +8841,60 @@ components:
       - preferred_locale
       - role
       - two_factor_enabled
+    StatementRequest:
+      type: object
+      properties:
+        provider:
+          type: string
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        label:
+          type: string
+          minLength: 1
+          maxLength: 200
+        csv:
+          type: string
+          minLength: 1
+          maxLength: 1000000
+      required:
+      - csv
+      - currency
+      - label
+    TakePaymentMethodEnum:
+      enum:
+      - card
+      - mb_way
+      - multibanco
+      - multicaixa_express
+      - qr
+      - cash
+      - tpa
+      - bank_transfer
+      type: string
+      description: |-
+        * `card` - card
+        * `mb_way` - mb_way
+        * `multibanco` - multibanco
+        * `multicaixa_express` - multicaixa_express
+        * `qr` - qr
+        * `cash` - cash
+        * `tpa` - tpa
+        * `bank_transfer` - bank_transfer
+    TakePaymentRequest:
+      type: object
+      properties:
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        method:
+          $ref: '#/components/schemas/TakePaymentMethodEnum'
+        reference:
+          type: string
+          maxLength: 100
+      required:
+      - amount
+      - method
     TaxCategory:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.

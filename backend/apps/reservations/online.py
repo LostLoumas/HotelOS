@@ -16,7 +16,7 @@ from apps.rooms.models import RoomCategory
 from apps.services.models import Service
 from apps.website import services as website
 
-from . import services
+from . import billing, services
 from .models import CHANGEABLE, Reservation, Status
 
 MAX_ROOMS = 5
@@ -63,16 +63,17 @@ def check_rooms(hotel, rooms: list[dict]) -> None:
             raise DomainError("service_unavailable", "That service is not available.", status=409)
 
 
-def payment_methods(hotel, rooms: list[dict], deposit: str) -> list[str]:
-    """Offline methods only until a payment provider is connected."""
+def payment_methods(hotel, rooms: list[dict], deposit: str, currency: str) -> list[str]:
     content = website.content_for(hotel)
-    options = website.payment_options(content)
+    options = website.payment_options(content, currency)
     days_ahead = (min(r["check_in"] for r in rooms) - availability.business_date(hotel)).days
     if Decimal(deposit) > 0:
         # A rate with a deposit cannot be secured by promising to pay on arrival.
         options = [m for m in options if m != "at_hotel"]
     if days_ahead <= content.transfer_days:
         options = [m for m in options if m != "bank_transfer"]
+    if days_ahead <= billing.VOUCHER_DAYS:
+        options = [m for m in options if m != "multibanco"]
     return options
 
 
@@ -134,12 +135,15 @@ def book(hotel, token: str, quote: Quote, rooms: list[dict], data: dict) -> Rese
         raise expired
 
     method = data["payment_method"]
-    if method not in payment_methods(hotel, rooms, quote.result["deposit"]):
+    if method not in payment_methods(hotel, rooms, quote.result["deposit"], quote.currency):
         raise DomainError("payment_method", "Choose another way to pay.", status=409)
     status, due = Status.CONFIRMED, None
     if method == "bank_transfer":
         status = Status.AWAITING_PAYMENT
         due = timezone.now() + timedelta(days=website.content_for(hotel).transfer_days)
+    elif method != "at_hotel":
+        status = Status.AWAITING_PAYMENT
+        due = timezone.now() + billing.CHECKOUT_WINDOW
 
     # Lock before letting go of the hold, so nobody can take the rooms in between.
     availability.lock_categories([r["category"] for r in rooms])

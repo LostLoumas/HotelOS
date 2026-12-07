@@ -181,7 +181,8 @@ def test_availability_search_and_calendar(world, desk):
 def test_confirming_a_pending_payment(world, desk):
     due = (timezone.now() + timedelta(days=2)).isoformat()
     reservation = create(desk, payload(world, status="awaiting_payment", payment_due_at=due)).data
-    assert reservation["folio_id"] is None
+    # The bill exists for deposits, with nothing charged yet.
+    assert reservation["outstanding"] == reservation["total"]
     confirmed = desk.post(f"{API}/reservations/{reservation['id']}/confirm", {}, format="json")
     assert confirmed.data["status"] == "confirmed" and balance(desk, confirmed.data) == "200.00"
 

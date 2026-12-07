@@ -72,8 +72,9 @@ Configuration lists (rooms, rates, tax, services) are returned whole rather than
 | `POST /public/booking-links` | public | Email a link to your bookings; always `202` |
 | `GET /public/bookings`, `/public/bookings/{reference}` | booking | View |
 | `POST /public/bookings/{reference}/cancel` | booking | Cancel, stating the fee that was shown |
-| `POST /public/bookings/{reference}/payments` | booking | Pay deposit or balance (Phase 4) |
-| `GET /public/payments/{id}/status` | booking | Poll an asynchronous payment (Phase 4) |
+| `POST /public/bookings/{reference}/payments` | booking | Pay deposit or balance; the server decides the amount |
+| `GET /public/payments/{id}/status` | booking | Poll an asynchronous payment |
+| `POST /public/fake-payments/{id}` | public (absent in production) | Test gateway only: choose the outcome |
 
 The booking token travels in the `X-Booking-Token` header. The client never sends a price.
 `POST /public/bookings` checks price and availability again in the transaction that creates the
@@ -113,18 +114,22 @@ reservation. Search, quotes, holds and bookings answer `booking_closed` until th
 | `GET /folios/{id}` | `payments.view` | Charges, payments, balance |
 | `POST /folios/{id}/charges` | `charges.post` | Add a service charge |
 | `POST /folio-charges/{id}/reverse` | `charges.reverse` | Correction |
-| `GET /payments`, `/payments/{id}` | `payments.view` | History |
+| `GET /payments`, `/payments/{id}`, `/refunds` | `payments.view` | History, and refunds awaiting approval |
 | `POST /folios/{id}/payments` | `payments.take` | Cash, TPA, transfer, or start online payment |
 | `POST /payments/{id}/confirm-offline` | `payments.confirm_offline` | Confirm a bank transfer |
+| `POST /payments/{id}/resolve` | `payments.refund` | Close a payment flagged for attention |
 | `POST /payments/{id}/refunds` | `payments.refund` | Request refund |
 | `POST /refunds/{id}/approve` | `payments.refund_approve` | Approve above threshold |
-| `GET, PATCH /payment-providers` | `payments.configure` | Credentials are write-only |
-| `GET, POST /reconciliations`, `/reconciliations/{id}/match` | `payments.reconcile` | Reconciliation |
+| `GET /payment-providers`, `PATCH /payment-providers/{provider}` | `payments.configure` | Credentials are write-only |
+| `GET, PATCH /payment-settings` | `finance.view` / `finance.configure` | Refund approval limit per currency |
+| `GET, POST /reconciliations`, `GET /reconciliations/{id}`, `POST /reconciliations/{id}/match`, `GET /reconciliation-sources` | `payments.reconcile` | Reconciliation |
 | `POST /webhooks/payments/{provider}/{account}` | public (signature verified) | Provider callbacks |
 | `GET /fiscal-documents`, `/fiscal-documents/{id}` | `invoices.view` | Documents and history |
 | `POST /folios/{id}/fiscal-documents` | `invoices.issue` | Issue through provider |
 | `POST /fiscal-documents/{id}/credit-note` | `invoices.correct` | Correction |
 | `POST /fiscal-documents/{id}/retry` | `invoices.issue` | Retry a failed issue |
+| `POST /fiscal-documents/{id}/record`, `/discard` | `invoices.issue` | Record the number issued elsewhere, or drop an unissued document |
+| `GET /fiscal/report` | `finance.view` | Tax by rate, tourist tax, series, uninvoiced charges; per currency |
 | `GET /fiscal/exports/saft` | `invoices.export` | Export from the provider where supported |
 | `GET, PATCH /fiscal/provider` | `invoices.configure` | Provider setup |
 

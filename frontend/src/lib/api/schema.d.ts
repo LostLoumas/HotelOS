@@ -360,6 +360,166 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/fiscal-documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["fiscal_documents_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fiscal-documents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["fiscal_documents_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fiscal-documents/{id}/credit-note": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["fiscal_documents_credit_note_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fiscal-documents/{id}/discard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["fiscal_documents_discard_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fiscal-documents/{id}/record": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["fiscal_documents_record_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fiscal-documents/{id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["fiscal_documents_retry_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fiscal/exports/saft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["fiscal_exports_saft_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fiscal/provider": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["fiscal_provider_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["fiscal_provider_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/fiscal/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["fiscal_report_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/folio-charges/{id}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["folio_charges_reverse_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/folios/{id}": {
         parameters: {
             query?: never;
@@ -370,6 +530,54 @@ export interface paths {
         get: operations["folios_retrieve"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/folios/{id}/charges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["folios_charges_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/folios/{id}/fiscal-documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["folios_fiscal_documents_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/folios/{id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["folios_payments_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -586,6 +794,134 @@ export interface paths {
         patch: operations["occupancy_fees_partial_update"];
         trace?: never;
     };
+    "/api/v1/payment-providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["payment_providers_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payment-providers/{provider}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["payment_providers_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/payment-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["payment_settings_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["payment_settings_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["payments_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["payments_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/{id}/confirm-offline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["payments_confirm_offline_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/{id}/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["payments_refunds_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["payments_resolve_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/photos/{id}": {
         parameters: {
             query?: never;
@@ -717,6 +1053,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/bookings/{reference}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["public_bookings_payments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/fake-payments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The test gateway's buttons. Exists only where the test gateway is allowed. */
+        post: operations["public_fake_payments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/public/holds": {
         parameters: {
             query?: never;
@@ -773,6 +1142,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations["public_i18n_locales_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/payments/{id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Polled by the return page while a payment is on its way. */
+        get: operations["public_payments_status_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -959,6 +1345,104 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["rate_rules_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/reconciliation-sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Providers a statement can come from. Without one, it is the bank's. */
+        get: operations["reconciliation_sources_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reconciliations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["reconciliations_list"];
+        put?: never;
+        post: operations["reconciliations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reconciliations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["reconciliations_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reconciliations/{id}/match": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reconciliations_match_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Refunds waiting for a second person first of all. */
+        get: operations["refunds_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/refunds/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["refunds_approve_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/reservation-rooms/{id}": {
@@ -1427,6 +1911,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/webhooks/payments/{provider}/{account}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Called by providers. The signature over the raw body is the only credential. */
+        post: operations["webhooks_payments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/website": {
         parameters: {
             query?: never;
@@ -1527,6 +2028,12 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * @description * `manual` - Recorded by hand
+         *     * `fake` - Test only
+         * @enum {string}
+         */
+        AdapterEnum: "manual" | "fake";
         Address: {
             line1?: string;
             line2?: string;
@@ -1589,6 +2096,33 @@ export interface components {
          * @enum {string}
          */
         BasisEnum: "person_night" | "room_night" | "percent";
+        Batch: {
+            /** Format: uuid */
+            readonly id: string;
+            label: string;
+            currency: components["schemas"]["CurrencyEnum"];
+            provider?: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly matched: number;
+            readonly exceptions: number;
+            readonly fees: string;
+        };
+        BatchDetail: {
+            /** Format: uuid */
+            readonly id: string;
+            label: string;
+            currency: components["schemas"]["CurrencyEnum"];
+            provider?: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly matched: number;
+            readonly exceptions: number;
+            readonly fees: string;
+            lines: components["schemas"]["ReconciliationLine"][];
+            /** @description Money we recorded from this source that no statement shows yet. */
+            readonly unsettled: unknown[];
+        };
         /** @enum {unknown} */
         BlankEnum: "";
         BlockRequest: {
@@ -1724,6 +2258,11 @@ export interface components {
             is_published?: boolean;
             amenities?: string[];
         };
+        ChargeRequestRequest: {
+            /** Format: uuid */
+            service: string;
+            quantity: number;
+        };
         ChecklistItem: {
             code: string;
             ok: boolean;
@@ -1731,6 +2270,10 @@ export interface components {
         ChecklistItemRequest: {
             code: string;
             ok: boolean;
+        };
+        ConfirmRequest: {
+            received: boolean;
+            reference?: string;
         };
         /**
          * @description * `PT` - Portugal
@@ -1764,8 +2307,16 @@ export interface components {
             bank_details: string;
             cancellable: boolean;
             cancellation_penalty: string;
+            paid: string;
+            refunded: string;
+            due_now: string;
+            pay_methods: string[];
+            readonly payment: components["schemas"]["PublicPayment"] | null;
             rooms: components["schemas"]["PublicStay"][];
             token: string;
+        };
+        CreditReasonRequest: {
+            reason: string;
         };
         /**
          * @description * `EUR` - Euro
@@ -1773,12 +2324,29 @@ export interface components {
          * @enum {string}
          */
         CurrencyEnum: "EUR" | "AOA";
+        CurrencyReport: {
+            currency: string;
+            taxes: unknown;
+            series: unknown;
+            tourist_tax: string;
+            not_invoiced: string;
+            folios_without_document: unknown;
+        };
+        CustomerRequest: {
+            name?: string;
+            nif?: string;
+            address?: string;
+            country?: string;
+        };
         Day: {
             /** Format: date */
             date: string;
             available: boolean;
             price: string | null;
             currency: string | null;
+        };
+        DecisionRequest: {
+            approve: boolean;
         };
         /** @description Relations can only point at records of the signed-in user's hotel. */
         DepositPolicy: {
@@ -1817,6 +2385,74 @@ export interface components {
          * @enum {string}
          */
         DiscountTypeEnum: "percent" | "fixed";
+        Document: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            folio: string;
+            /** Format: uuid */
+            reservation: string;
+            reservation_reference: string;
+            type: components["schemas"]["DocumentTypeEnum"];
+            status: components["schemas"]["DocumentStatusEnum"];
+            adapter: components["schemas"]["AdapterEnum"];
+            customer: unknown;
+            currency: components["schemas"]["CurrencyEnum"];
+            /** Format: decimal */
+            net: string;
+            /** Format: decimal */
+            tax: string;
+            /** Format: decimal */
+            gross: string;
+            provider_number?: string;
+            series?: string;
+            atcud?: string;
+            certification_ref?: string;
+            /** Format: date-time */
+            issued_at?: string | null;
+            /** Format: uuid */
+            corrects?: string | null;
+            reason?: string;
+            error?: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            lines: components["schemas"]["DocumentLine"][];
+        };
+        DocumentLine: {
+            /** Format: uuid */
+            readonly id: string;
+            description: string;
+            quantity: number;
+            /** Format: decimal */
+            unit_price: string;
+            /** Format: decimal */
+            net: string;
+            /** Format: decimal */
+            tax: string;
+            /** Format: decimal */
+            gross: string;
+            tax_code?: string;
+            /** Format: decimal */
+            tax_rate: string;
+            exemption_reason?: string;
+        };
+        /**
+         * @description * `draft` - Draft
+         *     * `submitting` - Submitting
+         *     * `issued` - Issued
+         *     * `failed` - Failed
+         *     * `unknown` - Unknown
+         *     * `credited` - Credited
+         *     * `discarded` - Discarded
+         * @enum {string}
+         */
+        DocumentStatusEnum: "draft" | "submitting" | "issued" | "failed" | "unknown" | "credited" | "discarded";
+        /**
+         * @description * `invoice` - Invoice
+         *     * `credit_note` - Credit Note
+         * @enum {string}
+         */
+        DocumentTypeEnum: "invoice" | "credit_note";
         EmailRequest: {
             /** Format: email */
             email: string;
@@ -1843,20 +2479,35 @@ export interface components {
             effective_at: string;
             source: string;
         };
+        FakeOutcomeRequest: {
+            outcome: components["schemas"]["OutcomeEnum"];
+        };
+        FiscalProvider: {
+            adapter: string;
+            software_name?: string;
+            readonly options: string[];
+        };
         Folio: {
             /** Format: uuid */
             readonly id: string;
             /** Format: uuid */
             reservation: string;
+            reservation_reference: string;
             currency: components["schemas"]["CurrencyEnum"];
             status?: components["schemas"]["FolioStatusEnum"];
             charges: components["schemas"]["FolioCharge"][];
+            payments: components["schemas"]["Payment"][];
+            readonly charged: string;
+            readonly paid: string;
+            readonly refunded: string;
             readonly balance: string;
+            readonly payment_status: string;
         };
         FolioCharge: {
             /** Format: uuid */
             readonly id: string;
             type: components["schemas"]["FolioChargeTypeEnum"];
+            description: unknown;
             /** Format: date */
             service_date: string;
             quantity: number;
@@ -1870,6 +2521,7 @@ export interface components {
             gross: string;
             /** Format: uuid */
             reverses?: string | null;
+            readonly reversed: boolean;
         };
         /**
          * @description * `room` - Room
@@ -2005,20 +2657,6 @@ export interface components {
             country_code: string;
             municipality?: string;
         };
-        /**
-         * @description * `breakfast` - Breakfast
-         *     * `restaurant` - Restaurant
-         *     * `laundry` - Laundry
-         *     * `transfer` - Transfer
-         *     * `parking` - Parking
-         *     * `spa` - Spa
-         *     * `room_service` - Room Service
-         *     * `extra_bed` - Extra Bed
-         *     * `tour` - Tour
-         *     * `other` - Other
-         * @enum {string}
-         */
-        KindA43Enum: "breakfast" | "restaurant" | "laundry" | "transfer" | "parking" | "spa" | "room_service" | "extra_bed" | "tour" | "other";
         /** @description Relations can only point at records of the signed-in user's hotel. */
         LengthDiscount: {
             /** Format: uuid */
@@ -2098,6 +2736,12 @@ export interface components {
          * @enum {string}
          */
         MaintenanceTypeEnum: "repair" | "block";
+        MatchRequest: {
+            /** Format: uuid */
+            line: string;
+            /** Format: uuid */
+            payment: string;
+        };
         Me: {
             /** Format: uuid */
             id: string;
@@ -2120,6 +2764,12 @@ export interface components {
             default_currency: string;
             configured: boolean;
         };
+        /**
+         * @description * `sandbox` - sandbox
+         *     * `live` - live
+         * @enum {string}
+         */
+        ModeEnum: "sandbox" | "live";
         Money: {
             amount: string;
             currency: string;
@@ -2181,9 +2831,26 @@ export interface components {
             total: string | null;
             unavailable_code: string | null;
         };
+        /**
+         * @description * `card` - card
+         *     * `mb_way` - mb_way
+         *     * `multibanco` - multibanco
+         *     * `multicaixa_express` - multicaixa_express
+         *     * `qr` - qr
+         * @enum {string}
+         */
+        OnlineMethodEnum: "card" | "mb_way" | "multibanco" | "multicaixa_express" | "qr";
         OtpRequest: {
             code: string;
         };
+        /**
+         * @description * `paid` - paid
+         *     * `failed` - failed
+         *     * `processing` - processing
+         *     * `expired` - expired
+         * @enum {string}
+         */
+        OutcomeEnum: "paid" | "failed" | "processing" | "expired";
         PaginatedAuditLogList: {
             /**
              * Format: uri
@@ -2196,6 +2863,19 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["AuditLog"][];
+        };
+        PaginatedDocumentList: {
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cD00ODY%3D"
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+             */
+            previous?: string | null;
+            results: components["schemas"]["Document"][];
         };
         PaginatedExchangeRateList: {
             /**
@@ -2222,6 +2902,32 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Guest"][];
+        };
+        PaginatedPaymentList: {
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cD00ODY%3D"
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+             */
+            previous?: string | null;
+            results: components["schemas"]["Payment"][];
+        };
+        PaginatedRefundList: {
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cD00ODY%3D"
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?cursor=cj0xJnA9NDg3
+             */
+            previous?: string | null;
+            results: components["schemas"]["Refund"][];
         };
         PaginatedReservationSummaryList: {
             /**
@@ -2310,6 +3016,10 @@ export interface components {
             /** @description Empty: due on booking */
             due_days_before?: number | null;
         };
+        PatchedFiscalProviderRequest: {
+            adapter?: string;
+            software_name?: string;
+        };
         /** @description Relations can only point at records of the signed-in user's hotel. */
         PatchedGuestRequest: {
             full_name?: string;
@@ -2375,6 +3085,12 @@ export interface components {
              */
             amount?: string;
         };
+        PatchedPaymentSettingsRequest: {
+            /** @description Amount per currency */
+            refund_approval_above?: {
+                [key: string]: string;
+            };
+        };
         /** @description Relations can only point at records of the signed-in user's hotel. */
         PatchedPromotionRequest: {
             code?: string;
@@ -2393,6 +3109,14 @@ export interface components {
             min_nights?: number;
             usage_limit?: number | null;
             is_active?: boolean;
+        };
+        PatchedProviderUpdateRequest: {
+            method_types?: components["schemas"]["OnlineMethodEnum"][];
+            mode?: components["schemas"]["ModeEnum"];
+            is_active?: boolean;
+            credentials?: {
+                [key: string]: string;
+            };
         };
         /** @description Relations can only point at records of the signed-in user's hotel. */
         PatchedRatePlanRequest: {
@@ -2462,7 +3186,7 @@ export interface components {
         /** @description Relations can only point at records of the signed-in user's hotel. */
         PatchedServiceRequest: {
             code?: string;
-            kind?: components["schemas"]["KindA43Enum"];
+            kind?: components["schemas"]["ServiceKindEnum"];
             name?: {
                 [key: string]: unknown;
             };
@@ -2564,12 +3288,65 @@ export interface components {
             valid_to?: string | null;
             note?: string;
         };
+        PayRequestRequest: {
+            method: components["schemas"]["OnlineMethodEnum"];
+            locale: components["schemas"]["LocaleEnum"];
+        };
+        Payment: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            folio: string;
+            /** Format: uuid */
+            reservation: string;
+            reservation_reference: string;
+            currency: components["schemas"]["CurrencyEnum"];
+            /** Format: decimal */
+            amount: string;
+            method: components["schemas"]["PaymentMethodEnum"];
+            readonly provider: string;
+            purpose: components["schemas"]["PurposeEnum"];
+            status?: components["schemas"]["PaymentStatusEnum"];
+            /** @description Slip or transfer number */
+            reference?: string;
+            provider_ref?: string;
+            instructions: unknown;
+            /** @description Needs a person to look */
+            attention?: string;
+            /** Format: date-time */
+            paid_at?: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            refunds: components["schemas"]["Refund"][];
+        };
         /**
          * @description * `at_hotel` - at_hotel
          *     * `bank_transfer` - bank_transfer
+         *     * `card` - card
+         *     * `mb_way` - mb_way
+         *     * `multibanco` - multibanco
+         *     * `multicaixa_express` - multicaixa_express
+         *     * `qr` - qr
          * @enum {string}
          */
-        PaymentMethodEnum: "at_hotel" | "bank_transfer";
+        PaymentMethodEnum: "at_hotel" | "bank_transfer" | "card" | "mb_way" | "multibanco" | "multicaixa_express" | "qr";
+        PaymentSettings: {
+            /** @description Amount per currency */
+            refund_approval_above: {
+                [key: string]: string;
+            };
+        };
+        /**
+         * @description * `pending` - Pending
+         *     * `processing` - Processing
+         *     * `paid` - Paid
+         *     * `failed` - Failed
+         *     * `expired` - Expired
+         *     * `partially_refunded` - Partially Refunded
+         *     * `refunded` - Refunded
+         * @enum {string}
+         */
+        PaymentStatusEnum: "pending" | "processing" | "paid" | "failed" | "expired" | "partially_refunded" | "refunded";
         /**
          * @description * `percent` - percent
          *     * `nights` - nights
@@ -2709,6 +3486,17 @@ export interface components {
             usage_limit?: number | null;
             is_active?: boolean;
         };
+        Provider: {
+            provider: string;
+            supported_methods: string[];
+            currencies: string[];
+            credential_fields: string[];
+            configured_fields: string[];
+            method_types: string[];
+            mode: string;
+            is_active: boolean;
+            webhook_path: string;
+        };
         PublicAvailability: {
             /** Format: uuid */
             category: string;
@@ -2733,6 +3521,11 @@ export interface components {
             bank_details: string;
             cancellable: boolean;
             cancellation_penalty: string;
+            paid: string;
+            refunded: string;
+            due_now: string;
+            pay_methods: string[];
+            readonly payment: components["schemas"]["PublicPayment"] | null;
             rooms: components["schemas"]["PublicStay"][];
         };
         PublicCategory: {
@@ -2786,6 +3579,15 @@ export interface components {
             deposit: string;
             cancellation_tiers: unknown;
         };
+        PublicPayment: {
+            /** Format: uuid */
+            id: string;
+            status: string;
+            method: string;
+            amount: string;
+            currency: string;
+            instructions: unknown;
+        };
         PublicQuote: {
             /** Format: uuid */
             id: string;
@@ -2817,7 +3619,7 @@ export interface components {
         PublicService: {
             /** Format: uuid */
             readonly id: string;
-            kind: components["schemas"]["KindA43Enum"];
+            kind: components["schemas"]["ServiceKindEnum"];
             name: unknown;
             /** Format: decimal */
             price: string;
@@ -2861,6 +3663,13 @@ export interface components {
             children_ages: number[];
             price: unknown;
         };
+        /**
+         * @description * `deposit` - Deposit
+         *     * `balance` - Balance
+         *     * `full` - Full
+         * @enum {string}
+         */
+        PurposeEnum: "deposit" | "balance" | "full";
         Quote: {
             /** Format: uuid */
             id: string;
@@ -2960,6 +3769,69 @@ export interface components {
             priority?: number;
             closed_to_arrival?: boolean;
         };
+        ReasonRequest: {
+            reason: string;
+        };
+        ReconciliationLine: {
+            /** Format: uuid */
+            readonly id: string;
+            external_ref: string;
+            /** Format: decimal */
+            amount: string;
+            /** Format: decimal */
+            fee?: string;
+            status: components["schemas"]["ReconciliationLineStatusEnum"];
+            /** Format: uuid */
+            payment?: string | null;
+            reservation_reference?: string | null;
+        };
+        /**
+         * @description * `matched` - Matched
+         *     * `mismatch` - Mismatch
+         *     * `unmatched` - Unmatched
+         * @enum {string}
+         */
+        ReconciliationLineStatusEnum: "matched" | "mismatch" | "unmatched";
+        RecordRequest: {
+            provider_number: string;
+            series?: string;
+            atcud?: string;
+            certification_ref?: string;
+        };
+        Refund: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            payment: string;
+            reservation_reference: string;
+            currency: components["schemas"]["CurrencyEnum"];
+            /** Format: decimal */
+            amount: string;
+            status: components["schemas"]["RefundStatusEnum"];
+            reason: string;
+            reference?: string;
+            /** Format: uuid */
+            requested_by: string;
+            requested_by_name: string;
+            approved_by_name?: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        RefundRequestRequest: {
+            /** Format: decimal */
+            amount: string;
+            reason: string;
+            reference?: string;
+        };
+        /**
+         * @description * `requested` - Requested
+         *     * `processing` - Processing
+         *     * `succeeded` - Succeeded
+         *     * `failed` - Failed
+         *     * `rejected` - Rejected
+         * @enum {string}
+         */
+        RefundStatusEnum: "requested" | "processing" | "succeeded" | "failed" | "rejected";
         Reservation: {
             /** Format: uuid */
             readonly id: string;
@@ -2986,6 +3858,8 @@ export interface components {
             history: components["schemas"]["History"][];
             readonly folio_id: string | null;
             readonly cancellation_penalty: string;
+            /** @description Still to be collected, counting money already on its way. */
+            readonly outstanding: string;
         };
         ReservationCreateRequest: {
             rooms: components["schemas"]["RoomRequestRequest"][];
@@ -3038,6 +3912,9 @@ export interface components {
             uid: string;
             token: string;
             password: string;
+        };
+        ResolveNoteRequest: {
+            note: string;
         };
         Role: {
             /** Format: uuid */
@@ -3126,7 +4003,7 @@ export interface components {
             /** Format: uuid */
             readonly id: string;
             code: string;
-            kind: components["schemas"]["KindA43Enum"];
+            kind: components["schemas"]["ServiceKindEnum"];
             name: {
                 [key: string]: unknown;
             };
@@ -3139,10 +4016,24 @@ export interface components {
             bookable_online?: boolean;
             is_active?: boolean;
         };
+        /**
+         * @description * `breakfast` - Breakfast
+         *     * `restaurant` - Restaurant
+         *     * `laundry` - Laundry
+         *     * `transfer` - Transfer
+         *     * `parking` - Parking
+         *     * `spa` - Spa
+         *     * `room_service` - Room Service
+         *     * `extra_bed` - Extra Bed
+         *     * `tour` - Tour
+         *     * `other` - Other
+         * @enum {string}
+         */
+        ServiceKindEnum: "breakfast" | "restaurant" | "laundry" | "transfer" | "parking" | "spa" | "room_service" | "extra_bed" | "tour" | "other";
         /** @description Relations can only point at records of the signed-in user's hotel. */
         ServiceRequest: {
             code: string;
-            kind: components["schemas"]["KindA43Enum"];
+            kind: components["schemas"]["ServiceKindEnum"];
             name: {
                 [key: string]: unknown;
             };
@@ -3256,6 +4147,30 @@ export interface components {
             role: components["schemas"]["RoleSummary"];
             /** Format: date-time */
             last_login: string | null;
+        };
+        StatementRequest: {
+            provider?: string;
+            currency: components["schemas"]["CurrencyEnum"];
+            label: string;
+            csv: string;
+        };
+        /**
+         * @description * `card` - card
+         *     * `mb_way` - mb_way
+         *     * `multibanco` - multibanco
+         *     * `multicaixa_express` - multicaixa_express
+         *     * `qr` - qr
+         *     * `cash` - cash
+         *     * `tpa` - tpa
+         *     * `bank_transfer` - bank_transfer
+         * @enum {string}
+         */
+        TakePaymentMethodEnum: "card" | "mb_way" | "multibanco" | "multicaixa_express" | "qr" | "cash" | "tpa" | "bank_transfer";
+        TakePaymentRequest: {
+            /** Format: decimal */
+            amount: string;
+            method: components["schemas"]["TakePaymentMethodEnum"];
+            reference?: string;
         };
         /** @description Relations can only point at records of the signed-in user's hotel. */
         TaxCategory: {
@@ -4139,6 +5054,255 @@ export interface operations {
             };
         };
     };
+    fiscal_documents_list: {
+        parameters: {
+            query?: {
+                /** @description The pagination cursor value. */
+                cursor?: string;
+                folio?: string;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedDocumentList"];
+                };
+            };
+        };
+    };
+    fiscal_documents_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Document"];
+                };
+            };
+        };
+    };
+    fiscal_documents_credit_note_create: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreditReasonRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Document"];
+                };
+            };
+        };
+    };
+    fiscal_documents_discard_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Document"];
+                };
+            };
+        };
+    };
+    fiscal_documents_record_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Document"];
+                };
+            };
+        };
+    };
+    fiscal_documents_retry_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Document"];
+                };
+            };
+        };
+    };
+    fiscal_exports_saft_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
+    fiscal_provider_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FiscalProvider"];
+                };
+            };
+        };
+    };
+    fiscal_provider_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedFiscalProviderRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FiscalProvider"];
+                };
+            };
+        };
+    };
+    fiscal_report_list: {
+        parameters: {
+            query: {
+                end: string;
+                start: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CurrencyReport"][];
+                };
+            };
+        };
+    };
+    folio_charges_reverse_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FolioCharge"];
+                };
+            };
+        };
+    };
     folios_retrieve: {
         parameters: {
             query?: never;
@@ -4156,6 +5320,85 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Folio"];
+                };
+            };
+        };
+    };
+    folios_charges_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChargeRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Folio"];
+                };
+            };
+        };
+    };
+    folios_fiscal_documents_create: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CustomerRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Document"];
+                };
+            };
+        };
+    };
+    folios_payments_create: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TakePaymentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Payment"];
                 };
             };
         };
@@ -4702,6 +5945,241 @@ export interface operations {
             };
         };
     };
+    payment_providers_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Provider"][];
+                };
+            };
+        };
+    };
+    payment_providers_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedProviderUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Provider"];
+                };
+            };
+        };
+    };
+    payment_settings_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentSettings"];
+                };
+            };
+        };
+    };
+    payment_settings_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedPaymentSettingsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentSettings"];
+                };
+            };
+        };
+    };
+    payments_list: {
+        parameters: {
+            query?: {
+                attention?: boolean;
+                /**
+                 * @description * `EUR` - Euro
+                 *     * `AOA` - Kwanza
+                 */
+                currency?: "EUR" | "AOA";
+                /** @description The pagination cursor value. */
+                cursor?: string;
+                /**
+                 * @description * `card` - card
+                 *     * `mb_way` - mb_way
+                 *     * `multibanco` - multibanco
+                 *     * `multicaixa_express` - multicaixa_express
+                 *     * `qr` - qr
+                 *     * `cash` - cash
+                 *     * `tpa` - tpa
+                 *     * `bank_transfer` - bank_transfer
+                 */
+                method?: "card" | "mb_way" | "multibanco" | "multicaixa_express" | "qr" | "cash" | "tpa" | "bank_transfer";
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                /**
+                 * @description * `pending` - pending
+                 *     * `processing` - processing
+                 *     * `paid` - paid
+                 *     * `failed` - failed
+                 *     * `expired` - expired
+                 *     * `partially_refunded` - partially_refunded
+                 *     * `refunded` - refunded
+                 */
+                status?: "pending" | "processing" | "paid" | "failed" | "expired" | "partially_refunded" | "refunded";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPaymentList"];
+                };
+            };
+        };
+    };
+    payments_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Payment"];
+                };
+            };
+        };
+    };
+    payments_confirm_offline_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Payment"];
+                };
+            };
+        };
+    };
+    payments_refunds_create: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefundRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Payment"];
+                };
+            };
+        };
+    };
+    payments_resolve_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolveNoteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Payment"];
+                };
+            };
+        };
+    };
     photos_destroy: {
         parameters: {
             query?: never;
@@ -4952,6 +6430,58 @@ export interface operations {
             };
         };
     };
+    public_bookings_payments_create: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+                "X-Booking-Token": string;
+            };
+            path: {
+                reference: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicPayment"];
+                };
+            };
+        };
+    };
+    public_fake_payments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FakeOutcomeRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     public_holds_create: {
         parameters: {
             query?: never;
@@ -5029,6 +6559,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Locales"];
+                };
+            };
+        };
+    };
+    public_payments_status_retrieve: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-Booking-Token": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicPayment"];
                 };
             };
         };
@@ -5373,6 +6926,162 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RateRule"];
+                };
+            };
+        };
+    };
+    reconciliation_sources_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+        };
+    };
+    reconciliations_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Batch"][];
+                };
+            };
+        };
+    };
+    reconciliations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StatementRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchDetail"];
+                };
+            };
+        };
+    };
+    reconciliations_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchDetail"];
+                };
+            };
+        };
+    };
+    reconciliations_match_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MatchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchDetail"];
+                };
+            };
+        };
+    };
+    refunds_list: {
+        parameters: {
+            query?: {
+                /** @description The pagination cursor value. */
+                cursor?: string;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedRefundList"];
+                };
+            };
+        };
+    };
+    refunds_approve_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecisionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Refund"];
                 };
             };
         };
@@ -6461,6 +8170,27 @@ export interface operations {
         responses: {
             /** @description No response body */
             204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    webhooks_payments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                account: string;
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };

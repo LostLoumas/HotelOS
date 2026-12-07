@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "apps.services",
     "apps.pricing",
     "apps.payments",
+    "apps.invoicing",
     "apps.website",
     "apps.reservations",
     "apps.notifications",
@@ -96,11 +97,17 @@ if REDIS_URL:
 else:
     CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 
+# The pretend payment gateway. Development and tests only: it marks payments as paid.
+PAYMENTS_ALLOW_FAKE = False
+FISCAL_ALLOW_FAKE = False
+
 CELERY_BROKER_URL = REDIS_URL or "memory://"
 CELERY_TASK_ALWAYS_EAGER = not REDIS_URL
 CELERY_BEAT_SCHEDULE = {
     "dispatch-outbox": {"task": "apps.core.tasks.dispatch_outbox", "schedule": 30.0},
     "expire-unpaid": {"task": "apps.reservations.tasks.expire_unpaid", "schedule": 60.0},
+    "check-payments": {"task": "apps.payments.tasks.check_open", "schedule": 300.0},
+    "check-invoices": {"task": "apps.invoicing.tasks.check_unknown", "schedule": 600.0},
     "release-expired": {"task": "apps.availability.tasks.release_expired", "schedule": 60.0},
 }
 
@@ -144,6 +151,9 @@ SPECTACULAR_SETTINGS = {
         "CountryEnum": "apps.localization.countries.COUNTRY_CHOICES",
         "ReservationStatusEnum": "apps.reservations.models.Status",
         "MaintenanceStatusEnum": "apps.maintenance.models.MaintenanceRequest.Status",
+        "PaymentMethodEnum": "apps.payments.models.Method",
+        "OnlineMethodEnum": "apps.payments.models.ONLINE_METHODS",
+        "ServiceKindEnum": "apps.services.models.Service.Kind",
     },
 }
 
