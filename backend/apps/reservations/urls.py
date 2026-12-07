@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import api, billing_api, public_api
+from . import api, billing_api, desk_api, public_api
 
 urlpatterns = [
     path("availability", api.AvailabilityView.as_view()),
@@ -12,6 +12,14 @@ urlpatterns = [
     path("reservations/<uuid:pk>/notes", api.NoteList.as_view()),
     path("reservation-rooms/<uuid:pk>", api.RoomLineView.as_view()),
     path("reservation-rooms/<uuid:pk>/assign", api.AssignView.as_view()),
+    path("reservation-rooms/<uuid:pk>/check-in", desk_api.CheckInView.as_view()),
+    path("reservation-rooms/<uuid:pk>/check-out", desk_api.CheckOutView.as_view()),
+    path("reservation-rooms/<uuid:pk>/no-show", desk_api.NoShowView.as_view()),
+    path("reservation-rooms/<uuid:pk>/extend", desk_api.ExtendView.as_view()),
+    path("reservation-rooms/<uuid:pk>/guests", desk_api.OccupantList.as_view()),
+    path("reservation-rooms/<uuid:pk>/guests/<uuid:guest>", desk_api.OccupantDetail.as_view()),
+    path("frontdesk/today", desk_api.TodayView.as_view()),
+    path("guest-register", desk_api.GuestRegisterView.as_view()),
     path("calendar", api.CalendarView.as_view()),
     path("folios/<uuid:pk>/payments", billing_api.FolioPayments.as_view()),
     path("folios/<uuid:pk>/charges", billing_api.FolioCharges.as_view()),

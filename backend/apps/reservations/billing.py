@@ -176,7 +176,8 @@ def add_charge(hotel_id, folio_id, service_id, quantity: int, actor):
     if not folio:
         raise DomainError("not_found", "Bill not found.", status=404)
     reservation = folio.reservation
-    if reservation.status not in (Status.CONFIRMED, Status.CHECKED_IN):
+    # After departure too: a minibar bill can surface late.
+    if reservation.status not in (Status.CONFIRMED, Status.CHECKED_IN, Status.CHECKED_OUT):
         raise DomainError("invalid_status", "Confirm the booking first.", status=409)
     hotel = reservation.hotel
     service = Service.objects.filter(pk=service_id, hotel_id=hotel_id, is_active=True).first()

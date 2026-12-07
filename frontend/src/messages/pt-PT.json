@@ -31,7 +31,10 @@
     "maintenance": "Manutenção",
     "website": "Website",
     "payments": "Pagamentos",
-    "invoices": "Faturas"
+    "invoices": "Faturas",
+    "frontdesk": "Receção",
+    "guests": "Hóspedes",
+    "housekeeping": "Limpeza"
   },
   "login": {
     "title": "Iniciar sessão",
@@ -101,7 +104,9 @@
     "holdMinutes": "Retenção de quarto (minutos)",
     "pricesIncludeTax": "Os preços incluem impostos",
     "locales": "Idiomas do site",
-    "readOnly": "Pode consultar, mas não alterar estas configurações."
+    "readOnly": "Pode consultar, mas não alterar estas configurações.",
+    "retentionDocuments": "Eliminar documentos de identificação após (dias)",
+    "retentionHint": "Contados a partir da última saída. Vazio mantém-nos. Confirme com o seu consultor o que a lei exige."
   },
   "users": {
     "title": "Equipa",
@@ -235,7 +240,16 @@
     "nothing_to_invoice": "Todos os lançamentos já estão num documento.",
     "credit_note_needed": "Um lançamento faturado foi anulado. Emita primeiro uma nota de crédito.",
     "nif_invalid": "Verifique o NIF.",
-    "number_used": "Esse número de documento já está registado."
+    "number_used": "Esse número de documento já está registado.",
+    "too_early": "Esta estadia ainda não começou. Altere as datas para uma chegada antecipada.",
+    "stay_over": "A data de saída já passou.",
+    "room_occupied": "Ainda há alguém nesse quarto. Faça o check-out ou atribua outro.",
+    "room_not_ready": "O quarto ainda não foi limpo.",
+    "balance_due": "Ainda há valores por cobrar.",
+    "task_exists": "Essa tarefa já está planeada.",
+    "anonymised": "Este hóspede foi anonimizado.",
+    "guest_has_stay": "O hóspede ainda tem uma reserva ou está alojado.",
+    "reason_required": "Indique o motivo."
   },
   "fields": {
     "required": "Preencha este campo.",
@@ -392,7 +406,16 @@
     "fee": "Comissão",
     "document": "Documento",
     "booking": "Reserva",
-    "gross": "Valor"
+    "gross": "Valor",
+    "surname": "Apelido",
+    "given_name": "Nomes próprios",
+    "birth_date": "Data de nascimento",
+    "birth_place": "Local de nascimento",
+    "residence_country": "País de residência",
+    "residence_place": "Local de residência",
+    "issuing_country": "País emissor",
+    "expires_on": "Válido até",
+    "assignee": "Atribuído a"
   },
   "opt": {
     "in_service": "Em serviço",
@@ -492,7 +515,27 @@
     "late_payment_no_room": "Pago depois de a reserva expirar e o quarto já não está livre: remarcar ou reembolsar",
     "paid_after_cancel": "Pago depois do cancelamento: reembolsar",
     "refund_unconfirmed": "Reembolso não confirmado pelo prestador: verificar antes de repetir",
-    "refund_failed": "Um reembolso falhou: devolver o valor de outra forma"
+    "refund_failed": "Um reembolso falhou: devolver o valor de outra forma",
+    "departure": "Limpeza de saída",
+    "stayover": "Limpeza de estadia",
+    "deep": "Limpeza profunda",
+    "inspection": "Inspeção",
+    "done": "Concluído",
+    "inspected": "Inspecionado",
+    "dirty": "Sujo",
+    "cleaning": "Em limpeza",
+    "clean": "Limpo",
+    "passport": "Passaporte",
+    "id_card": "Bilhete de identidade",
+    "document": "documento de identificação",
+    "access": "Acesso",
+    "correction": "Retificação",
+    "erasure": "Apagamento",
+    "refused": "Recusado",
+    "available": "Disponível",
+    "reserved": "Reservado",
+    "occupied": "Ocupado",
+    "maintenance": "Manutenção"
   },
   "weekdays": {
     "1": "Seg",
@@ -583,7 +626,10 @@
     "blockHint": "As reservas provisórias futuras passam para outro quarto da mesma categoria quando possível. Mova primeiro as chegadas de hoje: esses hóspedes podem já estar no quarto.",
     "endHint": "A primeira noite em que o quarto pode voltar a ser vendido.",
     "blocked": "Quarto bloqueado.",
-    "unblocked": "Bloqueio libertado."
+    "unblocked": "Bloqueio libertado.",
+    "addNote": "Adicionar nota",
+    "assignee": "Atribuído a",
+    "unassigned": "Por atribuir"
   },
   "calendar": {
     "title": "Calendário",
@@ -644,7 +690,8 @@
     "cancel": "Cancelar reserva",
     "notes": "Notas internas",
     "addNote": "Adicionar nota",
-    "history": "Histórico"
+    "history": "Histórico",
+    "register": "Hóspedes neste quarto"
   },
   "price": {
     "net": "Sem imposto",
@@ -922,5 +969,71 @@
       "saft": "Os ficheiros SAF-T e de faturação eletrónica são gerados pelo software certificado, não pelo HotelOS.",
       "show": "Mostrar"
     }
+  },
+  "desk": {
+    "title": "Receção",
+    "arrivals": "Chegadas",
+    "departures": "Partidas",
+    "inHouse": "Em estadia",
+    "none": "Ninguém.",
+    "owed": "Em dívida",
+    "register": "Registo de hóspedes estrangeiros",
+    "registerHint": "Uma folha de cálculo para copiar para o sistema da autoridade (SIBA em Portugal). O HotelOS não a envia, e não é um ficheiro de carregamento desse sistema.",
+    "download": "Descarregar"
+  },
+  "stay": {
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "noShow": "Não compareceu",
+    "noShowWaived": "Não compareceu, sem penalização",
+    "extend": "Prolongar estadia",
+    "until": "Nova data de saída",
+    "anyway": "Continuar mesmo assim"
+  },
+  "register": {
+    "missing": "Em falta: {fields}",
+    "details": "Dados",
+    "documents": "Documentos",
+    "add": "Adicionar hóspede",
+    "reveal": "Mostrar número",
+    "addDocument": "Adicionar documento"
+  },
+  "hk": {
+    "title": "Limpeza",
+    "tasks": "Tarefas",
+    "rooms": "Quartos",
+    "day": "Dia",
+    "plan": "Planear o dia",
+    "planned": "{count, plural, =0 {Nada a acrescentar.} one {# tarefa adicionada.} other {# tarefas adicionadas.}}",
+    "empty": "Sem tarefas neste dia.",
+    "add": "Adicionar tarefa",
+    "arrivalToday": "Chegada hoje",
+    "unassigned": "Por atribuir",
+    "assignee": "Atribuída a",
+    "start": "Iniciar",
+    "done": "Concluir",
+    "pass": "Aprovado",
+    "fail": "Refazer",
+    "history": "Histórico",
+    "cleaning": "Limpeza",
+    "departing": "Sai hoje"
+  },
+  "guests": {
+    "title": "Hóspedes",
+    "search": "Procurar por nome, email ou telefone",
+    "none": "Nenhum hóspede encontrado.",
+    "details": "Dados",
+    "stays": "Estadias",
+    "noStays": "Sem estadias.",
+    "documents": "Documentos de identificação",
+    "requests": "Pedidos sobre dados",
+    "noRequests": "Sem pedidos.",
+    "record": "Registar pedido: {type}",
+    "due": "Responder até",
+    "export": "Descarregar dados",
+    "anonymise": "Anonimizar",
+    "markDone": "Marcar como concluído",
+    "refuse": "Recusar",
+    "anonymised": "Os dados desta pessoa foram apagados. As contas e os registos de faturas mantêm-se."
   }
 }

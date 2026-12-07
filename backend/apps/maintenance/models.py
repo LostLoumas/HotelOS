@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import models
 
+from apps.core.models import BaseModel
 from apps.rooms.models import HotelOwned
 
 
@@ -31,9 +32,28 @@ class MaintenanceRequest(HotelOwned):
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+"
     )
     resolved_at = models.DateTimeField(null=True)
+    assignee = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
 
     class Meta:
         ordering = ["-id"]
 
     def __str__(self):
         return self.title
+
+
+class MaintenanceComment(BaseModel):
+    """Staff notes on a request."""
+
+    request = models.ForeignKey(
+        MaintenanceRequest, on_delete=models.CASCADE, related_name="comments"
+    )
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    body = models.CharField(max_length=2000)
+
+    class Meta:
+        ordering = ["id"]
+
+    def __str__(self):
+        return self.body[:40]

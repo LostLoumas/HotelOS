@@ -47,6 +47,8 @@ INSTALLED_APPS = [
     "apps.reservations",
     "apps.notifications",
     "apps.maintenance",
+    "apps.housekeeping",
+    "apps.privacy",
 ]
 
 MIDDLEWARE = [
@@ -109,6 +111,7 @@ CELERY_BEAT_SCHEDULE = {
     "check-payments": {"task": "apps.payments.tasks.check_open", "schedule": 300.0},
     "check-invoices": {"task": "apps.invoicing.tasks.check_unknown", "schedule": 600.0},
     "release-expired": {"task": "apps.availability.tasks.release_expired", "schedule": 60.0},
+    "purge-documents": {"task": "apps.privacy.tasks.purge_documents", "schedule": 86400.0},
 }
 
 # Public room photos. Under /api so that the web app's proxy serves them in development.
@@ -154,6 +157,11 @@ SPECTACULAR_SETTINGS = {
         "PaymentMethodEnum": "apps.payments.models.Method",
         "OnlineMethodEnum": "apps.payments.models.ONLINE_METHODS",
         "ServiceKindEnum": "apps.services.models.Service.Kind",
+        "MaintenancePriorityEnum": "apps.maintenance.models.MaintenanceRequest.Priority",
+        "TaskPriorityEnum": "apps.housekeeping.models.Task.Priority",
+        "TaskTypeEnum": "apps.housekeeping.models.Task.Type",
+        "DataRequestTypeEnum": "apps.privacy.models.DataRequest.Type",
+        "IdentityDocumentTypeEnum": "apps.guests.models.GuestDocument.Type",
     },
 }
 

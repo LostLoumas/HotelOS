@@ -31,7 +31,10 @@
     "maintenance": "Maintenance",
     "website": "Website",
     "payments": "Payments",
-    "invoices": "Invoices"
+    "invoices": "Invoices",
+    "frontdesk": "Front desk",
+    "guests": "Guests",
+    "housekeeping": "Housekeeping"
   },
   "login": {
     "title": "Sign in",
@@ -101,7 +104,9 @@
     "holdMinutes": "Room hold (minutes)",
     "pricesIncludeTax": "Prices include tax",
     "locales": "Website languages",
-    "readOnly": "You can view these settings but not change them."
+    "readOnly": "You can view these settings but not change them.",
+    "retentionDocuments": "Delete identity documents after (days)",
+    "retentionHint": "Counted from the last departure. Empty keeps them. Ask your adviser what the law requires."
   },
   "users": {
     "title": "Staff",
@@ -235,7 +240,16 @@
     "nothing_to_invoice": "Every charge is already on a document.",
     "credit_note_needed": "An invoiced charge was reversed. Make a credit note first.",
     "nif_invalid": "Check the tax number.",
-    "number_used": "That document number is already recorded."
+    "number_used": "That document number is already recorded.",
+    "too_early": "This stay has not started yet. Change the dates for an early arrival.",
+    "stay_over": "The departure date has passed.",
+    "room_occupied": "Someone is still in that room. Check them out or assign another.",
+    "room_not_ready": "The room has not been cleaned yet.",
+    "balance_due": "There is still money to collect.",
+    "task_exists": "That task is already planned.",
+    "anonymised": "This guest was anonymised.",
+    "guest_has_stay": "The guest still has a booking or is in the house.",
+    "reason_required": "Say why."
   },
   "fields": {
     "required": "Fill in this field.",
@@ -392,7 +406,16 @@
     "fee": "Fee",
     "document": "Document",
     "booking": "Booking",
-    "gross": "Amount"
+    "gross": "Amount",
+    "surname": "Surname",
+    "given_name": "Given names",
+    "birth_date": "Date of birth",
+    "birth_place": "Place of birth",
+    "residence_country": "Country of residence",
+    "residence_place": "Place of residence",
+    "issuing_country": "Issuing country",
+    "expires_on": "Valid until",
+    "assignee": "Assigned to"
   },
   "opt": {
     "in_service": "In service",
@@ -492,7 +515,27 @@
     "late_payment_no_room": "Paid after the booking expired and the room is gone: rebook or refund",
     "paid_after_cancel": "Paid after the booking was cancelled: refund it",
     "refund_unconfirmed": "Refund not confirmed by the provider: check before trying again",
-    "refund_failed": "A refund failed: return the money another way"
+    "refund_failed": "A refund failed: return the money another way",
+    "departure": "Departure clean",
+    "stayover": "Stayover clean",
+    "deep": "Deep clean",
+    "inspection": "Inspection",
+    "done": "Done",
+    "inspected": "Inspected",
+    "dirty": "Dirty",
+    "cleaning": "Cleaning",
+    "clean": "Clean",
+    "passport": "Passport",
+    "id_card": "Identity card",
+    "document": "identity document",
+    "access": "Access",
+    "correction": "Correction",
+    "erasure": "Erasure",
+    "refused": "Refused",
+    "available": "Available",
+    "reserved": "Reserved",
+    "occupied": "Occupied",
+    "maintenance": "Maintenance"
   },
   "weekdays": {
     "1": "Mon",
@@ -583,7 +626,10 @@
     "blockHint": "Provisional future bookings move to another room of the same category when possible. Move today's arrivals yourself first: those guests may already be in the room.",
     "endHint": "The first night the room can be sold again.",
     "blocked": "Room blocked.",
-    "unblocked": "Block released."
+    "unblocked": "Block released.",
+    "addNote": "Add note",
+    "assignee": "Assigned to",
+    "unassigned": "Unassigned"
   },
   "calendar": {
     "title": "Calendar",
@@ -644,7 +690,8 @@
     "cancel": "Cancel reservation",
     "notes": "Internal notes",
     "addNote": "Add note",
-    "history": "History"
+    "history": "History",
+    "register": "Guests in this room"
   },
   "price": {
     "net": "Before tax",
@@ -922,5 +969,71 @@
       "saft": "SAF-T and e-invoicing files come from your certified software, not from HotelOS.",
       "show": "Show"
     }
+  },
+  "desk": {
+    "title": "Front desk",
+    "arrivals": "Arrivals",
+    "departures": "Departures",
+    "inHouse": "Staying on",
+    "none": "Nobody.",
+    "owed": "Owed",
+    "register": "Foreign-guest register",
+    "registerHint": "A spreadsheet to copy into the authority's system (SIBA in Portugal). HotelOS does not send it, and it is not an upload file for that system.",
+    "download": "Download"
+  },
+  "stay": {
+    "checkIn": "Check in",
+    "checkOut": "Check out",
+    "noShow": "No-show",
+    "noShowWaived": "No-show, no fee",
+    "extend": "Extend stay",
+    "until": "New departure date",
+    "anyway": "Continue anyway"
+  },
+  "register": {
+    "missing": "Still needed: {fields}",
+    "details": "Details",
+    "documents": "Documents",
+    "add": "Add a guest",
+    "reveal": "Show number",
+    "addDocument": "Add document"
+  },
+  "hk": {
+    "title": "Housekeeping",
+    "tasks": "Tasks",
+    "rooms": "Rooms",
+    "day": "Day",
+    "plan": "Plan the day",
+    "planned": "{count, plural, =0 {Nothing to add.} one {# task added.} other {# tasks added.}}",
+    "empty": "No tasks for this day.",
+    "add": "Add a task",
+    "arrivalToday": "Arrival today",
+    "unassigned": "Unassigned",
+    "assignee": "Assigned to",
+    "start": "Start",
+    "done": "Finished",
+    "pass": "Passes inspection",
+    "fail": "Redo",
+    "history": "History",
+    "cleaning": "Cleaning",
+    "departing": "Leaves today"
+  },
+  "guests": {
+    "title": "Guests",
+    "search": "Search by name, email or phone",
+    "none": "No guests found.",
+    "details": "Details",
+    "stays": "Stays",
+    "noStays": "No stays.",
+    "documents": "Identity documents",
+    "requests": "Data requests",
+    "noRequests": "No requests.",
+    "record": "Record request: {type}",
+    "due": "Answer by",
+    "export": "Download data",
+    "anonymise": "Anonymise",
+    "markDone": "Mark done",
+    "refuse": "Refuse",
+    "anonymised": "This person's details were erased. Bills and invoice records remain."
   }
 }

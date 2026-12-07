@@ -52,6 +52,8 @@ root_package = "apps"
 name = "Modules only depend downwards"
 type = "layers"
 layers = [
+    "apps.privacy",
+    "apps.housekeeping",
     "apps.maintenance",
     "apps.notifications",
     "apps.invoicing",

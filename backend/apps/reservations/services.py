@@ -292,8 +292,13 @@ def confirm(hotel_id, pk, actor, version=None) -> Reservation:
     return reservation
 
 
+def _untouched(reservation: Reservation) -> bool:
+    """No room of the booking has arrived, left or failed to show up."""
+    return all(line.status in CHANGEABLE for line in reservation.rooms.all())
+
+
 def penalty_for(reservation: Reservation) -> Decimal:
-    if reservation.status != Status.CONFIRMED:
+    if reservation.status != Status.CONFIRMED or not _untouched(reservation):
         return ZERO
     today = availability.business_date(reservation.hotel)
     return sum(
@@ -308,7 +313,7 @@ def penalty_for(reservation: Reservation) -> Decimal:
 @transaction.atomic
 def cancel(hotel_id, pk, actor, reason="", waive_penalty=False, version=None) -> Reservation:
     reservation = _locked(hotel_id, pk, version)
-    if reservation.status not in CHANGEABLE:
+    if reservation.status not in CHANGEABLE or not _untouched(reservation):
         raise DomainError("invalid_status", "This booking cannot be cancelled.", status=409)
     if waive_penalty and (not actor or "reservations.override" not in actor.permission_codes):
         raise DomainError("permission_denied", "Waiving a penalty needs a manager.", status=403)
@@ -397,7 +402,8 @@ def modify_room(hotel_id, line_id, changes: dict, actor, version=None) -> Reserv
     if not line:
         raise DomainError("not_found", "Reservation not found.", status=404)
     reservation = _locked(hotel_id, line.reservation_id, version)
-    if reservation.status not in CHANGEABLE:
+    line.refresh_from_db()
+    if line.status not in CHANGEABLE:
         raise DomainError("invalid_status", "This booking can no longer change.", status=409)
     hotel = reservation.hotel
     room = {
@@ -450,7 +456,7 @@ def modify_room(hotel_id, line_id, changes: dict, actor, version=None) -> Reserv
     _snapshot(line, priced, "modified")
     reservation.version += 1
     reservation.save(update_fields=["version", "updated_at"])
-    if reservation.status == Status.CONFIRMED:
+    if line.status == Status.CONFIRMED:
         folio = folios.folio_for(hotel.id, reservation, reservation.currency)
         folios.reverse_charges(folio, line.id, actor)
         folios.post_lines(folio, line.id, priced["lines"], actor)
@@ -473,7 +479,8 @@ def assign_room(hotel_id, line_id, room_id, actor) -> ReservationRoom:
     if not line:
         raise DomainError("not_found", "Reservation not found.", status=404)
     reservation = _locked(hotel_id, line.reservation_id)
-    if reservation.status not in CHANGEABLE:
+    line.refresh_from_db()
+    if line.status not in CHANGEABLE:
         raise DomainError("invalid_status", "This booking can no longer change.", status=409)
     room = Room.objects.filter(
         pk=room_id, hotel_id=hotel_id, service_state=Room.ServiceState.IN_SERVICE

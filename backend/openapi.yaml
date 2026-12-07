@@ -504,6 +504,111 @@ paths:
               schema:
                 $ref: '#/components/schemas/CountryProfile'
           description: ''
+  /api/v1/data-requests:
+    get:
+      operationId: data_requests_list
+      tags:
+      - data-requests
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DataRequest'
+          description: ''
+    post:
+      operationId: data_requests_create
+      tags:
+      - data-requests
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DataRequestCreateRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataRequest'
+          description: ''
+  /api/v1/data-requests/{id}/anonymise:
+    post:
+      operationId: data_requests_anonymise_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - data-requests
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataRequest'
+          description: ''
+  /api/v1/data-requests/{id}/export:
+    post:
+      operationId: data_requests_export_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - data-requests
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/data-requests/{id}/resolve:
+    post:
+      operationId: data_requests_resolve_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - data-requests
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolutionRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataRequest'
+          description: ''
   /api/v1/deposit-policies:
     get:
       operationId: deposit_policies_list
@@ -1018,6 +1123,44 @@ paths:
               schema:
                 $ref: '#/components/schemas/Payment'
           description: ''
+  /api/v1/frontdesk/today:
+    get:
+      operationId: frontdesk_today_retrieve
+      tags:
+      - frontdesk
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Today'
+          description: ''
+  /api/v1/guest-register:
+    get:
+      operationId: guest_register_retrieve
+      description: Foreign guests who arrived or left in a period, as a spreadsheet.
+      parameters:
+      - in: query
+        name: end
+        schema:
+          type: string
+      - in: query
+        name: start
+        schema:
+          type: string
+      tags:
+      - guest-register
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            text/csv:
+              schema:
+                type: string
+          description: ''
   /api/v1/guests:
     get:
       operationId: guests_list
@@ -1084,7 +1227,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Guest'
+                $ref: '#/components/schemas/GuestDetail'
           description: ''
     patch:
       operationId: guests_partial_update
@@ -1102,7 +1245,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedGuestRequest'
+              $ref: '#/components/schemas/PatchedGuestDetailRequest'
       security:
       - jwt: []
       responses:
@@ -1110,7 +1253,106 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Guest'
+                $ref: '#/components/schemas/GuestDetail'
+          description: ''
+  /api/v1/guests/{id}/documents:
+    get:
+      operationId: guests_documents_list
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - guests
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IdentityDocument'
+          description: ''
+    post:
+      operationId: guests_documents_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - guests
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IdentityDocumentRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IdentityDocument'
+          description: ''
+  /api/v1/guests/{id}/documents/{doc}:
+    delete:
+      operationId: guests_documents_destroy
+      parameters:
+      - in: path
+        name: doc
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - guests
+      security:
+      - jwt: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/guests/{id}/documents/{doc}/reveal:
+    post:
+      operationId: guests_documents_reveal_create
+      parameters:
+      - in: path
+        name: doc
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - guests
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Revealed'
           description: ''
   /api/v1/health/live:
     get:
@@ -1203,6 +1445,177 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HotelSettings'
+          description: ''
+  /api/v1/housekeeping/rooms:
+    get:
+      operationId: housekeeping_rooms_list
+      tags:
+      - housekeeping
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BoardRoom'
+          description: ''
+  /api/v1/housekeeping/schedule:
+    post:
+      operationId: housekeeping_schedule_create
+      tags:
+      - housekeeping
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleRequest'
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Scheduled'
+          description: ''
+  /api/v1/housekeeping/staff:
+    get:
+      operationId: housekeeping_staff_list
+      tags:
+      - housekeeping
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Assignee'
+          description: ''
+  /api/v1/housekeeping/tasks:
+    get:
+      operationId: housekeeping_tasks_list
+      parameters:
+      - in: query
+        name: date
+        schema:
+          type: string
+      tags:
+      - housekeeping
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+          description: ''
+    post:
+      operationId: housekeeping_tasks_create
+      tags:
+      - housekeeping
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskCreateRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+          description: ''
+  /api/v1/housekeeping/tasks/{id}:
+    patch:
+      operationId: housekeeping_tasks_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - housekeeping
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTaskChangeRequest'
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+          description: ''
+  /api/v1/housekeeping/tasks/{id}/inspection:
+    post:
+      operationId: housekeeping_tasks_inspection_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - housekeeping
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InspectionRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+          description: ''
+  /api/v1/housekeeping/tasks/{id}/status:
+    post:
+      operationId: housekeeping_tasks_status_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - housekeeping
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgressRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
           description: ''
   /api/v1/length-discounts:
     get:
@@ -1401,6 +1814,49 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/maintenance/requests/{id}/comments:
+    post:
+      operationId: maintenance_requests_comments_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - maintenance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommentRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comment'
+          description: ''
+  /api/v1/maintenance/staff:
+    get:
+      operationId: maintenance_staff_list
+      tags:
+      - maintenance
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Assignee'
+          description: ''
   /api/v1/occupancy-fees:
     get:
       operationId: occupancy_fees_list
@@ -2705,6 +3161,184 @@ paths:
               schema:
                 $ref: '#/components/schemas/Reservation'
           description: ''
+  /api/v1/reservation-rooms/{id}/check-in:
+    post:
+      operationId: reservation_rooms_check_in_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reservation-rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckInRequest'
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+          description: ''
+  /api/v1/reservation-rooms/{id}/check-out:
+    post:
+      operationId: reservation_rooms_check_out_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reservation-rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckOutRequest'
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+          description: ''
+  /api/v1/reservation-rooms/{id}/extend:
+    post:
+      operationId: reservation_rooms_extend_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reservation-rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExtendRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+          description: ''
+  /api/v1/reservation-rooms/{id}/guests:
+    get:
+      operationId: reservation_rooms_guests_list
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reservation-rooms
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Occupant'
+          description: ''
+    post:
+      operationId: reservation_rooms_guests_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reservation-rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterGuestRequest'
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Occupant'
+          description: ''
+  /api/v1/reservation-rooms/{id}/guests/{guest}:
+    delete:
+      operationId: reservation_rooms_guests_destroy
+      parameters:
+      - in: path
+        name: guest
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reservation-rooms
+      security:
+      - jwt: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/reservation-rooms/{id}/no-show:
+    post:
+      operationId: reservation_rooms_no_show_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - reservation-rooms
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NoShowRequest'
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+          description: ''
   /api/v1/reservations:
     get:
       operationId: reservations_list
@@ -2713,6 +3347,10 @@ paths:
         required: false
         in: query
         description: The pagination cursor value.
+        schema:
+          type: string
+      - in: query
+        name: guest
         schema:
           type: string
       - name: page_size
@@ -4009,6 +4647,17 @@ components:
           format: uuid
       required:
       - room
+    Assignee:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+      required:
+      - full_name
+      - id
     AuditLog:
       type: object
       properties:
@@ -4173,6 +4822,32 @@ components:
       required:
       - end
       - start
+    BoardRoom:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        number:
+          type: string
+        floor:
+          type: string
+        category:
+          type: string
+        status:
+          type: string
+        housekeeping_status:
+          type: string
+        departing:
+          type: boolean
+      required:
+      - category
+      - departing
+      - floor
+      - housekeeping_status
+      - id
+      - number
+      - status
     BookingGuestRequest:
       type: object
       properties:
@@ -4517,6 +5192,16 @@ components:
       required:
       - quantity
       - service
+    CheckInRequest:
+      type: object
+      properties:
+        accept_unready:
+          type: boolean
+    CheckOutRequest:
+      type: object
+      properties:
+        allow_balance:
+          type: boolean
     ChecklistItem:
       type: object
       properties:
@@ -4538,6 +5223,37 @@ components:
       required:
       - code
       - ok
+    Comment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        body:
+          type: string
+          maxLength: 2000
+        author_name:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - author_name
+      - body
+      - created_at
+      - id
+    CommentRequest:
+      type: object
+      properties:
+        body:
+          type: string
+          minLength: 1
+          maxLength: 2000
+      required:
+      - body
     ConfirmRequest:
       type: object
       properties:
@@ -4716,6 +5432,70 @@ components:
         country:
           type: string
           maxLength: 2
+    DataRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        guest:
+          type: string
+          format: uuid
+        guest_name:
+          type: string
+        type:
+          $ref: '#/components/schemas/DataRequestTypeEnum'
+        status:
+          $ref: '#/components/schemas/DataStatusEnum'
+        due_on:
+          type: string
+          format: date
+        outcome_note:
+          type: string
+          maxLength: 1000
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - due_on
+      - guest
+      - guest_name
+      - id
+      - type
+    DataRequestCreateRequest:
+      type: object
+      properties:
+        guest:
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/DataRequestTypeEnum'
+      required:
+      - guest
+      - type
+    DataRequestTypeEnum:
+      enum:
+      - access
+      - correction
+      - erasure
+      type: string
+      description: |-
+        * `access` - Access
+        * `correction` - Correction
+        * `erasure` - Erasure
+    DataStatusEnum:
+      enum:
+      - open
+      - done
+      - refused
+      type: string
+      description: |-
+        * `open` - Open
+        * `done` - Done
+        * `refused` - Refused
     Day:
       type: object
       properties:
@@ -4803,6 +5583,56 @@ components:
         * `percent` - Percent
         * `nights` - Nights
         * `fixed` - Fixed
+    DeskStay:
+      type: object
+      properties:
+        line:
+          type: string
+          format: uuid
+        reservation:
+          type: string
+          format: uuid
+        reference:
+          type: string
+        guest_name:
+          type: string
+        category_name: {}
+        room_number:
+          type: string
+          nullable: true
+        housekeeping_status:
+          type: string
+          nullable: true
+        check_in:
+          type: string
+          format: date
+        check_out:
+          type: string
+          format: date
+        adults:
+          type: integer
+        children:
+          type: integer
+        balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        currency:
+          type: string
+      required:
+      - adults
+      - balance
+      - category_name
+      - check_in
+      - check_out
+      - children
+      - currency
+      - guest_name
+      - housekeeping_status
+      - line
+      - reference
+      - reservation
+      - room_number
     DiscountTypeEnum:
       enum:
       - percent
@@ -4980,6 +5810,28 @@ components:
           minLength: 1
       required:
       - email
+    Event:
+      type: object
+      properties:
+        from_status:
+          type: string
+          maxLength: 11
+        to_status:
+          type: string
+          maxLength: 11
+        note:
+          type: string
+          maxLength: 500
+        actor_name:
+          type: string
+          default: ''
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - to_status
     ExchangeRate:
       type: object
       properties:
@@ -5037,6 +5889,14 @@ components:
       - quote
       - rate
       - source
+    ExtendRequest:
+      type: object
+      properties:
+        check_out:
+          type: string
+          format: date
+      required:
+      - check_out
     FakeOutcomeRequest:
       type: object
       properties:
@@ -5241,6 +6101,65 @@ components:
       required:
       - full_name
       - id
+    GuestDetail:
+      type: object
+      description: With the fields a guest register asks for.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        full_name:
+          type: string
+          maxLength: 200
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        phone:
+          type: string
+          maxLength: 30
+        nationality:
+          type: string
+          maxLength: 2
+        residence_country:
+          type: string
+          maxLength: 2
+        nif:
+          type: string
+          maxLength: 20
+        preferred_locale:
+          oneOf:
+          - $ref: '#/components/schemas/LocaleEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        surname:
+          type: string
+          maxLength: 100
+        given_name:
+          type: string
+          maxLength: 100
+        birth_date:
+          type: string
+          format: date
+          nullable: true
+        birth_place:
+          type: string
+          maxLength: 100
+        residence_place:
+          type: string
+          maxLength: 100
+        anonymised_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - anonymised_at
+      - full_name
+      - id
     GuestRequest:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -5428,6 +6347,74 @@ components:
         * `cleaning` - Cleaning
         * `clean` - Clean
         * `inspected` - Inspected
+    IdentityDocument:
+      type: object
+      description: The number goes in, and comes out only masked.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        type:
+          $ref: '#/components/schemas/IdentityDocumentTypeEnum'
+        masked:
+          type: string
+          readOnly: true
+        issuing_country:
+          type: string
+          maxLength: 2
+        expires_on:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - id
+      - issuing_country
+      - masked
+      - type
+    IdentityDocumentRequest:
+      type: object
+      description: The number goes in, and comes out only masked.
+      properties:
+        type:
+          $ref: '#/components/schemas/IdentityDocumentTypeEnum'
+        number:
+          type: string
+          writeOnly: true
+          minLength: 1
+          maxLength: 40
+        issuing_country:
+          type: string
+          minLength: 1
+          maxLength: 2
+        expires_on:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - issuing_country
+      - number
+      - type
+    IdentityDocumentTypeEnum:
+      enum:
+      - passport
+      - id_card
+      - other
+      type: string
+      description: |-
+        * `passport` - Passport
+        * `id_card` - Id Card
+        * `other` - Other
+    InspectionRequest:
+      type: object
+      properties:
+        passed:
+          type: boolean
+        note:
+          type: string
+          maxLength: 500
+      required:
+      - passed
     InviteRequest:
       type: object
       properties:
@@ -5597,7 +6584,7 @@ components:
         description:
           type: string
         priority:
-          $ref: '#/components/schemas/PriorityEnum'
+          $ref: '#/components/schemas/MaintenancePriorityEnum'
         status:
           allOf:
           - $ref: '#/components/schemas/MaintenanceStatusEnum'
@@ -5606,13 +6593,42 @@ components:
           type: string
           format: date-time
           readOnly: true
+        assignee:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        assignee_name:
+          type: string
+          readOnly: true
+          default: ''
+        comments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Comment'
+          readOnly: true
       required:
+      - assignee
+      - assignee_name
+      - comments
       - created_at
       - id
       - room
       - room_number
       - status
       - title
+    MaintenancePriorityEnum:
+      enum:
+      - low
+      - normal
+      - high
+      - urgent
+      type: string
+      description: |-
+        * `low` - Low
+        * `normal` - Normal
+        * `high` - High
+        * `urgent` - Urgent
     MaintenanceRequest:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -5629,7 +6645,7 @@ components:
         description:
           type: string
         priority:
-          $ref: '#/components/schemas/PriorityEnum'
+          $ref: '#/components/schemas/MaintenancePriorityEnum'
       required:
       - room
       - title
@@ -5779,6 +6795,11 @@ components:
           - $ref: '#/components/schemas/BlankEnum'
       required:
       - full_name
+    NoShowRequest:
+      type: object
+      properties:
+        waive_penalty:
+          type: boolean
     Note:
       type: object
       properties:
@@ -5865,6 +6886,26 @@ components:
       - amount
       - guest_type
       - rate_plan
+    Occupant:
+      type: object
+      properties:
+        guest:
+          $ref: '#/components/schemas/GuestDetail'
+        is_primary:
+          type: boolean
+        has_document:
+          type: boolean
+          readOnly: true
+        missing:
+          type: array
+          items:
+            type: string
+          readOnly: true
+      required:
+      - guest
+      - has_document
+      - is_primary
+      - missing
     Offer:
       type: object
       properties:
@@ -6206,9 +7247,9 @@ components:
         software_name:
           type: string
           maxLength: 100
-    PatchedGuestRequest:
+    PatchedGuestDetailRequest:
       type: object
-      description: Relations can only point at records of the signed-in user's hotel.
+      description: With the fields a guest register asks for.
       properties:
         full_name:
           type: string
@@ -6237,6 +7278,22 @@ components:
           oneOf:
           - $ref: '#/components/schemas/LocaleEnum'
           - $ref: '#/components/schemas/BlankEnum'
+        surname:
+          type: string
+          maxLength: 100
+        given_name:
+          type: string
+          maxLength: 100
+        birth_date:
+          type: string
+          format: date
+          nullable: true
+        birth_place:
+          type: string
+          maxLength: 100
+        residence_place:
+          type: string
+          maxLength: 100
     PatchedHotelRequest:
       type: object
       properties:
@@ -6328,6 +7385,10 @@ components:
       properties:
         status:
           $ref: '#/components/schemas/MaintenanceStatusEnum'
+        assignee:
+          type: string
+          format: uuid
+          nullable: true
     PatchedMeUpdateRequest:
       type: object
       properties:
@@ -6645,6 +7706,18 @@ components:
           $ref: '#/components/schemas/LocaleEnum'
         is_active:
           type: boolean
+    PatchedTaskChangeRequest:
+      type: object
+      properties:
+        priority:
+          $ref: '#/components/schemas/TaskPriorityEnum'
+        assignee:
+          type: string
+          format: uuid
+          nullable: true
+        notes:
+          type: string
+          maxLength: 2000
     PatchedTaxRateRequest:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -7035,18 +8108,26 @@ components:
         * `per_person` - Per Person
         * `per_person_night` - Per Person Night
         * `per_unit` - Per Unit
-    PriorityEnum:
+    ProgressRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ProgressStatusEnum'
+        note:
+          type: string
+          maxLength: 500
+      required:
+      - status
+    ProgressStatusEnum:
       enum:
-      - low
-      - normal
-      - high
-      - urgent
+      - pending
+      - in_progress
+      - done
       type: string
       description: |-
-        * `low` - Low
-        * `normal` - Normal
-        * `high` - High
-        * `urgent` - Urgent
+        * `pending` - pending
+        * `in_progress` - in_progress
+        * `done` - done
     Promotion:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -8073,6 +9154,39 @@ components:
         * `succeeded` - Succeeded
         * `failed` - Failed
         * `rejected` - Rejected
+    RegisterGuestRequest:
+      type: object
+      description: With the fields a guest register asks for.
+      properties:
+        guest_id:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        surname:
+          type: string
+          maxLength: 100
+        given_name:
+          type: string
+          maxLength: 100
+        nationality:
+          type: string
+          maxLength: 2
+        residence_country:
+          type: string
+          maxLength: 2
+        residence_place:
+          type: string
+          maxLength: 100
+        birth_date:
+          type: string
+          format: date
+          nullable: true
+        birth_place:
+          type: string
+          maxLength: 100
     Reservation:
       type: object
       properties:
@@ -8293,6 +9407,24 @@ components:
       - password
       - token
       - uid
+    ResolutionRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ResolutionStatusEnum'
+        outcome_note:
+          type: string
+          maxLength: 1000
+      required:
+      - status
+    ResolutionStatusEnum:
+      enum:
+      - done
+      - refused
+      type: string
+      description: |-
+        * `done` - done
+        * `refused` - refused
     ResolveNoteRequest:
       type: object
       properties:
@@ -8302,6 +9434,13 @@ components:
           maxLength: 300
       required:
       - note
+    Revealed:
+      type: object
+      properties:
+        number:
+          type: string
+      required:
+      - number
     Role:
       type: object
       properties:
@@ -8448,12 +9587,25 @@ components:
           type: object
           additionalProperties: {}
           readOnly: true
+        arrived_at:
+          type: string
+          format: date-time
+          nullable: true
+        departed_at:
+          type: string
+          format: date-time
+          nullable: true
+        housekeeping_status:
+          type: string
+          nullable: true
+          readOnly: true
       required:
       - adults
       - category
       - category_name
       - check_in
       - check_out
+      - housekeeping_status
       - id
       - pinned
       - price
@@ -8522,6 +9674,19 @@ components:
       - check_in
       - check_out
       - rate_plan
+    ScheduleRequest:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+    Scheduled:
+      type: object
+      properties:
+        created:
+          type: integer
+      required:
+      - created
     Service:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -8895,6 +10060,105 @@ components:
       required:
       - amount
       - method
+    Task:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        room:
+          type: string
+          format: uuid
+        room_number:
+          type: string
+        date:
+          type: string
+          format: date
+        type:
+          $ref: '#/components/schemas/TaskTypeEnum'
+        status:
+          allOf:
+          - $ref: '#/components/schemas/TaskStatusEnum'
+          default: pending
+        priority:
+          $ref: '#/components/schemas/TaskPriorityEnum'
+        assignee:
+          type: string
+          format: uuid
+          nullable: true
+        assignee_name:
+          type: string
+          default: ''
+        notes:
+          type: string
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/Event'
+      required:
+      - date
+      - events
+      - id
+      - room
+      - room_number
+      - type
+    TaskCreateRequest:
+      type: object
+      properties:
+        room:
+          type: string
+          format: uuid
+        date:
+          type: string
+          format: date
+        type:
+          $ref: '#/components/schemas/TaskTypeEnum'
+        priority:
+          $ref: '#/components/schemas/TaskPriorityEnum'
+        assignee:
+          type: string
+          format: uuid
+          nullable: true
+        notes:
+          type: string
+          maxLength: 2000
+      required:
+      - date
+      - room
+      - type
+    TaskPriorityEnum:
+      enum:
+      - normal
+      - high
+      type: string
+      description: |-
+        * `normal` - Normal
+        * `high` - High
+    TaskStatusEnum:
+      enum:
+      - pending
+      - in_progress
+      - done
+      - inspected
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `in_progress` - In Progress
+        * `done` - Done
+        * `inspected` - Inspected
+    TaskTypeEnum:
+      enum:
+      - departure
+      - stayover
+      - deep
+      - inspection
+      type: string
+      description: |-
+        * `departure` - Departure
+        * `stayover` - Stayover
+        * `deep` - Deep
+        * `inspection` - Inspection
     TaxCategory:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -9115,6 +10379,29 @@ components:
       - days_before
       - penalty_type
       - value
+    Today:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        arrivals:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeskStay'
+        departures:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeskStay'
+        in_house:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeskStay'
+      required:
+      - arrivals
+      - date
+      - departures
+      - in_house
     TouristRule:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.

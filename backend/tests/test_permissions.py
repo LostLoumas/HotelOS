@@ -95,11 +95,8 @@ def test_anonymous_requests_are_refused(client, db):
 
 
 def _fill(route):
-    return (
-        route.replace("<uuid:pk>", str(uuid.uuid4()))
-        .replace("<str:code>", "PT")
-        .replace("<slug:provider>", "fake")
-    )
+    route = route.replace("<str:code>", "PT").replace("<slug:provider>", "fake")
+    return re.sub(r"<uuid:\w+>", str(uuid.uuid4()), route)
 
 
 @pytest.mark.parametrize("abbreviation", catalog.ROLES)

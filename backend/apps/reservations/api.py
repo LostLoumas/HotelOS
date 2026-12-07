@@ -1,3 +1,4 @@
+import uuid
 from datetime import timedelta
 
 from django.db.models import Q
@@ -145,13 +146,20 @@ class ReservationList(generics.ListAPIView):
                 | Q(guest__full_name__icontains=term)
                 | Q(guest__email__icontains=term)
             )
+        if guest := params.get("guest"):
+            try:
+                guest = uuid.UUID(guest)
+            except ValueError:
+                return queryset.none()
+            queryset = queryset.filter(Q(guest_id=guest) | Q(rooms__occupants__guest_id=guest))
+            queryset = queryset.distinct()
         for field in ("status", "source"):
             if value := params.get(field):
                 queryset = queryset.filter(**{field: value})
         return queryset
 
     @extend_schema(
-        parameters=[OpenApiParameter(n, str) for n in ("q", "status", "source")],
+        parameters=[OpenApiParameter(n, str) for n in ("q", "status", "source", "guest")],
     )
     def get(self, request, *args, **kwargs):
         return super().get(request, *args, **kwargs)

@@ -3,11 +3,12 @@
 Hotel reservation and management system for a hotel in Portugal or Angola.
 
 - Design documents: [docs/](docs/README.md)
-- Current state: **Phases 1 to 4**: rooms, rates, taxes, availability, staff reservations,
-  calendar, maintenance blocks, the public website with online booking, bills, payments, refunds,
-  reconciliation and invoice records. The Stripe connection has **not been run against a real Stripe
+- Current state: **Phases 1 to 5**: rooms, rates, taxes, availability, staff reservations,
+  calendar, maintenance, the public website with online booking, bills, payments, refunds,
+  reconciliation, invoice records, front desk, housekeeping, guest profiles and data requests.
+  The guest-register export is a spreadsheet; nothing is sent to any authority. The Stripe connection has **not been run against a real Stripe
   account**, there is no Multicaixa connection, and HotelOS does not issue fiscal invoices: they come
-  from your certified software. See the [Phase 4 notes](docs/09-roadmap.md).
+  from your certified software. See the [phase notes](docs/09-roadmap.md).
 
 ## Run it locally
 

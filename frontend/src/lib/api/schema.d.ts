@@ -312,6 +312,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/data-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["data_requests_list"];
+        put?: never;
+        post: operations["data_requests_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/data-requests/{id}/anonymise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["data_requests_anonymise_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/data-requests/{id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["data_requests_export_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/data-requests/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["data_requests_resolve_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/deposit-policies": {
         parameters: {
             query?: never;
@@ -584,6 +648,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/frontdesk/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["frontdesk_today_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guest-register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Foreign guests who arrived or left in a period, as a spreadsheet. */
+        get: operations["guest_register_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/guests": {
         parameters: {
             query?: never;
@@ -616,6 +713,54 @@ export interface paths {
         head?: never;
         /** @description For records that are deactivated rather than deleted. */
         patch: operations["guests_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/guests/{id}/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["guests_documents_list"];
+        put?: never;
+        post: operations["guests_documents_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guests/{id}/documents/{doc}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["guests_documents_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guests/{id}/documents/{doc}/reveal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["guests_documents_reveal_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/health/live": {
@@ -680,6 +825,118 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["hotel_settings_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/housekeeping/rooms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["housekeeping_rooms_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/housekeeping/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["housekeeping_schedule_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/housekeeping/staff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["housekeeping_staff_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/housekeeping/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["housekeeping_tasks_list"];
+        put?: never;
+        post: operations["housekeeping_tasks_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/housekeeping/tasks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["housekeeping_tasks_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/housekeeping/tasks/{id}/inspection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["housekeeping_tasks_inspection_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/housekeeping/tasks/{id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["housekeeping_tasks_status_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/length-discounts": {
@@ -757,6 +1014,38 @@ export interface paths {
         put?: never;
         post: operations["maintenance_requests_block_create"];
         delete: operations["maintenance_requests_block_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/maintenance/requests/{id}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["maintenance_requests_comments_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/maintenance/staff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["maintenance_staff_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1477,6 +1766,102 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/reservation-rooms/{id}/check-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reservation_rooms_check_in_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservation-rooms/{id}/check-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reservation_rooms_check_out_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservation-rooms/{id}/extend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reservation_rooms_extend_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservation-rooms/{id}/guests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["reservation_rooms_guests_list"];
+        put?: never;
+        post: operations["reservation_rooms_guests_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservation-rooms/{id}/guests/{guest}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["reservation_rooms_guests_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservation-rooms/{id}/no-show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reservation_rooms_no_show_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/reservations": {
         parameters: {
             query?: never;
@@ -2068,6 +2453,11 @@ export interface components {
             /** Format: uuid */
             room: string;
         };
+        Assignee: {
+            /** Format: uuid */
+            id: string;
+            full_name: string;
+        };
         AuditLog: {
             /** Format: uuid */
             readonly id: string;
@@ -2133,6 +2523,16 @@ export interface components {
              * @description First night the room is sellable again
              */
             end: string;
+        };
+        BoardRoom: {
+            /** Format: uuid */
+            id: string;
+            number: string;
+            floor: string;
+            category: string;
+            status: string;
+            housekeeping_status: string;
+            departing: boolean;
         };
         BookingGuestRequest: {
             full_name: string;
@@ -2263,6 +2663,12 @@ export interface components {
             service: string;
             quantity: number;
         };
+        CheckInRequest: {
+            accept_unready?: boolean;
+        };
+        CheckOutRequest: {
+            allow_balance?: boolean;
+        };
         ChecklistItem: {
             code: string;
             ok: boolean;
@@ -2270,6 +2676,17 @@ export interface components {
         ChecklistItemRequest: {
             code: string;
             ok: boolean;
+        };
+        Comment: {
+            /** Format: uuid */
+            readonly id: string;
+            body: string;
+            readonly author_name: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        CommentRequest: {
+            body: string;
         };
         ConfirmRequest: {
             received: boolean;
@@ -2338,6 +2755,39 @@ export interface components {
             address?: string;
             country?: string;
         };
+        DataRequest: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            guest: string;
+            guest_name: string;
+            type: components["schemas"]["DataRequestTypeEnum"];
+            status?: components["schemas"]["DataStatusEnum"];
+            /** Format: date */
+            due_on: string;
+            outcome_note?: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        DataRequestCreateRequest: {
+            /** Format: uuid */
+            guest: string;
+            type: components["schemas"]["DataRequestTypeEnum"];
+        };
+        /**
+         * @description * `access` - Access
+         *     * `correction` - Correction
+         *     * `erasure` - Erasure
+         * @enum {string}
+         */
+        DataRequestTypeEnum: "access" | "correction" | "erasure";
+        /**
+         * @description * `open` - Open
+         *     * `done` - Done
+         *     * `refused` - Refused
+         * @enum {string}
+         */
+        DataStatusEnum: "open" | "done" | "refused";
         Day: {
             /** Format: date */
             date: string;
@@ -2379,6 +2829,26 @@ export interface components {
          * @enum {string}
          */
         DepositPolicyTypeEnum: "percent" | "nights" | "fixed";
+        DeskStay: {
+            /** Format: uuid */
+            line: string;
+            /** Format: uuid */
+            reservation: string;
+            reference: string;
+            guest_name: string;
+            category_name: unknown;
+            room_number: string | null;
+            housekeeping_status: string | null;
+            /** Format: date */
+            check_in: string;
+            /** Format: date */
+            check_out: string;
+            adults: number;
+            children: number;
+            /** Format: decimal */
+            balance: string;
+            currency: string;
+        };
         /**
          * @description * `percent` - percent
          *     * `fixed` - fixed
@@ -2457,6 +2927,15 @@ export interface components {
             /** Format: email */
             email: string;
         };
+        Event: {
+            from_status?: string;
+            to_status: string;
+            note?: string;
+            /** @default  */
+            actor_name: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
         ExchangeRate: {
             /** Format: uuid */
             readonly id: string;
@@ -2478,6 +2957,10 @@ export interface components {
             /** Format: date-time */
             effective_at: string;
             source: string;
+        };
+        ExtendRequest: {
+            /** Format: date */
+            check_out: string;
         };
         FakeOutcomeRequest: {
             outcome: components["schemas"]["OutcomeEnum"];
@@ -2556,6 +3039,26 @@ export interface components {
             residence_country?: string;
             nif?: string;
             preferred_locale?: components["schemas"]["LocaleEnum"] | components["schemas"]["BlankEnum"];
+        };
+        /** @description With the fields a guest register asks for. */
+        GuestDetail: {
+            /** Format: uuid */
+            readonly id: string;
+            full_name: string;
+            email?: string;
+            phone?: string;
+            nationality?: string;
+            residence_country?: string;
+            nif?: string;
+            preferred_locale?: components["schemas"]["LocaleEnum"] | components["schemas"]["BlankEnum"];
+            surname?: string;
+            given_name?: string;
+            /** Format: date */
+            birth_date?: string | null;
+            birth_place?: string;
+            residence_place?: string;
+            /** Format: date-time */
+            readonly anonymised_at: string | null;
         };
         /** @description Relations can only point at records of the signed-in user's hotel. */
         GuestRequest: {
@@ -2636,6 +3139,35 @@ export interface components {
          * @enum {string}
          */
         HousekeepingStatusEnum: "dirty" | "cleaning" | "clean" | "inspected";
+        /** @description The number goes in, and comes out only masked. */
+        IdentityDocument: {
+            /** Format: uuid */
+            readonly id: string;
+            type: components["schemas"]["IdentityDocumentTypeEnum"];
+            readonly masked: string;
+            issuing_country: string;
+            /** Format: date */
+            expires_on?: string | null;
+        };
+        /** @description The number goes in, and comes out only masked. */
+        IdentityDocumentRequest: {
+            type: components["schemas"]["IdentityDocumentTypeEnum"];
+            number: string;
+            issuing_country: string;
+            /** Format: date */
+            expires_on?: string | null;
+        };
+        /**
+         * @description * `passport` - Passport
+         *     * `id_card` - Id Card
+         *     * `other` - Other
+         * @enum {string}
+         */
+        IdentityDocumentTypeEnum: "passport" | "id_card" | "other";
+        InspectionRequest: {
+            passed: boolean;
+            note?: string;
+        };
         InviteRequest: {
             /** Format: email */
             email: string;
@@ -2708,11 +3240,24 @@ export interface components {
             type?: components["schemas"]["MaintenanceTypeEnum"];
             title: string;
             description?: string;
-            priority?: components["schemas"]["PriorityEnum"];
+            priority?: components["schemas"]["MaintenancePriorityEnum"];
             readonly status: components["schemas"]["MaintenanceStatusEnum"];
             /** Format: date-time */
             readonly created_at: string;
+            /** Format: uuid */
+            readonly assignee: string | null;
+            /** @default  */
+            readonly assignee_name: string;
+            readonly comments: components["schemas"]["Comment"][];
         };
+        /**
+         * @description * `low` - Low
+         *     * `normal` - Normal
+         *     * `high` - High
+         *     * `urgent` - Urgent
+         * @enum {string}
+         */
+        MaintenancePriorityEnum: "low" | "normal" | "high" | "urgent";
         /** @description Relations can only point at records of the signed-in user's hotel. */
         MaintenanceRequest: {
             /** Format: uuid */
@@ -2720,7 +3265,7 @@ export interface components {
             type?: components["schemas"]["MaintenanceTypeEnum"];
             title: string;
             description?: string;
-            priority?: components["schemas"]["PriorityEnum"];
+            priority?: components["schemas"]["MaintenancePriorityEnum"];
         };
         /**
          * @description * `open` - Open
@@ -2784,6 +3329,9 @@ export interface components {
             nif?: string;
             preferred_locale?: components["schemas"]["LocaleEnum"] | components["schemas"]["BlankEnum"];
         };
+        NoShowRequest: {
+            waive_penalty?: boolean;
+        };
         Note: {
             /** Format: uuid */
             readonly id: string;
@@ -2822,6 +3370,12 @@ export interface components {
              * @description Per night
              */
             amount: string;
+        };
+        Occupant: {
+            guest: components["schemas"]["GuestDetail"];
+            is_primary: boolean;
+            readonly has_document: boolean;
+            readonly missing: string[];
         };
         Offer: {
             /** Format: uuid */
@@ -3020,8 +3574,8 @@ export interface components {
             adapter?: string;
             software_name?: string;
         };
-        /** @description Relations can only point at records of the signed-in user's hotel. */
-        PatchedGuestRequest: {
+        /** @description With the fields a guest register asks for. */
+        PatchedGuestDetailRequest: {
             full_name?: string;
             email?: string;
             phone?: string;
@@ -3029,6 +3583,12 @@ export interface components {
             residence_country?: string;
             nif?: string;
             preferred_locale?: components["schemas"]["LocaleEnum"] | components["schemas"]["BlankEnum"];
+            surname?: string;
+            given_name?: string;
+            /** Format: date */
+            birth_date?: string | null;
+            birth_place?: string;
+            residence_place?: string;
         };
         PatchedHotelRequest: {
             name?: string;
@@ -3067,6 +3627,8 @@ export interface components {
         };
         PatchedMaintenanceUpdateRequest: {
             status?: components["schemas"]["MaintenanceStatusEnum"];
+            /** Format: uuid */
+            assignee?: string | null;
         };
         PatchedMeUpdateRequest: {
             full_name?: string;
@@ -3230,6 +3792,12 @@ export interface components {
             role?: string;
             preferred_locale?: components["schemas"]["LocaleEnum"];
             is_active?: boolean;
+        };
+        PatchedTaskChangeRequest: {
+            priority?: components["schemas"]["TaskPriorityEnum"];
+            /** Format: uuid */
+            assignee?: string | null;
+            notes?: string;
         };
         /** @description Relations can only point at records of the signed-in user's hotel. */
         PatchedTaxRateRequest: {
@@ -3437,14 +4005,17 @@ export interface components {
          * @enum {string}
          */
         PriceBasisEnum: "per_stay" | "per_night" | "per_person" | "per_person_night" | "per_unit";
+        ProgressRequest: {
+            status: components["schemas"]["ProgressStatusEnum"];
+            note?: string;
+        };
         /**
-         * @description * `low` - Low
-         *     * `normal` - Normal
-         *     * `high` - High
-         *     * `urgent` - Urgent
+         * @description * `pending` - pending
+         *     * `in_progress` - in_progress
+         *     * `done` - done
          * @enum {string}
          */
-        PriorityEnum: "low" | "normal" | "high" | "urgent";
+        ProgressStatusEnum: "pending" | "in_progress" | "done";
         /** @description Relations can only point at records of the signed-in user's hotel. */
         Promotion: {
             /** Format: uuid */
@@ -3832,6 +4403,20 @@ export interface components {
          * @enum {string}
          */
         RefundStatusEnum: "requested" | "processing" | "succeeded" | "failed" | "rejected";
+        /** @description With the fields a guest register asks for. */
+        RegisterGuestRequest: {
+            /** Format: uuid */
+            guest_id?: string;
+            full_name?: string;
+            surname?: string;
+            given_name?: string;
+            nationality?: string;
+            residence_country?: string;
+            residence_place?: string;
+            /** Format: date */
+            birth_date?: string | null;
+            birth_place?: string;
+        };
         Reservation: {
             /** Format: uuid */
             readonly id: string;
@@ -3913,8 +4498,21 @@ export interface components {
             token: string;
             password: string;
         };
+        ResolutionRequest: {
+            status: components["schemas"]["ResolutionStatusEnum"];
+            outcome_note?: string;
+        };
+        /**
+         * @description * `done` - done
+         *     * `refused` - refused
+         * @enum {string}
+         */
+        ResolutionStatusEnum: "done" | "refused";
         ResolveNoteRequest: {
             note: string;
+        };
+        Revealed: {
+            number: string;
         };
         Role: {
             /** Format: uuid */
@@ -3974,6 +4572,11 @@ export interface components {
             readonly price: {
                 [key: string]: unknown;
             };
+            /** Format: date-time */
+            arrived_at?: string | null;
+            /** Format: date-time */
+            departed_at?: string | null;
+            readonly housekeeping_status: string | null;
         };
         /** @description Relations can only point at records of the signed-in user's hotel. */
         RoomRequest: {
@@ -3997,6 +4600,13 @@ export interface components {
             children_ages?: number[];
             services?: components["schemas"]["ServiceSelectionRequest"][];
             tourist_exempt?: number;
+        };
+        ScheduleRequest: {
+            /** Format: date */
+            date?: string;
+        };
+        Scheduled: {
+            created: number;
         };
         /** @description Relations can only point at records of the signed-in user's hotel. */
         Service: {
@@ -4172,6 +4782,58 @@ export interface components {
             method: components["schemas"]["TakePaymentMethodEnum"];
             reference?: string;
         };
+        Task: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            room: string;
+            room_number: string;
+            /** Format: date */
+            date: string;
+            type: components["schemas"]["TaskTypeEnum"];
+            /** @default pending */
+            status: components["schemas"]["TaskStatusEnum"];
+            priority?: components["schemas"]["TaskPriorityEnum"];
+            /** Format: uuid */
+            assignee?: string | null;
+            /** @default  */
+            assignee_name: string;
+            notes?: string;
+            events: components["schemas"]["Event"][];
+        };
+        TaskCreateRequest: {
+            /** Format: uuid */
+            room: string;
+            /** Format: date */
+            date: string;
+            type: components["schemas"]["TaskTypeEnum"];
+            priority?: components["schemas"]["TaskPriorityEnum"];
+            /** Format: uuid */
+            assignee?: string | null;
+            notes?: string;
+        };
+        /**
+         * @description * `normal` - Normal
+         *     * `high` - High
+         * @enum {string}
+         */
+        TaskPriorityEnum: "normal" | "high";
+        /**
+         * @description * `pending` - Pending
+         *     * `in_progress` - In Progress
+         *     * `done` - Done
+         *     * `inspected` - Inspected
+         * @enum {string}
+         */
+        TaskStatusEnum: "pending" | "in_progress" | "done" | "inspected";
+        /**
+         * @description * `departure` - Departure
+         *     * `stayover` - Stayover
+         *     * `deep` - Deep
+         *     * `inspection` - Inspection
+         * @enum {string}
+         */
+        TaskTypeEnum: "departure" | "stayover" | "deep" | "inspection";
         /** @description Relations can only point at records of the signed-in user's hotel. */
         TaxCategory: {
             /** Format: uuid */
@@ -4274,6 +4936,13 @@ export interface components {
             penalty_type: components["schemas"]["PenaltyTypeEnum"];
             /** Format: decimal */
             value: string;
+        };
+        Today: {
+            /** Format: date */
+            date: string;
+            arrivals: components["schemas"]["DeskStay"][];
+            departures: components["schemas"]["DeskStay"][];
+            in_house: components["schemas"]["DeskStay"][];
         };
         /** @description Relations can only point at records of the signed-in user's hotel. */
         TouristRule: {
@@ -4899,6 +5568,117 @@ export interface operations {
             };
         };
     };
+    data_requests_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataRequest"][];
+                };
+            };
+        };
+    };
+    data_requests_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DataRequestCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataRequest"];
+                };
+            };
+        };
+    };
+    data_requests_anonymise_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataRequest"];
+                };
+            };
+        };
+    };
+    data_requests_export_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    data_requests_resolve_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResolutionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataRequest"];
+                };
+            };
+        };
+    };
     deposit_policies_list: {
         parameters: {
             query?: never;
@@ -5403,6 +6183,47 @@ export interface operations {
             };
         };
     };
+    frontdesk_today_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Today"];
+                };
+            };
+        };
+    };
+    guest_register_retrieve: {
+        parameters: {
+            query?: {
+                end?: string;
+                start?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+        };
+    };
     guests_list: {
         parameters: {
             query?: {
@@ -5466,7 +6287,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Guest"];
+                    "application/json": components["schemas"]["GuestDetail"];
                 };
             };
         };
@@ -5482,7 +6303,7 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedGuestRequest"];
+                "application/json": components["schemas"]["PatchedGuestDetailRequest"];
             };
         };
         responses: {
@@ -5491,7 +6312,96 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Guest"];
+                    "application/json": components["schemas"]["GuestDetail"];
+                };
+            };
+        };
+    };
+    guests_documents_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IdentityDocument"][];
+                };
+            };
+        };
+    };
+    guests_documents_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdentityDocumentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IdentityDocument"];
+                };
+            };
+        };
+    };
+    guests_documents_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                doc: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    guests_documents_reveal_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                doc: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Revealed"];
                 };
             };
         };
@@ -5614,6 +6524,186 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HotelSettings"];
+                };
+            };
+        };
+    };
+    housekeeping_rooms_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BoardRoom"][];
+                };
+            };
+        };
+    };
+    housekeeping_schedule_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ScheduleRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Scheduled"];
+                };
+            };
+        };
+    };
+    housekeeping_staff_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assignee"][];
+                };
+            };
+        };
+    };
+    housekeeping_tasks_list: {
+        parameters: {
+            query?: {
+                date?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Task"][];
+                };
+            };
+        };
+    };
+    housekeeping_tasks_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaskCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Task"];
+                };
+            };
+        };
+    };
+    housekeeping_tasks_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTaskChangeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Task"];
+                };
+            };
+        };
+    };
+    housekeeping_tasks_inspection_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InspectionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Task"];
+                };
+            };
+        };
+    };
+    housekeeping_tasks_status_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProgressRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Task"];
                 };
             };
         };
@@ -5834,6 +6924,50 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    maintenance_requests_comments_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Comment"];
+                };
+            };
+        };
+    };
+    maintenance_staff_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assignee"][];
+                };
             };
         };
     };
@@ -7136,11 +8270,179 @@ export interface operations {
             };
         };
     };
+    reservation_rooms_check_in_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CheckInRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reservation"];
+                };
+            };
+        };
+    };
+    reservation_rooms_check_out_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CheckOutRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reservation"];
+                };
+            };
+        };
+    };
+    reservation_rooms_extend_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExtendRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reservation"];
+                };
+            };
+        };
+    };
+    reservation_rooms_guests_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Occupant"][];
+                };
+            };
+        };
+    };
+    reservation_rooms_guests_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RegisterGuestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Occupant"][];
+                };
+            };
+        };
+    };
+    reservation_rooms_guests_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                guest: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    reservation_rooms_no_show_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["NoShowRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reservation"];
+                };
+            };
+        };
+    };
     reservations_list: {
         parameters: {
             query?: {
                 /** @description The pagination cursor value. */
                 cursor?: string;
+                guest?: string;
                 /** @description Number of results to return per page. */
                 page_size?: number;
                 q?: string;

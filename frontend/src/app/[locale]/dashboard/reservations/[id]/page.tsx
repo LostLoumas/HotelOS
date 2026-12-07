@@ -4,8 +4,10 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { Bill } from "@/components/bill";
+import { GuestRegister } from "@/components/guest-register";
 import { PriceLines, type Price } from "@/components/price-lines";
 import { RecordForm, type Row } from "@/components/resource";
+import { StayActions } from "@/components/stay-actions";
 import {
   Button,
   Card,
@@ -20,7 +22,7 @@ import {
 import { Link } from "@/i18n/navigation";
 import { request, type Schemas } from "@/lib/api/client";
 import { useMessages } from "@/lib/forms";
-import { useDisplay } from "@/lib/format";
+import { today, useDisplay } from "@/lib/format";
 import { useSession } from "@/lib/session";
 import { useLoad } from "@/lib/use-load";
 
@@ -39,6 +41,7 @@ export default function ReservationPage() {
   const { can } = useSession();
   const [failure, setFailure] = useState<string>();
   const [changing, setChanging] = useState<string>();
+  const [registering, setRegistering] = useState<string>();
   const [reason, setReason] = useState("");
   const [waive, setWaive] = useState(false);
   const [note, setNote] = useState("");
@@ -138,6 +141,15 @@ export default function ReservationPage() {
                   <span className="text-muted">({t(line.pinned ? "pinned" : "provisional")})</span>
                 </p>
               )}
+              <div className="mb-3">
+                <StayActions
+                  line={line.id}
+                  status={line.status ?? ""}
+                  arrived={line.check_in <= today()}
+                  checkOut={line.check_out}
+                  onDone={reload}
+                />
+              </div>
               <div className="mb-4 flex flex-wrap gap-3">
                 {open && can("frontdesk.operate") && rooms.length > 0 && (
                   <select
@@ -189,6 +201,25 @@ export default function ReservationPage() {
                 </div>
               )}
               <PriceLines price={line.price as unknown as Price} />
+              {can("guests.view") &&
+                ["confirmed", "checked_in", "checked_out"].includes(line.status ?? "") && (
+                  <div className="mt-4 border-t border-line pt-3">
+                    <Button
+                      variant="secondary"
+                      aria-expanded={registering === line.id}
+                      onClick={() =>
+                        setRegistering(registering === line.id ? undefined : line.id)
+                      }
+                    >
+                      {t("register")}
+                    </Button>
+                    {registering === line.id && (
+                      <div className="mt-3">
+                        <GuestRegister line={line.id} open={line.status !== "checked_out"} />
+                      </div>
+                    )}
+                  </div>
+                )}
             </Card>
           );
         })}

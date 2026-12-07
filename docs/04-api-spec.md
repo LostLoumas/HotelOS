@@ -92,6 +92,9 @@ reservation. Search, quotes, holds and bookings answer `booking_closed` until th
 | `POST /reservations/{id}/cancel` | `reservations.cancel` | Cancel with penalty; waiving it needs `reservations.override` |
 | `POST /reservation-rooms/{id}/assign` | `frontdesk.operate` | Assign and pin a room |
 | `POST /reservation-rooms/{id}/check-in`, `/check-out`, `/no-show` | `frontdesk.operate` | Arrival and departure |
+| `POST /reservation-rooms/{id}/extend` | `reservations.modify` | Add nights to a stay in progress |
+| `GET, POST /reservation-rooms/{id}/guests`, `DELETE .../guests/{guest}` | `guests.view` / `frontdesk.operate` | Who sleeps in the room |
+| `GET /guest-register` | `guests.documents` | Foreign-guest spreadsheet (CSV) |
 | `POST /reservations/{id}/notes` | `reservations.modify` | Internal notes |
 | `GET /calendar?start&days` | `reservations.view` | Room-by-date grid |
 | `GET /frontdesk/today` | `frontdesk.operate` | Arrivals, departures, in-house |
@@ -101,11 +104,11 @@ reservation. Search, quotes, holds and bookings answer `booking_closed` until th
 | Method and path | Access | Purpose |
 |---|---|---|
 | `GET /guests`, `/guests/{id}` | `guests.view` | CRM and history |
-| `POST, PATCH /guests`, `POST /guests/{id}/merge` | `guests.manage` | Create, edit, merge |
+| `POST /guests`, `PATCH /guests/{id}` | `guests.manage` | Create, edit |
 | `GET, POST /guests/{id}/documents` | `guests.documents` | Masked list, add |
-| `POST /guests/{id}/documents/{doc}/reveal` | `guests.documents` | Full number or scan; audited |
+| `POST /guests/{id}/documents/{doc}/reveal`, `DELETE /guests/{id}/documents/{doc}` | `guests.documents` | Full number (audited), delete |
 | `GET, POST /data-requests` | `privacy.manage` | GDPR requests |
-| `POST /data-requests/{id}/export`, `/anonymise` | `privacy.manage` | Fulfil |
+| `POST /data-requests/{id}/export`, `/anonymise`, `/resolve` | `privacy.manage` | Fulfil, close or refuse |
 
 ## 4.8 Payments and invoicing
 
@@ -138,11 +141,13 @@ reservation. Search, quotes, holds and bookings answer `booking_closed` until th
 | Method and path | Access | Purpose |
 |---|---|---|
 | `GET /housekeeping/tasks` | `housekeeping.view` | Own tasks, or all with `housekeeping.manage` |
-| `POST /housekeeping/tasks`, `/housekeeping/schedule` | `housekeeping.manage` | Create and assign |
+| `POST /housekeeping/tasks`, `PATCH /housekeeping/tasks/{id}`, `POST /housekeeping/schedule` | `housekeeping.manage` | Create, assign, plan the day |
+| `GET /housekeeping/rooms`, `/housekeeping/staff` | `housekeeping.view` / `housekeeping.manage` | Room board, assignable staff |
 | `POST /housekeeping/tasks/{id}/status` | `housekeeping.work` | Progress |
 | `POST /housekeeping/tasks/{id}/inspection` | `housekeeping.inspect` | Inspect |
 | `GET, POST /maintenance/requests` | `maintenance.report` | Report and follow |
-| `PATCH /maintenance/requests/{id}` | `maintenance.work` | Progress and notes |
+| `PATCH /maintenance/requests/{id}`, `GET /maintenance/staff` | `maintenance.work` | Progress and assignment |
+| `POST /maintenance/requests/{id}/comments` | `maintenance.report` | Notes |
 | `POST, DELETE /maintenance/requests/{id}/block` | `maintenance.block` | Block dates (refused if stays cannot be moved), or release |
 | `GET /analytics/operations` | `analytics.operations` | Today's figures |
 | `GET /analytics/financial` | `analytics.financial` | Revenue, payments, balances, refunds; per currency |

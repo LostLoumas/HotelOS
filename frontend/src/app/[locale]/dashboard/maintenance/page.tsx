@@ -22,12 +22,16 @@ export default function MaintenancePage() {
   const { can } = useSession();
   const [blocking, setBlocking] = useState<Schemas["Maintenance"]>();
   const [message, setMessage] = useState<{ tone: "ok" | "error"; text: string }>();
+  const [noting, setNoting] = useState<string>();
   const { data, error, reload } = useLoad(async () => {
-    const [requests, rooms] = await Promise.all([
+    const [requests, rooms, staff] = await Promise.all([
       request<Schemas["Maintenance"][]>("GET", "/maintenance/requests"),
       can("rooms.view") ? request<Row[]>("GET", "/rooms") : Promise.resolve([]),
+      can("maintenance.work")
+        ? request<Schemas["Assignee"][]>("GET", "/maintenance/staff")
+        : Promise.resolve([]),
     ]);
-    return { requests, rooms };
+    return { requests, rooms, staff };
   });
 
   if (!can("maintenance.report")) return <Notice tone="error">{errors("permission_denied")}</Notice>;
@@ -83,6 +87,72 @@ export default function MaintenancePage() {
                 <td>
                   {item.title}
                   <span className="block text-muted">{option(item.type ?? "repair")}</span>
+                  {item.comments.map((comment) => (
+                    <span key={comment.id} className="mt-1 block">
+                      {comment.body} <span className="text-muted">· {comment.author_name}</span>
+                    </span>
+                  ))}
+                  {noting === item.id ? (
+                    <form
+                      className="mt-2 flex gap-2"
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                        const input = event.currentTarget.elements.namedItem(
+                          "body",
+                        ) as HTMLInputElement;
+                        void act(async () => {
+                          await request("POST", `/maintenance/requests/${item.id}/comments`, {
+                            body: input.value,
+                          });
+                          setNoting(undefined);
+                        });
+                      }}
+                    >
+                      <input
+                        name="body"
+                        required
+                        autoFocus
+                        aria-label={f("notes")}
+                        className={inputClass}
+                      />
+                      <Button type="submit" variant="secondary">
+                        {common("save")}
+                      </Button>
+                    </form>
+                  ) : (
+                    <button
+                      type="button"
+                      className="mt-1 block text-xs underline"
+                      onClick={() => setNoting(item.id)}
+                    >
+                      {t("addNote")}
+                    </button>
+                  )}
+                  {can("maintenance.work") ? (
+                    <select
+                      aria-label={`${t("assignee")}: ${item.title}`}
+                      className={`${inputClass} mt-2 min-w-40`}
+                      value={item.assignee ?? ""}
+                      onChange={(event) =>
+                        void act(() =>
+                          request("PATCH", `/maintenance/requests/${item.id}`, {
+                            assignee: event.target.value || null,
+                          }),
+                        )
+                      }
+                    >
+                      <option value="">{t("unassigned")}</option>
+                      {data.staff.map((person) => (
+                        <option key={person.id} value={person.id}>
+                          {person.full_name}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    item.assignee_name && (
+                      <span className="block text-muted">{item.assignee_name}</span>
+                    )
+                  )}
                 </td>
                 <td>{option(item.priority ?? "normal")}</td>
                 <td>

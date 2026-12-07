@@ -19,6 +19,8 @@ api = [
     path("", include("apps.website.urls")),
     path("", include("apps.reservations.urls")),
     path("", include("apps.maintenance.urls")),
+    path("", include("apps.housekeeping.urls")),
+    path("", include("apps.privacy.urls")),
     path("schema", SpectacularAPIView.as_view(permission_classes=[]), name="schema"),
 ]
 

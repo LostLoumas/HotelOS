@@ -3,6 +3,7 @@ from datetime import date
 from django.db import transaction
 from django.utils import timezone
 
+from apps.accounts import staff
 from apps.audit import services as audit
 from apps.availability import services as availability
 from apps.availability.models import RoomAllocation
@@ -58,6 +59,22 @@ def block_room(request: MaintenanceRequest, start: date, end: date, actor) -> Ro
 def unblock_room(request: MaintenanceRequest, actor) -> None:
     if availability.release(request.allocations.all()):
         audit.record("maintenance.unblocked", actor=actor, hotel_id=request.hotel_id, obj=request)
+
+
+@transaction.atomic
+def assign(request: MaintenanceRequest, user_id, actor) -> None:
+    people = {u.id: u for u in staff.with_permission(request.hotel_id, "maintenance.work")}
+    if user_id and user_id not in people:
+        raise DomainError("not_found", "Staff member not found.", status=404)
+    request.assignee = people.get(user_id)
+    request.save(update_fields=["assignee", "updated_at"])
+    audit.record(
+        "maintenance.assigned",
+        actor=actor,
+        hotel_id=request.hotel_id,
+        obj=request,
+        changes={"assignee": str(user_id or "")},
+    )
 
 
 @transaction.atomic

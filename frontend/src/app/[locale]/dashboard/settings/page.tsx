@@ -31,6 +31,7 @@ const operationsSchema = z.object({
   check_out_time: z.string().min(1, "required"),
   hold_minutes: z.number("holdRange").int("holdRange").min(1, "holdRange").max(1440, "holdRange"),
   prices_include_tax: z.boolean(),
+  retention_days_documents: z.string().regex(/^[0-9]{0,5}$/, "invalid"),
   enabled_locales: z.array(z.enum(routing.locales)).min(1, "required"),
 });
 
@@ -143,14 +144,16 @@ function OperationsForm({ settings, editable }: { settings: Settings; editable: 
       check_out_time: settings.check_out_time?.slice(0, 5) ?? "",
       hold_minutes: settings.hold_minutes ?? 15,
       prices_include_tax: settings.prices_include_tax ?? true,
+      retention_days_documents: String(settings.retention_days_documents ?? ""),
       enabled_locales: settings.enabled_locales ?? [],
     },
   });
 
-  const submit = handleSubmit((values) =>
+  const submit = handleSubmit(({ retention_days_documents: days, ...values }) =>
     save(
       async () => {
-        await unwrap(api.PATCH("/api/v1/hotel/settings", { body: values }));
+        const body = { ...values, retention_days_documents: days ? Number(days) : null };
+        await unwrap(api.PATCH("/api/v1/hotel/settings", { body }));
       },
       (error) => applyServerErrors(error, setError),
     ),
@@ -170,6 +173,15 @@ function OperationsForm({ settings, editable }: { settings: Settings; editable: 
             error={fieldText(errors.hold_minutes?.message)}
             {...register("hold_minutes", { valueAsNumber: true })}
           />
+          <div className="sm:col-span-3">
+            <Input
+              label={t("retentionDocuments")}
+              hint={t("retentionHint")}
+              inputMode="numeric"
+              error={fieldText(errors.retention_days_documents?.message)}
+              {...register("retention_days_documents")}
+            />
+          </div>
           <label className="flex items-center gap-2 text-sm sm:col-span-3">
             <input type="checkbox" {...register("prices_include_tax")} />
             {t("pricesIncludeTax")}

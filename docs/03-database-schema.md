@@ -69,12 +69,12 @@ used, tourist tax, deposit terms and cancellation terms.
 
 | Table | Columns | Constraints |
 |---|---|---|
-| `guest` | full_name, email, phone, nationality, residence_country, birth_date, address JSONB, nif, preferred_locale, user_id, merged_into_id, anonymised_at | index lower(email), phone, name (trigram) |
-| `guest_document` | guest_id, type, number🔒, number_index (HMAC), issuing_country, expires_on, scan_key, purge_after | |
-| `consent` | guest_id, purpose, granted, source, recorded_at | append-only |
-| `data_request` | guest_id, type (`access`,`correction`,`erasure`), status, due_at, resolved_by, outcome_note | |
+| `guest` | full_name, email, phone, nationality, residence_country, residence_place, surname, given_name, birth_date, birth_place, address JSONB, nif, preferred_locale, anonymised_at | index lower(email) |
+| `guest_document` | guest_id, type, number🔒, issuing_country, expires_on | |
+| `data_request` | guest_id, type (`access`,`correction`,`erasure`), status, due_on, resolved_by, resolved_at, outcome_note | |
 
-`guest_document`, `consent` and `data_request` arrive in Phase 5.
+Consents, document scans, guest accounts and profile merging are not built. Documents are purged by the
+hotel's `retention_days_documents` setting.
 
 Erasure **anonymises** the guest where invoices or legal registers must be kept. Reservation history
 and special requests come from reservations. `birth_date` is collected only when a legal register or
@@ -127,11 +127,10 @@ a child or tourist-tax rule needs it.
 
 | Table | Columns |
 |---|---|
-| `housekeeping_task` | room_id, date, type (`departure`,`stayover`,`deep`,`inspection`), status, priority, assignee_id, notes |
-| `task_event` | task_id, actor_id, from_status, to_status, note |
-| `inspection` | task_id, inspector_id, passed, notes |
+| `housekeeping_task` | room_id, date, type (`departure`,`stayover`,`deep`,`inspection`), status, priority, assignee_id, notes; one open task per room, date and type |
+| `task_event` | task_id, actor_id, from_status, to_status, note (inspections are recorded here) |
 | `maintenance_request` | room_id, type (`repair`,`block`), title, description, priority (`low`,`normal`,`high`,`urgent`), status, reported_by, assignee_id, blocks_room, resolved_at |
-| `maintenance_comment` | request_id, author_id, body, attachment_key |
+| `maintenance_comment` | request_id, author_id, body |
 | `outbox_event` | topic, payload, processed_at, attempts |
 | `notification` | event_id, channel, recipient, template, locale, status, dedupe_key (unique), sent_at, error |
 | `idempotency_record` | key, scope, request_hash, response, expires_at |

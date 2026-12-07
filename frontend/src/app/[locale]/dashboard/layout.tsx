@@ -11,8 +11,11 @@ import { SessionContext, type Me } from "@/lib/session";
 
 const NAV = [
   { href: "/dashboard", key: "overview", permission: null },
+  { href: "/dashboard/frontdesk", key: "frontdesk", permission: "frontdesk.operate" },
   { href: "/dashboard/calendar", key: "calendar", permission: "reservations.view" },
   { href: "/dashboard/reservations", key: "reservations", permission: "reservations.view" },
+  { href: "/dashboard/guests", key: "guests", permission: "guests.view" },
+  { href: "/dashboard/housekeeping", key: "housekeeping", permission: "housekeeping.view" },
   // Settings live here too, and the system administrator may configure without seeing money.
   {
     href: "/dashboard/payments",

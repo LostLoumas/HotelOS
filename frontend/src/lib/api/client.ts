@@ -110,3 +110,20 @@ export async function request<T>(
     }),
   );
 }
+
+/** Saves a file the server generates. A plain link would not renew an expired sign-in. */
+export async function download(method: "GET" | "POST", path: string, filename: string) {
+  const response = await authFetch(
+    new Request(new URL(`/api/v1${path}`, location.origin), { method }),
+  );
+  if (!response.ok) {
+    const problem = (await response.json().catch(() => undefined)) as Partial<Problem> | undefined;
+    throw new ApiError({ ...problem, status: response.status, code: problem?.code ?? "generic" });
+  }
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}

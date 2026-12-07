@@ -72,6 +72,8 @@ class ReservationRoom(HotelOwned):
     tourist_exempt = models.PositiveSmallIntegerField(default=0)
     services = models.JSONField(default=list, blank=True)
     status = models.CharField(max_length=20, choices=Status)
+    arrived_at = models.DateTimeField(null=True)
+    departed_at = models.DateTimeField(null=True)
 
     class Meta:
         constraints = [
@@ -85,6 +87,28 @@ class ReservationRoom(HotelOwned):
 
     def __str__(self):
         return f"{self.reservation_id} {self.check_in}"
+
+
+class RoomGuest(BaseModel):
+    """Who sleeps in the room: the guest register."""
+
+    line = models.ForeignKey(ReservationRoom, on_delete=models.CASCADE, related_name="occupants")
+    guest = models.ForeignKey("guests.Guest", on_delete=models.PROTECT, related_name="stays")
+    is_primary = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["-is_primary", "id"]
+        constraints = [
+            models.UniqueConstraint(fields=["line", "guest"], name="room_guest_once"),
+            models.UniqueConstraint(
+                fields=["line"],
+                condition=models.Q(is_primary=True),
+                name="room_one_primary_guest",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.guest_id} in {self.line_id}"
 
 
 class StatusHistory(BaseModel):

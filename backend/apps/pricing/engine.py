@@ -26,6 +26,9 @@ class StayRequest:
     services: tuple[tuple[object, int], ...] = ()  # (service id, quantity)
     promo_code: str = ""
     tourist_exempt: int = 0
+    # Set when nights are added to a stay already under way.
+    nights_before: int = 0
+    tourist_nights_before: int = 0
 
 
 @dataclass
@@ -77,7 +80,8 @@ def _check_stay(stay: StayRequest) -> list[date]:
         raise DomainError("invalid_dates", f"A stay is 1 to {MAX_NIGHTS} nights.")
     if not plan.is_active:
         raise DomainError("rate_unavailable", "This rate plan is not active.", status=409)
-    if length < plan.min_stay or (plan.max_stay and length > plan.max_stay):
+    whole = stay.nights_before + length
+    if whole < plan.min_stay or (plan.max_stay and whole > plan.max_stay):
         raise DomainError(
             "stay_length", "This rate does not allow that length of stay.", status=409
         )
@@ -212,7 +216,7 @@ def price(hotel, stay: StayRequest, today: date, resolver: TaxResolver | None = 
     fee = _extra_guest_fee(stay, list(plan.fees.all()))
 
     chosen = [_rule_for(rules, day) for day in days]
-    if chosen[0].closed_to_arrival:
+    if chosen[0].closed_to_arrival and not stay.nights_before:
         raise DomainError("closed_to_arrival", "No arrivals on that date.", status=409)
     list_prices = [rule.nightly_price for rule in chosen]
 
@@ -292,7 +296,7 @@ def price(hotel, stay: StayRequest, today: date, resolver: TaxResolver | None = 
 
 
 def _tourist_tax(stay, days, room_net, resolver, lines) -> None:
-    charged_nights = 0
+    charged_nights = stay.tourist_nights_before
     for day, net in zip(days, room_net, strict=True):
         rule = resolver.tourist_rule(day)
         if not rule or (rule.max_nights and charged_nights >= rule.max_nights):
@@ -316,6 +320,20 @@ def _tourist_tax(stay, days, room_net, resolver, lines) -> None:
         previous, lines.inclusive = lines.inclusive, False
         lines.add("tourist_tax", day, quantity, unit, rate, rule_id=str(rule.id))
         lines.inclusive = previous
+
+
+def no_show_penalty(snapshot: dict) -> Decimal:
+    """The share of the accommodation charges agreed for a guest who never arrives."""
+    room = sum(
+        (
+            Decimal(line["gross"])
+            for line in snapshot["lines"]
+            if line["type"] in ("room", "extra_guest")
+        ),
+        ZERO,
+    )
+    percent = Decimal(snapshot["cancellation"]["no_show_percent"])
+    return (room * percent / 100).quantize(CENT, ROUND_HALF_UP)
 
 
 def cancellation_penalty(snapshot: dict, today: date) -> Decimal:

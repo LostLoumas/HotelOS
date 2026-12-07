@@ -80,7 +80,7 @@ hotel qualifies is a question for its accountant, not for code.
 
 | Item | Country | Proposed handling |
 |---|---|---|
-| Reporting foreign guests to SIBA (sources say within 3 working days of arrival) | PT | Capture the fields at check-in; export file in Phase 5 |
+| Reporting foreign guests to SIBA (sources say within 3 working days of arrival) | PT | Fields captured at check-in; staff copy a spreadsheet export into SIBA. No upload file or transmission |
 | Link to the electronic complaints book (*Livro de Reclamações*) on the website | PT | Footer link, setup field |
-| Guest register and foreign-guest reporting | AO | Confirm requirements before Phase 5 |
+| Guest register and foreign-guest reporting | AO | Still unconfirmed. The same spreadsheet is available |
 | Data protection law (Lei n.º 22/11), including transfers abroad | AO | Decide hosting region with legal advice |

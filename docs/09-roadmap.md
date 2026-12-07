@@ -50,6 +50,20 @@ Phase 4 notes:
 - Money held on a cancelled booking is flagged for staff, who refund it by hand.
 - Opening online booking now also requires invoicing to be set up.
 
+Phase 5 notes:
+
+- A guest cannot be moved to another room after check-in.
+- Duplicate guest profiles cannot be merged, and consents and document scans are not stored.
+- Arrival and departure emails and staff notifications are not built.
+- The guest-register export is a spreadsheet of the fields on the
+  [SIBA web form](https://siba.ssi.gov.pt/files/SIBA_Manual_de_Utilizador_v1.5.pdf). It is not an
+  upload file for SIBA, and nothing is sent.
+- Identity documents are deleted automatically only once the hotel sets a retention period. Guests
+  are never anonymised automatically.
+- Erasure keeps money records, invoices and the audit log.
+- An adviser must confirm the period for answering a data request (30 days is assumed) and what each
+  country's guest register requires.
+
 Security controls are built in from Phase 1. Phase 7 reviews them rather than adding them.
 
 ## Phase 1 work breakdown

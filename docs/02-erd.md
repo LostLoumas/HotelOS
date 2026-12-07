@@ -28,6 +28,7 @@ erDiagram
 erDiagram
   GUEST ||--o{ RESERVATION : books
   GUEST ||--o{ GUEST_DOCUMENT : holds
+  GUEST ||--o{ DATA_REQUEST : raises
   RESERVATION ||--|{ RESERVATION_ROOM : contains
   RESERVATION ||--o{ STATUS_HISTORY : tracks
   RESERVATION ||--o{ RESERVATION_NOTE : annotated_by
@@ -84,8 +85,8 @@ erDiagram
   ROOM ||--o{ HOUSEKEEPING_TASK : needs
   USER ||--o{ HOUSEKEEPING_TASK : assigned
   HOUSEKEEPING_TASK ||--o{ TASK_EVENT : logs
-  HOUSEKEEPING_TASK ||--o| INSPECTION : checked_by
   ROOM ||--o{ MAINTENANCE_REQUEST : reports
+  MAINTENANCE_REQUEST ||--o{ MAINTENANCE_COMMENT : discussed_in
   USER ||--o{ MAINTENANCE_REQUEST : handles
   SERVICE ||--o{ FOLIO_CHARGE : sold_as
   OUTBOX_EVENT ||--o{ NOTIFICATION : produces

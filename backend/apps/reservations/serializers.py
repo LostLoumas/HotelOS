@@ -64,6 +64,7 @@ class RoomLineSerializer(serializers.ModelSerializer):
     room_id = serializers.SerializerMethodField()
     pinned = serializers.SerializerMethodField()
     price = serializers.SerializerMethodField()
+    housekeeping_status = serializers.SerializerMethodField()
 
     class Meta:
         model = ReservationRoom
@@ -81,6 +82,9 @@ class RoomLineSerializer(serializers.ModelSerializer):
             "room_number",
             "pinned",
             "price",
+            "arrived_at",
+            "departed_at",
+            "housekeeping_status",
         ]
 
     def _allocation(self, line):
@@ -97,6 +101,10 @@ class RoomLineSerializer(serializers.ModelSerializer):
     def get_pinned(self, line) -> bool:
         allocation = self._allocation(line)
         return bool(allocation and allocation.pinned)
+
+    def get_housekeeping_status(self, line) -> str | None:
+        allocation = self._allocation(line)
+        return allocation.room.housekeeping_status if allocation else None
 
     def get_price(self, line) -> dict:
         return list(line.snapshots.all())[-1].data
