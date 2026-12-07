@@ -104,7 +104,9 @@ services:
     volumes:
       - ../backup:/scripts:ro
       - ${BACKUP_DIR:-./backups}:/backups
-      - media:/media:ro
+      # The database image has an empty /media of its own. Without nocopy, Docker could give the
+      # still empty volume that folder's owner, and the API could no longer save uploads.
+      - {type: volume, source: media, target: /media, read_only: true, volume: {nocopy: true}}
     entrypoint: ["bash", "-c", "while true; do bash /scripts/backup.sh || echo BACKUP FAILED >&2; sleep 86400; done"]
     healthcheck:
       # Unhealthy when the newest database backup is more than 26 hours old.

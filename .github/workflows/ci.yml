@@ -81,6 +81,8 @@ jobs:
           BACKUP_PASSPHRASE=$(openssl rand -hex 24)
           EOF
       - run: docker compose up --build --detach --wait --wait-timeout 300
+      - name: Uploads can be saved
+        run: docker compose exec -T api sh -c 'touch /media/ci && rm /media/ci'
       - name: Create a hotel
         run: >
           docker compose exec -T -e HOTELOS_BOOTSTRAP_PASSWORD="$(openssl rand -hex 16)"
