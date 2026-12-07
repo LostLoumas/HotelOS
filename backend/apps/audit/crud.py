@@ -7,6 +7,10 @@ from . import services as audit
 
 
 class _Scoped:
+    # Off for records about people: the log cannot be edited or erased, so it keeps
+    # which fields were filled in or changed, never what was typed.
+    audit_values = True
+
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return self.queryset.none()
@@ -14,12 +18,17 @@ class _Scoped:
 
     def _audit(self, action, obj, data=None):
         name = obj._meta.model_name
+        data = data or {}
+        if self.audit_values:
+            changes = {key: str(value) for key, value in data.items()}
+        else:
+            changes = {"fields": sorted(data)} if data else {}
         audit.record(
             f"{name}.{action}",
             actor=self.request.user,
             hotel_id=self.request.user.hotel_id,
             obj=obj,
-            changes={key: str(value) for key, value in (data or {}).items()},
+            changes=changes,
         )
 
 
@@ -37,8 +46,12 @@ class HotelDetail(_Scoped, generics.RetrieveUpdateDestroyAPIView):
 
     @transaction.atomic
     def perform_update(self, serializer):
+        data = serializer.validated_data
+        if not self.audit_values:
+            # Forms send every field back, so name only the ones that differ.
+            data = {k: v for k, v in data.items() if getattr(serializer.instance, k) != v}
         obj = serializer.save()
-        self._audit("updated", obj, serializer.validated_data)
+        self._audit("updated", obj, data)
 
     @transaction.atomic
     def perform_destroy(self, instance):

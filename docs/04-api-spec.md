@@ -154,7 +154,7 @@ reservation. Search, quotes, holds and bookings answer `booking_closed` until th
 | `GET /analytics/financial` | `analytics.financial` | Revenue, payments, balances, refunds; per currency |
 | `GET /analytics/performance` | `analytics.operations` | Occupancy, length of stay, cancellations, sources; ADR and RevPAR need `analytics.financial` |
 | `GET /analytics/export?report=charges\|payments\|reservations` | `reports.export` | CSV of the underlying rows, without guest names; audited |
-| `GET /audit-logs` | `audit.view` | Search |
+| `GET /audit-logs?area=&actor=&object_type=&object_id=&date_from=&date_to=` | `audit.view` | Newest first, paged; dates are hotel-calendar days. Details of money entries need `payments.view`, of booking and guest entries `guests.view` |
 
 Period endpoints need `start` and `end` (up to a year) and accept `currency`, `category`, `status`.
 Money totals are returned per currency. Nothing is converted.

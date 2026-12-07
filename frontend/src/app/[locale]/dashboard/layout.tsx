@@ -31,6 +31,7 @@ const NAV = [
   { href: "/dashboard/website", key: "website", permission: "hotel.configure" },
   { href: "/dashboard/users", key: "users", permission: "accounts.manage" },
   { href: "/dashboard/settings", key: "settings", permission: "hotel.view" },
+  { href: "/dashboard/audit", key: "audit", permission: "audit.view" },
   { href: "/dashboard/security", key: "security", permission: null },
 ] as const;
 

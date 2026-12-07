@@ -49,6 +49,7 @@ class GuestList(crud.HotelList):
     queryset = Guest.objects.all()
     serializer_class = GuestSerializer
     required_permissions = {"GET": "guests.view", "POST": "guests.manage"}
+    audit_values = False
     pagination_class = generics.ListAPIView.pagination_class
 
     def get_queryset(self):
@@ -64,6 +65,7 @@ class GuestDetail(crud.HotelEditable):
     queryset = Guest.objects.all()
     serializer_class = GuestDetailSerializer
     required_permissions = {"GET": "guests.view", "PATCH": "guests.manage"}
+    audit_values = False
 
 
 class IdentityDocumentSerializer(serializers.ModelSerializer):

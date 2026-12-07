@@ -2570,11 +2570,17 @@ export interface components {
             /** Format: date-time */
             readonly at: string;
             action: string;
+            /** Format: uuid */
+            actor?: string | null;
+            readonly actor_name: string;
             /** Format: email */
             readonly actor_email: string;
             object_type?: string;
             object_id?: string;
-            changes?: unknown;
+            readonly changes: {
+                [key: string]: unknown;
+            };
+            readonly changes_hidden: boolean;
             ip?: string | null;
         };
         Availability: {
@@ -3437,6 +3443,7 @@ export interface components {
             status: string;
             country_code: string;
             default_currency: string;
+            timezone: string;
             configured: boolean;
         };
         MethodTotal: {
@@ -5499,8 +5506,23 @@ export interface operations {
     audit_logs_list: {
         parameters: {
             query?: {
+                action?: string;
+                actor?: string;
+                /**
+                 * @description * `access` - access
+                 *     * `money` - money
+                 *     * `bookings` - bookings
+                 *     * `guests` - guests
+                 *     * `operations` - operations
+                 *     * `setup` - setup
+                 */
+                area?: "access" | "money" | "bookings" | "guests" | "operations" | "setup";
                 /** @description The pagination cursor value. */
                 cursor?: string;
+                date_from?: string;
+                date_to?: string;
+                object_id?: string;
+                object_type?: string;
                 /** @description Number of results to return per page. */
                 page_size?: number;
             };

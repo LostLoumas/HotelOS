@@ -42,6 +42,13 @@ Abra **Limpeza**. A pessoa responsável carrega em **Planear o dia** e atribui a
 
 ## Gerentes
 
+**Atividade** mostra quem fez o quê e quando. Filtre por área ou data, selecione um nome para ver só
+essa pessoa, ou **Histórico deste registo** para seguir uma reserva, um quarto ou um preço. Nada pode
+ser alterado. Alguns detalhes ficam ocultos se a sua função não permitir ver pagamentos ou hóspedes.
+Nas fichas de hóspede indica os campos alterados, não o conteúdo. Os motivos e as notas ficam guardados
+para sempre, por isso não escreva neles dados pessoais.
+
+
 - Configure por esta ordem: **Impostos**, **Quartos**, **Tarifas**, **Website**, **Pagamentos**.
 - **Relatórios** mostra valores, ocupação e operação, uma moeda de cada vez.
 - **Hóspedes** tem as fichas e os pedidos dos hóspedes sobre os seus dados. Responda até à data

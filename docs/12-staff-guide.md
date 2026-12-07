@@ -41,6 +41,13 @@ Open **Housekeeping**. The person in charge presses **Plan the day** and assigns
 
 ## Managers
 
+**Audit log** shows who did what and when. Filter by area or date, select a name to see only that
+person, or **History of this record** to follow one booking, room or price. Nothing there can be edited.
+Some details are hidden if your role may not see money or guests.
+For guest records it names the fields that changed, not their contents. Reasons and notes are kept for
+good, so do not put personal details in them.
+
+
 - Set up in this order: **Taxes**, **Rooms**, **Rates**, **Website**, **Payments**.
 - **Reports** shows money, occupancy and operations, one currency at a time.
 - **Guests** holds profiles and requests from guests about their data. Answer within the date shown.

@@ -74,7 +74,10 @@ Phase 6 notes:
   is only known from today on.
 - **Balances** are as of now. Payments and balances of a group booking cannot be split by room type.
 - Exports are CSV, made when requested. There is no PDF, scheduled report or currency conversion.
-- There is no audit-log screen yet; the audit log can be read through the API.
+- The audit-log screen was added after Phase 7. Sign-in attempts with an unknown e-mail address
+  belong to no hotel and are not listed. For guest records the log keeps the names of the fields
+  filled in or changed, never the values. Reasons and notes that staff type on bookings and payments
+  are kept as written, even after an erasure request.
 
 Phase 7 notes:
 

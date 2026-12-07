@@ -394,12 +394,61 @@ paths:
     get:
       operationId: audit_logs_list
       parameters:
+      - in: query
+        name: action
+        schema:
+          type: string
+          minLength: 1
+      - in: query
+        name: actor
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: area
+        schema:
+          enum:
+          - access
+          - money
+          - bookings
+          - guests
+          - operations
+          - setup
+          type: string
+          minLength: 1
+        description: |-
+          * `access` - access
+          * `money` - money
+          * `bookings` - bookings
+          * `guests` - guests
+          * `operations` - operations
+          * `setup` - setup
       - name: cursor
         required: false
         in: query
         description: The pagination cursor value.
         schema:
           type: string
+      - in: query
+        name: date_from
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: date_to
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: object_id
+        schema:
+          type: string
+          minLength: 1
+      - in: query
+        name: object_type
+        schema:
+          type: string
+          minLength: 1
       - name: page_size
         required: false
         in: query
@@ -5013,6 +5062,13 @@ components:
         action:
           type: string
           maxLength: 100
+        actor:
+          type: string
+          format: uuid
+          nullable: true
+        actor_name:
+          type: string
+          readOnly: true
         actor_email:
           type: string
           format: email
@@ -5023,14 +5079,23 @@ components:
         object_id:
           type: string
           maxLength: 64
-        changes: {}
+        changes:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        changes_hidden:
+          type: boolean
+          readOnly: true
         ip:
           type: string
           nullable: true
       required:
       - action
       - actor_email
+      - actor_name
       - at
+      - changes
+      - changes_hidden
       - id
     Availability:
       type: object
@@ -7143,6 +7208,8 @@ components:
           type: string
         default_currency:
           type: string
+        timezone:
+          type: string
         configured:
           type: boolean
       required:
@@ -7152,6 +7219,7 @@ components:
       - id
       - name
       - status
+      - timezone
     MethodTotal:
       type: object
       properties:
