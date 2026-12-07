@@ -1248,6 +1248,204 @@ paths:
               schema:
                 $ref: '#/components/schemas/Promotion'
           description: ''
+  /api/v1/public/availability:
+    get:
+      operationId: public_availability_list
+      parameters:
+      - in: query
+        name: adults
+        schema:
+          type: integer
+          maximum: 20
+          minimum: 1
+          default: 2
+      - in: query
+        name: check_in
+        schema:
+          type: string
+          format: date
+        required: true
+      - in: query
+        name: check_out
+        schema:
+          type: string
+          format: date
+        required: true
+      - in: query
+        name: children_ages
+        schema:
+          type: string
+          default: ''
+      tags:
+      - public
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PublicAvailability'
+          description: ''
+  /api/v1/public/booking-links:
+    post:
+      operationId: public_booking_links_create
+      description: Always answers the same, so it cannot be used to learn who has
+        a booking.
+      tags:
+      - public
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LinkRequestRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '202':
+          description: No response body
+  /api/v1/public/bookings:
+    get:
+      operationId: public_bookings_list
+      parameters:
+      - in: header
+        name: X-Booking-Token
+        schema:
+          type: string
+        required: true
+      tags:
+      - public
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PublicBooking'
+          description: ''
+    post:
+      operationId: public_bookings_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        required: true
+      tags:
+      - public
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookingRequestRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreatedBooking'
+          description: ''
+  /api/v1/public/bookings/{reference}:
+    get:
+      operationId: public_bookings_retrieve
+      parameters:
+      - in: header
+        name: X-Booking-Token
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: reference
+        schema:
+          type: string
+        required: true
+      tags:
+      - public
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicBooking'
+          description: ''
+  /api/v1/public/bookings/{reference}/cancel:
+    post:
+      operationId: public_bookings_cancel_create
+      parameters:
+      - in: header
+        name: X-Booking-Token
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: reference
+        schema:
+          type: string
+        required: true
+      tags:
+      - public
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelRequestRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicBooking'
+          description: ''
+  /api/v1/public/holds:
+    post:
+      operationId: public_holds_create
+      tags:
+      - public
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HoldRequestRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Hold'
+          description: ''
+  /api/v1/public/holds/{token}:
+    delete:
+      operationId: public_holds_destroy
+      parameters:
+      - in: path
+        name: token
+        schema:
+          type: string
+        required: true
+      tags:
+      - public
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
   /api/v1/public/hotel:
     get:
       operationId: public_hotel_retrieve
@@ -1275,6 +1473,125 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Locales'
+          description: ''
+  /api/v1/public/quotes:
+    post:
+      operationId: public_quotes_create
+      tags:
+      - public
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublicQuoteRequestRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicQuote'
+          description: ''
+  /api/v1/public/room-categories:
+    get:
+      operationId: public_room_categories_list
+      tags:
+      - public
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PublicCategory'
+          description: ''
+  /api/v1/public/room-categories/{slug}:
+    get:
+      operationId: public_room_categories_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - public
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicCategoryDetail'
+          description: ''
+  /api/v1/public/room-categories/{slug}/calendar:
+    get:
+      operationId: public_room_categories_calendar_list
+      description: 'Night by night. Advisory: a search for the exact dates decides.'
+      parameters:
+      - in: query
+        name: days
+        schema:
+          type: integer
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: start
+        schema:
+          type: string
+      tags:
+      - public
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Day'
+          description: ''
+  /api/v1/public/services:
+    get:
+      operationId: public_services_list
+      tags:
+      - public
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PublicService'
+          description: ''
+  /api/v1/public/site:
+    get:
+      operationId: public_site_retrieve
+      description: Everything the public pages need about the hotel. Bank details
+        are never here.
+      tags:
+      - public
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicSite'
           description: ''
   /api/v1/quotes:
     post:
@@ -2507,6 +2824,220 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/website:
+    get:
+      operationId: website_retrieve
+      tags:
+      - website
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteContent'
+          description: ''
+    patch:
+      operationId: website_partial_update
+      tags:
+      - website
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSiteContentRequest'
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteContent'
+          description: ''
+  /api/v1/website/go-live:
+    get:
+      operationId: website_go_live_retrieve
+      tags:
+      - website
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GoLive'
+          description: ''
+    post:
+      operationId: website_go_live_create
+      tags:
+      - website
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoLiveRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GoLive'
+          description: ''
+  /api/v1/website/photos:
+    get:
+      operationId: website_photos_list
+      tags:
+      - website
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SitePhoto'
+          description: ''
+    post:
+      operationId: website_photos_create
+      tags:
+      - website
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SitePhotoUploadRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SitePhoto'
+          description: ''
+  /api/v1/website/photos/{id}:
+    delete:
+      operationId: website_photos_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - website
+      security:
+      - jwt: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/website/testimonials:
+    get:
+      operationId: website_testimonials_list
+      tags:
+      - website
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Testimonial'
+          description: ''
+    post:
+      operationId: website_testimonials_create
+      tags:
+      - website
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestimonialRequest'
+        required: true
+      security:
+      - jwt: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Testimonial'
+          description: ''
+  /api/v1/website/testimonials/{id}:
+    get:
+      operationId: website_testimonials_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - website
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Testimonial'
+          description: ''
+    patch:
+      operationId: website_testimonials_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - website
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTestimonialRequest'
+      security:
+      - jwt: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Testimonial'
+          description: ''
+    delete:
+      operationId: website_testimonials_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - website
+      security:
+      - jwt: []
+      responses:
+        '204':
+          description: No response body
 components:
   schemas:
     Address:
@@ -2667,6 +3198,62 @@ components:
       required:
       - end
       - start
+    BookingGuestRequest:
+      type: object
+      properties:
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        email:
+          type: string
+          format: email
+          minLength: 1
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 30
+        nationality:
+          type: string
+          maxLength: 2
+        residence_country:
+          type: string
+          maxLength: 2
+        nif:
+          type: string
+          maxLength: 20
+      required:
+      - email
+      - full_name
+      - phone
+    BookingRequestRequest:
+      type: object
+      properties:
+        hold:
+          type: string
+          minLength: 1
+          maxLength: 64
+        quote:
+          type: string
+          format: uuid
+        guest:
+          $ref: '#/components/schemas/BookingGuestRequest'
+        payment_method:
+          $ref: '#/components/schemas/PaymentMethodEnum'
+        locale:
+          $ref: '#/components/schemas/LocaleEnum'
+        special_requests:
+          type: string
+          maxLength: 2000
+        accept_terms:
+          type: boolean
+      required:
+      - accept_terms
+      - guest
+      - hold
+      - locale
+      - payment_method
+      - quote
     Calendar:
       type: object
       properties:
@@ -2758,6 +3345,15 @@ components:
           type: boolean
         version:
           type: integer
+    CancelRequestRequest:
+      type: object
+      properties:
+        expected_penalty:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+      required:
+      - expected_penalty
     CancellationPolicy:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -2933,6 +3529,27 @@ components:
       - max_occupancy
       - name
       - slug
+    ChecklistItem:
+      type: object
+      properties:
+        code:
+          type: string
+        ok:
+          type: boolean
+      required:
+      - code
+      - ok
+    ChecklistItemRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+        ok:
+          type: boolean
+      required:
+      - code
+      - ok
     CountryEnum:
       enum:
       - PT
@@ -2980,6 +3597,56 @@ components:
       - secondary_locales
       - tax_authority
       - tax_id_label
+    CreatedBooking:
+      type: object
+      properties:
+        reference:
+          type: string
+        status:
+          type: string
+        guest_name:
+          type: string
+        email:
+          type: string
+        currency:
+          type: string
+        total:
+          type: string
+        deposit:
+          type: string
+        payment_method:
+          type: string
+        payment_due_at:
+          type: string
+          format: date-time
+          nullable: true
+        bank_details:
+          type: string
+        cancellable:
+          type: boolean
+        cancellation_penalty:
+          type: string
+        rooms:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicStay'
+        token:
+          type: string
+      required:
+      - bank_details
+      - cancellable
+      - cancellation_penalty
+      - currency
+      - deposit
+      - email
+      - guest_name
+      - payment_due_at
+      - payment_method
+      - reference
+      - rooms
+      - status
+      - token
+      - total
     CurrencyEnum:
       enum:
       - EUR
@@ -2988,6 +3655,25 @@ components:
       description: |-
         * `EUR` - Euro
         * `AOA` - Kwanza
+    Day:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        available:
+          type: boolean
+        price:
+          type: string
+          nullable: true
+        currency:
+          type: string
+          nullable: true
+      required:
+      - available
+      - currency
+      - date
+      - price
     DepositPolicy:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -3217,6 +3903,26 @@ components:
       description: |-
         * `open` - open
         * `closed` - closed
+    GoLive:
+      type: object
+      properties:
+        live:
+          type: boolean
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChecklistItem'
+          readOnly: true
+      required:
+      - items
+      - live
+    GoLiveRequest:
+      type: object
+      properties:
+        live:
+          type: boolean
+      required:
+      - live
     Guest:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -3321,6 +4027,25 @@ components:
       required:
       - created_at
       - to_status
+    Hold:
+      type: object
+      properties:
+        token:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - expires_at
+      - token
+    HoldRequestRequest:
+      type: object
+      properties:
+        quote:
+          type: string
+          format: uuid
+      required:
+      - quote
     Hotel:
       type: object
       properties:
@@ -3474,6 +4199,30 @@ components:
           maxLength: 100
       required:
       - country_code
+    KindA43Enum:
+      enum:
+      - breakfast
+      - restaurant
+      - laundry
+      - transfer
+      - parking
+      - spa
+      - room_service
+      - extra_bed
+      - tour
+      - other
+      type: string
+      description: |-
+        * `breakfast` - Breakfast
+        * `restaurant` - Restaurant
+        * `laundry` - Laundry
+        * `transfer` - Transfer
+        * `parking` - Parking
+        * `spa` - Spa
+        * `room_service` - Room Service
+        * `extra_bed` - Extra Bed
+        * `tour` - Tour
+        * `other` - Other
     LengthDiscount:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -3517,6 +4266,18 @@ components:
       - min_nights
       - percent
       - rate_plan
+    LinkRequestRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        locale:
+          $ref: '#/components/schemas/LocaleEnum'
+      required:
+      - email
+      - locale
     LocaleEnum:
       enum:
       - pt-PT
@@ -3698,6 +4459,16 @@ components:
       - id
       - name
       - status
+    Money:
+      type: object
+      properties:
+        amount:
+          type: string
+        currency:
+          type: string
+      required:
+      - amount
+      - currency
     NewGuestRequest:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -4409,7 +5180,7 @@ components:
           maxLength: 40
           pattern: ^[-a-zA-Z0-9_]+$
         kind:
-          $ref: '#/components/schemas/ServiceKindEnum'
+          $ref: '#/components/schemas/KindA43Enum'
         name:
           type: object
           additionalProperties: {}
@@ -4427,6 +5198,45 @@ components:
         bookable_online:
           type: boolean
         is_active:
+          type: boolean
+    PatchedSiteContentRequest:
+      type: object
+      properties:
+        tagline:
+          type: object
+          additionalProperties: {}
+        description:
+          type: object
+          additionalProperties: {}
+        dining:
+          type: object
+          additionalProperties: {}
+        location:
+          type: object
+          additionalProperties: {}
+        privacy_policy:
+          type: object
+          additionalProperties: {}
+        terms:
+          type: object
+          additionalProperties: {}
+        transfer_days:
+          type: integer
+          maximum: 30
+          minimum: 1
+        bank_details:
+          type: string
+          maxLength: 1000
+        map_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 500
+          - type: string
+            maxLength: 0
+        pay_at_hotel:
+          type: boolean
+        bank_transfer:
           type: boolean
     PatchedStaffUpdateRequest:
       type: object
@@ -4475,6 +5285,26 @@ components:
         note:
           type: string
           maxLength: 300
+    PatchedTestimonialRequest:
+      type: object
+      description: Relations can only point at records of the signed-in user's hotel.
+      properties:
+        quote:
+          type: object
+          additionalProperties: {}
+        author:
+          type: string
+          minLength: 1
+          maxLength: 100
+        source:
+          type: string
+          maxLength: 100
+        sort_order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        is_published:
+          type: boolean
     PatchedTouristRuleRequest:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -4521,6 +5351,14 @@ components:
         note:
           type: string
           maxLength: 300
+    PaymentMethodEnum:
+      enum:
+      - at_hotel
+      - bank_transfer
+      type: string
+      description: |-
+        * `at_hotel` - at_hotel
+        * `bank_transfer` - bank_transfer
     PenaltyTypeEnum:
       enum:
       - percent
@@ -4807,6 +5645,204 @@ components:
       - code
       - discount_type
       - value
+    PublicAvailability:
+      type: object
+      properties:
+        category:
+          type: string
+          format: uuid
+        slug:
+          type: string
+        name: {}
+        photo:
+          type: string
+          nullable: true
+        left:
+          type: integer
+        unavailable_code:
+          type: string
+          nullable: true
+        offers:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicOffer'
+      required:
+      - category
+      - left
+      - name
+      - offers
+      - photo
+      - slug
+      - unavailable_code
+    PublicBooking:
+      type: object
+      properties:
+        reference:
+          type: string
+        status:
+          type: string
+        guest_name:
+          type: string
+        email:
+          type: string
+        currency:
+          type: string
+        total:
+          type: string
+        deposit:
+          type: string
+        payment_method:
+          type: string
+        payment_due_at:
+          type: string
+          format: date-time
+          nullable: true
+        bank_details:
+          type: string
+        cancellable:
+          type: boolean
+        cancellation_penalty:
+          type: string
+        rooms:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicStay'
+      required:
+      - bank_details
+      - cancellable
+      - cancellation_penalty
+      - currency
+      - deposit
+      - email
+      - guest_name
+      - payment_due_at
+      - payment_method
+      - reference
+      - rooms
+      - status
+      - total
+    PublicCategory:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        name: {}
+        description: {}
+        max_adults:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        max_children:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        max_occupancy:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        size_m2:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        beds:
+          type: array
+          items:
+            type: string
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Photo'
+        amenities:
+          type: array
+          items:
+            $ref: '#/components/schemas/Amenity'
+        from_price:
+          allOf:
+          - $ref: '#/components/schemas/Money'
+          nullable: true
+          readOnly: true
+      required:
+      - amenities
+      - beds
+      - description
+      - from_price
+      - id
+      - max_adults
+      - max_occupancy
+      - name
+      - photos
+      - slug
+    PublicCategoryDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        name: {}
+        description: {}
+        max_adults:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        max_children:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        max_occupancy:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        size_m2:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        beds:
+          type: array
+          items:
+            type: string
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Photo'
+        amenities:
+          type: array
+          items:
+            $ref: '#/components/schemas/Amenity'
+        from_price:
+          allOf:
+          - $ref: '#/components/schemas/Money'
+          nullable: true
+          readOnly: true
+        rate_terms:
+          type: array
+          items:
+            $ref: '#/components/schemas/Terms'
+          readOnly: true
+      required:
+      - amenities
+      - beds
+      - description
+      - from_price
+      - id
+      - max_adults
+      - max_occupancy
+      - name
+      - photos
+      - rate_terms
+      - slug
     PublicHotel:
       type: object
       properties:
@@ -4847,6 +5883,227 @@ components:
       required:
       - address
       - enabled_locales
+    PublicOffer:
+      type: object
+      properties:
+        rate_plan:
+          type: string
+          format: uuid
+        name: {}
+        currency:
+          type: string
+        total:
+          type: string
+        deposit:
+          type: string
+        cancellation_tiers: {}
+      required:
+      - cancellation_tiers
+      - currency
+      - deposit
+      - name
+      - rate_plan
+      - total
+    PublicQuote:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        currency:
+          type: string
+        total:
+          type: string
+        deposit:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+        payment_methods:
+          type: array
+          items:
+            type: string
+        rooms: {}
+      required:
+      - currency
+      - deposit
+      - expires_at
+      - id
+      - payment_methods
+      - rooms
+      - total
+    PublicQuoteRequestRequest:
+      type: object
+      properties:
+        rooms:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicRoomRequest'
+        promo_code:
+          type: string
+          maxLength: 30
+      required:
+      - rooms
+    PublicRoomRequest:
+      type: object
+      properties:
+        category:
+          type: string
+          format: uuid
+        rate_plan:
+          type: string
+          format: uuid
+        check_in:
+          type: string
+          format: date
+        check_out:
+          type: string
+          format: date
+        adults:
+          type: integer
+          maximum: 20
+          minimum: 1
+        children_ages:
+          type: array
+          items:
+            type: integer
+            maximum: 17
+            minimum: 0
+          maxItems: 10
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/ServiceSelectionRequest'
+      required:
+      - adults
+      - category
+      - check_in
+      - check_out
+      - rate_plan
+    PublicService:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          $ref: '#/components/schemas/KindA43Enum'
+        name: {}
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        price_basis:
+          $ref: '#/components/schemas/PriceBasisEnum'
+      required:
+      - currency
+      - id
+      - kind
+      - name
+      - price
+      - price_basis
+    PublicSite:
+      type: object
+      properties:
+        name:
+          type: string
+        country_code:
+          type: string
+        address:
+          $ref: '#/components/schemas/Address'
+        phone:
+          type: string
+        email:
+          type: string
+        default_currency:
+          type: string
+        enabled_locales:
+          type: array
+          items:
+            type: string
+        today:
+          type: string
+          format: date
+        booking_open:
+          type: boolean
+        prices_include_tax:
+          type: boolean
+        check_in_time:
+          type: string
+          format: time
+        check_out_time:
+          type: string
+          format: time
+        tagline: {}
+        description: {}
+        dining: {}
+        location: {}
+        map_url:
+          type: string
+        privacy_policy: {}
+        terms: {}
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/SitePhoto'
+        testimonials:
+          type: array
+          items:
+            $ref: '#/components/schemas/Testimonial'
+        amenities:
+          type: array
+          items:
+            $ref: '#/components/schemas/Amenity'
+      required:
+      - address
+      - amenities
+      - booking_open
+      - check_in_time
+      - check_out_time
+      - country_code
+      - default_currency
+      - description
+      - dining
+      - email
+      - enabled_locales
+      - location
+      - map_url
+      - name
+      - phone
+      - photos
+      - prices_include_tax
+      - privacy_policy
+      - tagline
+      - terms
+      - testimonials
+      - today
+    PublicStay:
+      type: object
+      properties:
+        category_name: {}
+        check_in:
+          type: string
+          format: date
+        check_out:
+          type: string
+          format: date
+        adults:
+          type: integer
+        children_ages:
+          type: array
+          items:
+            type: integer
+        price: {}
+      required:
+      - adults
+      - category_name
+      - check_in
+      - check_out
+      - children_ages
+      - price
     Quote:
       type: object
       properties:
@@ -5114,6 +6371,9 @@ components:
           type: string
           format: date-time
           nullable: true
+        payment_method:
+          type: string
+          maxLength: 20
         guest:
           $ref: '#/components/schemas/Guest'
         rooms:
@@ -5511,7 +6771,7 @@ components:
           maxLength: 40
           pattern: ^[-a-zA-Z0-9_]+$
         kind:
-          $ref: '#/components/schemas/ServiceKindEnum'
+          $ref: '#/components/schemas/KindA43Enum'
         name:
           type: object
           additionalProperties: {}
@@ -5539,30 +6799,6 @@ components:
       - price
       - price_basis
       - tax_category
-    ServiceKindEnum:
-      enum:
-      - breakfast
-      - restaurant
-      - laundry
-      - transfer
-      - parking
-      - spa
-      - room_service
-      - extra_bed
-      - tour
-      - other
-      type: string
-      description: |-
-        * `breakfast` - Breakfast
-        * `restaurant` - Restaurant
-        * `laundry` - Laundry
-        * `transfer` - Transfer
-        * `parking` - Parking
-        * `spa` - Spa
-        * `room_service` - Room Service
-        * `extra_bed` - Extra Bed
-        * `tour` - Tour
-        * `other` - Other
     ServiceRequest:
       type: object
       description: Relations can only point at records of the signed-in user's hotel.
@@ -5573,7 +6809,7 @@ components:
           maxLength: 40
           pattern: ^[-a-zA-Z0-9_]+$
         kind:
-          $ref: '#/components/schemas/ServiceKindEnum'
+          $ref: '#/components/schemas/KindA43Enum'
         name:
           type: object
           additionalProperties: {}
@@ -5697,6 +6933,77 @@ components:
           type: boolean
       required:
       - configured
+    SiteContent:
+      type: object
+      properties:
+        tagline:
+          type: object
+          additionalProperties: {}
+        description:
+          type: object
+          additionalProperties: {}
+        dining:
+          type: object
+          additionalProperties: {}
+        location:
+          type: object
+          additionalProperties: {}
+        privacy_policy:
+          type: object
+          additionalProperties: {}
+        terms:
+          type: object
+          additionalProperties: {}
+        transfer_days:
+          type: integer
+          maximum: 30
+          minimum: 1
+        bank_details:
+          type: string
+          maxLength: 1000
+        map_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 500
+          - type: string
+            maxLength: 0
+        pay_at_hotel:
+          type: boolean
+        bank_transfer:
+          type: boolean
+    SitePhoto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        url:
+          type: string
+          readOnly: true
+        alt:
+          type: object
+          additionalProperties: {}
+        sort_order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        is_hero:
+          type: boolean
+      required:
+      - id
+      - url
+    SitePhotoUploadRequest:
+      type: object
+      properties:
+        image:
+          type: string
+          format: binary
+        is_hero:
+          type: boolean
+      required:
+      - image
     SourceEnum:
       enum:
       - website
@@ -5866,6 +7173,72 @@ components:
       - rate
       - tax_code
       - valid_from
+    Terms:
+      type: object
+      properties:
+        name: {}
+        cancellation_tiers: {}
+        deposit_type:
+          type: string
+          nullable: true
+        deposit_value:
+          type: string
+          nullable: true
+      required:
+      - cancellation_tiers
+      - deposit_type
+      - deposit_value
+      - name
+    Testimonial:
+      type: object
+      description: Relations can only point at records of the signed-in user's hotel.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        quote:
+          type: object
+          additionalProperties: {}
+        author:
+          type: string
+          maxLength: 100
+        source:
+          type: string
+          maxLength: 100
+        sort_order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        is_published:
+          type: boolean
+      required:
+      - author
+      - id
+      - quote
+    TestimonialRequest:
+      type: object
+      description: Relations can only point at records of the signed-in user's hotel.
+      properties:
+        quote:
+          type: object
+          additionalProperties: {}
+        author:
+          type: string
+          minLength: 1
+          maxLength: 100
+        source:
+          type: string
+          maxLength: 100
+        sort_order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        is_published:
+          type: boolean
+      required:
+      - author
+      - quote
     Tier:
       type: object
       properties:

@@ -47,6 +47,9 @@ class Reservation(HotelOwned):
     cancelled_at = models.DateTimeField(null=True)
     cancel_reason = models.CharField(max_length=300, blank=True)
     version = models.PositiveIntegerField(default=1)
+    # Set by online bookings: how the guest said they will pay, and when they accepted the terms.
+    payment_method = models.CharField(max_length=20, blank=True)
+    terms_accepted_at = models.DateTimeField(null=True)
 
     class Meta:
         indexes = [

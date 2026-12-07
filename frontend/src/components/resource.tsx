@@ -30,6 +30,7 @@ export type Field = {
     | "select"
     | "checkbox"
     | "i18n"
+    | "i18ntext"
     | "multi"
     | "list"
     | "textarea"
@@ -54,6 +55,7 @@ function initialValue(field: Field, row?: Row): unknown {
     case "checkbox":
       return Boolean(value);
     case "i18n":
+    case "i18ntext":
       return { ...((value as object) ?? {}) };
     case "multi":
       return ((value as unknown[]) ?? []).map(String);
@@ -203,10 +205,11 @@ export function RecordForm({
               onChange={(next) => set(field.name, next)}
             />
           );
-        if (field.type === "i18n") {
+        if (field.type === "i18n" || field.type === "i18ntext") {
           const map = value as Record<string, string>;
+          const Control = field.type === "i18n" ? Input : Textarea;
           return CONTENT_LOCALES.map((locale, index) => (
-            <Input
+            <Control
               key={`${field.name}.${locale}`}
               label={`${label} · ${locales(locale)}`}
               error={index === 0 ? error : undefined}

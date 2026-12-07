@@ -10,6 +10,7 @@ from django.utils import timezone
 from apps.audit import services as audit
 from apps.availability import services as availability
 from apps.availability.models import RoomAllocation
+from apps.core import outbox
 from apps.core.errors import DomainError
 from apps.guests.models import Guest
 from apps.hotels.models import Hotel
@@ -141,6 +142,15 @@ def _transition(reservation: Reservation, to: str, actor, reason="") -> None:
     _history(reservation, before, actor, reason)
 
 
+def _notify(reservation: Reservation, kind: str, **details) -> None:
+    """The email is sent after the transaction commits, and not at all if it rolls back."""
+    if reservation.guest.email:
+        outbox.publish(
+            "reservation.email",
+            {"reservation_id": str(reservation.id), "kind": kind, **details},
+        )
+
+
 def _locked(hotel_id, pk, version=None) -> Reservation:
     reservation = Reservation.objects.select_for_update().filter(pk=pk, hotel_id=hotel_id).first()
     if not reservation:
@@ -225,6 +235,8 @@ def create(hotel_id, data: dict, actor) -> Reservation:
         special_requests=data.get("special_requests", ""),
         payment_due_at=due,
         created_by=actor,
+        payment_method=data.get("payment_method", ""),
+        terms_accepted_at=data.get("terms_accepted_at"),
     )
     claims = []
     for room, price in zip(rooms, priced["rooms"], strict=True):
@@ -254,6 +266,8 @@ def create(hotel_id, data: dict, actor) -> Reservation:
     _history(reservation, "", actor)
     if status == Status.CONFIRMED:
         _post_charges(reservation, actor)
+    if status != Status.PENDING:
+        _notify(reservation, status)
     return reservation
 
 
@@ -271,6 +285,7 @@ def confirm(hotel_id, pk, actor, version=None) -> Reservation:
     reservation.payment_due_at = None
     _transition(reservation, Status.CONFIRMED, actor)
     _post_charges(reservation, actor)
+    _notify(reservation, Status.CONFIRMED)
     return reservation
 
 
@@ -296,6 +311,7 @@ def cancel(hotel_id, pk, actor, reason="", waive_penalty=False, version=None) ->
         raise DomainError("permission_denied", "Waiving a penalty needs a manager.", status=403)
     today = availability.business_date(reservation.hotel)
     was_confirmed = reservation.status == Status.CONFIRMED
+    was_pending = reservation.status == Status.PENDING
     penalty = penalty_for(reservation)
     # Only this booking's rooms: a maintenance block on the same room stays in place.
     availability.release(RoomAllocation.objects.filter(reservation_room__reservation=reservation))
@@ -317,6 +333,9 @@ def cancel(hotel_id, pk, actor, reason="", waive_penalty=False, version=None) ->
                 obj=reservation,
                 changes={"amount": str(penalty)},
             )
+    if not was_pending:
+        charged = penalty if was_confirmed and not waive_penalty else ZERO
+        _notify(reservation, Status.CANCELLED, penalty=str(charged))
     return reservation
 
 

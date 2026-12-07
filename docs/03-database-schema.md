@@ -25,6 +25,11 @@ Design-level schema. Django migrations become the source of truth from Phase 1.
 | `hotel_settings` | check_in_time, check_out_time, hold_minutes, prices_include_tax, enabled_locales, retention_days_documents, retention_years_guest, booking_cutoff, branding JSONB | one per hotel |
 | `exchange_rate` | base, quote, rate NUMERIC(18,8), effective_at, source, entered_by | rate > 0; rows are immutable |
 
+Website (one `site_content` per hotel): translated tagline, description, dining, location, privacy
+notice and booking terms; map link; `pay_at_hotel`, `bank_transfer`, `bank_details`, `transfer_days`.
+`gallery_photo` (image, alt, sort_order, is_hero) and `testimonial` (quote, author, source,
+sort_order, is_published).
+
 ## 3.3 rooms and availability
 
 | Table | Columns | Constraints |
@@ -79,7 +84,7 @@ a child or tourist-tax rule needs it.
 
 | Table | Columns | Constraints |
 |---|---|---|
-| `reservation` | reference, booker_guest_id, status, source (`website`,`walk_in`,`phone`,`email`,`staff`,`other`), is_group, group_name, locale, currency, special_requests, payment_due_at, quote_id, created_by, cancelled_at, cancel_reason, version | unique reference; `version` for optimistic locking |
+| `reservation` | reference, booker_guest_id, status, source (`website`,`walk_in`,`phone`,`email`,`staff`,`other`), is_group, group_name, locale, currency, special_requests, payment_due_at, payment_method, terms_accepted_at, quote_id, created_by, cancelled_at, cancel_reason, version | unique reference; `version` for optimistic locking |
 | `reservation_room` | reservation_id, category_id, rate_plan_id, check_in, check_out, adults, children_ages[], status, arrived_at, departed_at, currency | check_out > check_in; adults ≥ 1 |
 | `reservation_room_guest` | reservation_room_id, guest_id, is_primary | one primary per room |
 | `status_history` | reservation_id, reservation_room_id, from_status, to_status, actor_id, reason | append-only |

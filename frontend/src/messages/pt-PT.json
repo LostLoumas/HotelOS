@@ -28,7 +28,8 @@
     "rooms": "Quartos",
     "rates": "Tarifas",
     "taxes": "Impostos",
-    "maintenance": "Manutenção"
+    "maintenance": "Manutenção",
+    "website": "Website"
   },
   "login": {
     "title": "Iniciar sessão",
@@ -206,7 +207,14 @@
     "room_has_bookings": "Este quarto tem estadias futuras. Mova-as primeiro.",
     "room_not_free": "As estadias neste quarto não podem ser movidas. Reatribua-as primeiro.",
     "photo_too_large": "A fotografia tem mais de 8 MB.",
-    "photo_format": "Use uma fotografia JPEG, PNG ou WebP."
+    "photo_format": "Use uma fotografia JPEG, PNG ou WebP.",
+    "booking_closed": "As reservas online ainda não estão abertas. Contacte o hotel para reservar.",
+    "too_many_rooms": "Pode reservar até 5 quartos online. Para grupos maiores, contacte-nos.",
+    "hold_expired": "Os quartos já não estão guardados. Escolha-os de novo.",
+    "quote_expired": "Esse preço expirou. Consulte-o de novo.",
+    "payment_method": "Essa forma de pagamento não está disponível para estas datas.",
+    "link_invalid": "Esta ligação já não é válida. Peça uma nova.",
+    "not_ready": "Complete primeiro a lista."
   },
   "fields": {
     "required": "Preencha este campo.",
@@ -321,7 +329,21 @@
     "payment_due_at": "Prazo de pagamento",
     "group_name": "Nome do grupo",
     "special_requests": "Pedidos especiais",
-    "total": "Total"
+    "total": "Total",
+    "tagline": "Frase curta sob o nome do hotel",
+    "dining": "Restaurante e serviços",
+    "location": "Como chegar",
+    "privacy_policy": "Informação de privacidade",
+    "terms": "Condições de reserva",
+    "map_url": "Ligação para o mapa",
+    "pay_at_hotel": "Os hóspedes podem pagar no hotel (não em tarifas com depósito)",
+    "bank_transfer": "Os hóspedes podem pagar por transferência",
+    "bank_details": "Dados bancários enviados ao hóspede",
+    "transfer_days": "Dias para fazer a transferência",
+    "quote": "Opinião",
+    "author": "Nome do hóspede",
+    "payment_method": "Forma de pagamento",
+    "sort_order": "Ordem"
   },
   "opt": {
     "in_service": "Em serviço",
@@ -377,7 +399,9 @@
     "room": "Quarto",
     "extra_guest": "Hóspede adicional",
     "service": "Serviço",
-    "tourist_tax": "Taxa turística"
+    "tourist_tax": "Taxa turística",
+    "at_hotel": "No hotel",
+    "bank_transfer": "Transferência bancária"
   },
   "weekdays": {
     "1": "Seg",
@@ -537,5 +561,175 @@
     "total": "Total",
     "deposit": "Depósito",
     "unverified": "Calculado com taxas de imposto ainda não verificadas pelo contabilista."
+  },
+  "site": {
+    "nav": {
+      "rooms": "Quartos",
+      "myBooking": "A minha reserva",
+      "book": "Reservar",
+      "menu": "Principal"
+    },
+    "footer": {
+      "privacy": "Privacidade",
+      "terms": "Condições de reserva",
+      "staff": "Acesso da equipa",
+      "checkTimes": "Entrada a partir das {checkIn}, saída até às {checkOut}."
+    },
+    "search": {
+      "checkIn": "Chegada",
+      "checkOut": "Partida",
+      "adults": "Adultos",
+      "children": "Crianças",
+      "childAge": "Idade da criança {n}",
+      "submit": "Ver disponibilidade",
+      "nights": "{count, plural, one {# noite} other {# noites}}",
+      "closed": "As reservas online ainda não estão abertas. Contacte-nos para reservar.",
+      "legend": "A sua estadia"
+    },
+    "home": {
+      "rooms": "Quartos",
+      "allRooms": "Ver todos os quartos",
+      "amenities": "Na casa",
+      "dining": "Restauração e serviços",
+      "gallery": "Galeria",
+      "testimonials": "Dos nossos hóspedes",
+      "location": "Onde estamos",
+      "map": "Abrir o mapa",
+      "contact": "Contactos",
+      "about": "O hotel"
+    },
+    "room": {
+      "from": "Desde {price} por noite",
+      "view": "Ver quarto",
+      "book": "Reservar este quarto",
+      "sleeps": "Até {count, plural, one {# hóspede} other {# hóspedes}}",
+      "size": "{size} m²",
+      "beds": "Camas",
+      "amenities": "No quarto",
+      "occupancy": "Quem pode ficar",
+      "occupancyText": "Até {adults, plural, one {# adulto} other {# adultos}} e {children, plural, =0 {nenhuma criança} one {# criança} other {# crianças}}, {total} no total.",
+      "terms": "Cancelamento e depósito",
+      "extras": "Extras que pode juntar",
+      "calendar": "Disponibilidade",
+      "taxIncluded": "Os preços incluem IVA. A taxa turística, se existir, é acrescentada.",
+      "taxExcluded": "Os preços não incluem impostos.",
+      "none": "Ainda não há quartos publicados.",
+      "previous": "Antes",
+      "next": "Depois",
+      "full": "Cheio",
+      "notFound": "Este quarto não está publicado."
+    },
+    "terms": {
+      "free": "Cancelamento gratuito até à chegada.",
+      "freeUntil": "Cancelamento gratuito até {days, plural, one {# dia} other {# dias}} antes da chegada.",
+      "percent": "A menos de {days, plural, one {# dia} other {# dias}}: {value}% do preço do quarto.",
+      "nights": "A menos de {days, plural, one {# dia} other {# dias}}: {value} noite(s).",
+      "fixed": "A menos de {days, plural, one {# dia} other {# dias}}: {amount}.",
+      "depositPercent": "Depósito: {value}% da estadia.",
+      "depositNights": "Depósito: {value} noite(s).",
+      "depositFixed": "Depósito: {value}.",
+      "noDeposit": "Sem depósito."
+    },
+    "flow": {
+      "title": "Reservar a sua estadia",
+      "steps": {
+        "search": "Datas",
+        "rooms": "Quarto",
+        "details": "Dados",
+        "extras": "Extras",
+        "review": "Revisão"
+      },
+      "held": "Os seus quartos estão guardados até às {time}.",
+      "choose": "Escolha o quarto",
+      "left": "{count, plural, one {Último} other {Restam #}}",
+      "quantity": "Quartos",
+      "perRoom": "{price} por {count, plural, one {# noite} other {# noites}}",
+      "deposit": "Depósito {amount}",
+      "nothing": "Não há quartos livres nestas datas. Experimente outras ou contacte-nos.",
+      "perSearch": "Preços por quarto, para os hóspedes que escolheu.",
+      "continue": "Continuar",
+      "back": "Voltar",
+      "name": "Nome completo",
+      "email": "Email",
+      "phone": "Telefone",
+      "residence": "País de residência (2 letras)",
+      "nif": "NIF (opcional)",
+      "requests": "Há algo que devamos saber? (opcional)",
+      "requestsHint": "Tentamos atender os pedidos, mas não os podemos garantir.",
+      "noExtras": "Não há extras para reservar online.",
+      "units": "Quantidade",
+      "promo": "Código promocional",
+      "apply": "Aplicar",
+      "room": "Quarto {n}",
+      "pay": "Como vai pagar",
+      "at_hotel": "Pagar no hotel",
+      "bank_transfer": "Transferência bancária",
+      "bankHint": "Guardamos os quartos e enviamos os dados bancários. A reserva fica confirmada quando o dinheiro chegar.",
+      "noMethod": "Não é possível pagar online para estas datas. Contacte-nos para reservar.",
+      "accept": "Aceito as condições de reserva e li a informação de privacidade.",
+      "confirm": "Confirmar reserva",
+      "confirming": "A confirmar…",
+      "summary": "A sua estadia"
+    },
+    "done": {
+      "confirmed": "Está reservado",
+      "awaiting_payment": "Falta pouco",
+      "reference": "Referência da reserva",
+      "email": "Enviámos os detalhes para {email}.",
+      "transfer": "Transfira {amount} até {date}, indicando a sua referência.",
+      "manage": "Ver ou cancelar esta reserva",
+      "again": "Fazer outra reserva"
+    },
+    "find": {
+      "title": "A minha reserva",
+      "text": "Indique o email com que reservou. Enviamos uma ligação válida durante 24 horas.",
+      "email": "Email",
+      "send": "Enviar a ligação",
+      "sent": "Se houver reservas com esse endereço, a ligação está a caminho."
+    },
+    "manage": {
+      "title": "As suas reservas",
+      "none": "Não há reservas atuais.",
+      "total": "Total",
+      "pay": "A pagar por transferência",
+      "cancel": "Cancelar reserva",
+      "penalty": "Cancelar agora custa {amount}.",
+      "free": "Cancelar agora é gratuito.",
+      "confirm": "Sim, cancelar",
+      "keep": "Manter reserva",
+      "cancelled": "A sua reserva foi cancelada.",
+      "ask": "Enviar nova ligação",
+      "guests": "{count, plural, one {# hóspede} other {# hóspedes}}"
+    },
+    "legal": {
+      "empty": "O hotel ainda não publicou este texto."
+    }
+  },
+  "web": {
+    "title": "Website",
+    "tabs": {
+      "booking": "Reservas online",
+      "content": "Textos",
+      "photos": "Fotografias",
+      "testimonials": "Opiniões"
+    },
+    "live": "As reservas online estão abertas.",
+    "closed": "As reservas online estão fechadas.",
+    "open": "Abrir reservas online",
+    "close": "Fechar reservas online",
+    "check": "Antes de poder abrir",
+    "items": {
+      "contact": "O hotel tem nome e endereço de email",
+      "rooms": "Um tipo de quarto publicado tem quartos e um preço público",
+      "tax": "Há uma taxa de IVA de alojamento verificada e em vigor",
+      "payment": "Os hóspedes têm pelo menos uma forma de pagar",
+      "legal": "A informação de privacidade e as condições de reserva estão escritas"
+    },
+    "fiscal": "A faturação certificada ainda não está ligada: emita as faturas no seu próprio software certificado.",
+    "view": "Ver website",
+    "upload": "Adicionar fotografia",
+    "hero": "Fotografia grande no topo",
+    "heroNew": "Usar como fotografia grande no topo",
+    "testimonialsHint": "Publique apenas opiniões que os hóspedes deram realmente, com a sua autorização."
   }
 }

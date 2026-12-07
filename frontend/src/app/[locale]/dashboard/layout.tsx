@@ -17,6 +17,7 @@ const NAV = [
   { href: "/dashboard/rates", key: "rates", permission: "rates.view" },
   { href: "/dashboard/taxes", key: "taxes", permission: "tax.view" },
   { href: "/dashboard/maintenance", key: "maintenance", permission: "maintenance.report" },
+  { href: "/dashboard/website", key: "website", permission: "hotel.configure" },
   { href: "/dashboard/users", key: "users", permission: "accounts.manage" },
   { href: "/dashboard/settings", key: "settings", permission: "hotel.view" },
   { href: "/dashboard/security", key: "security", permission: null },

@@ -68,7 +68,7 @@ those; they do not write another app's tables. An import-linter contract enforce
 |---|---|
 | 5. Reporting | analytics |
 | 4. Operations | housekeeping, maintenance, invoicing, notifications |
-| 3. Booking | reservations, payments |
+| 3. Booking | reservations, website, payments |
 | 2. Domain | availability, pricing, taxation, services, guests, rooms |
 | 1. Foundation | core, audit, accounts, hotels, localization |
 

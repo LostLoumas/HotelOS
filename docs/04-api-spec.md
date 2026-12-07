@@ -39,6 +39,8 @@ Configuration lists (rooms, rates, tax, services) are returned whole rather than
 | Method and path | Access | Purpose |
 |---|---|---|
 | `GET /public/hotel` | public | Public profile, locales, currency, amenities, gallery |
+| `GET /public/site` | public | Everything the public pages show about the hotel |
+| `GET, PATCH /website`, `/website/photos`, `/website/testimonials`; `GET, POST /website/go-live` | `hotel.view` / `hotel.configure` | Website content, payment choices, opening online booking |
 | `GET /setup/status`, `POST /setup` | `hotel.setup` | One-time wizard: country, profile |
 | `GET, PATCH /hotel`, `/hotel/settings` | `hotel.view` / `hotel.configure` | Profile and settings |
 | `GET /countries/{code}/profile` | `hotel.view` | Country defaults |
@@ -62,19 +64,20 @@ Configuration lists (rooms, rates, tax, services) are returned whole rather than
 
 | Method and path | Access | Purpose |
 |---|---|---|
-| `GET /public/availability?check_in&check_out&adults&children_ages` | public | Categories with count and price |
-| `POST /public/quotes` | public | Server-side price breakdown with expiry |
-| `POST /public/holds` | public | Hold rooms for a quote; returns hold token |
+| `GET /public/availability?check_in&check_out&adults&children_ages` | public | Room types with rooms left and prices |
+| `POST /public/quotes` | public | Server-side price breakdown with expiry and payment choices |
+| `POST /public/holds` | public | Hold the rooms of a quote; returns a hold token |
 | `DELETE /public/holds/{token}` | public | Release |
-| `POST /public/bookings` | public | Hold token + guest + payment method → reference |
-| `POST /public/booking-links` | public | Email a manage-booking link; always `202` |
-| `GET /public/bookings/{reference}` | booking | View |
-| `POST /public/bookings/{reference}/cancellation-preview`, `/cancel` | booking | Penalty, then cancel |
-| `POST /public/bookings/{reference}/payments` | booking | Pay deposit or balance |
-| `GET /public/payments/{id}/status` | booking | Poll an asynchronous payment |
+| `POST /public/bookings` | public | Hold token + quote + guest + payment method → reference and booking token |
+| `POST /public/booking-links` | public | Email a link to your bookings; always `202` |
+| `GET /public/bookings`, `/public/bookings/{reference}` | booking | View |
+| `POST /public/bookings/{reference}/cancel` | booking | Cancel, stating the fee that was shown |
+| `POST /public/bookings/{reference}/payments` | booking | Pay deposit or balance (Phase 4) |
+| `GET /public/payments/{id}/status` | booking | Poll an asynchronous payment (Phase 4) |
 
-The client never sends a price. `POST /public/bookings` re-checks the hold and availability in the
-same transaction that creates the reservation.
+The booking token travels in the `X-Booking-Token` header. The client never sends a price.
+`POST /public/bookings` checks price and availability again in the transaction that creates the
+reservation. Search, quotes, holds and bookings answer `booking_closed` until the hotel opens.
 
 ## 4.6 Reservations and front desk
 

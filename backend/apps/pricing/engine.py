@@ -98,6 +98,14 @@ def _rule_for(rules, day: date) -> RateRule:
     return max(matching, key=lambda r: r.priority)
 
 
+def nightly_price(rules, day: date) -> Decimal | None:
+    """The listed price of one night, or None when the rate has none."""
+    try:
+        return _rule_for(rules, day).nightly_price
+    except DomainError:
+        return None
+
+
 def _extra_guest_fee(stay: StayRequest, fees) -> Decimal:
     """Per night. Base places go to adults first, then to the oldest children."""
     base = stay.category.base_occupancy

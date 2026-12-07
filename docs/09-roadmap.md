@@ -21,6 +21,20 @@ Phase 2 notes: check-in and check-out arrive with the front desk (Phase 5), gues
 with the GDPR tools (Phase 5), and public booking endpoints with the website (Phase 3). Holds exist in
 the availability engine but have no public endpoint yet.
 
+Phase 3 notes:
+
+- No guest password accounts. A guest sees and cancels bookings through an emailed signed link,
+  either for one booking (sent with the confirmation) or for all bookings under their email address.
+- Payment is offline: pay at the hotel, or bank transfer confirmed by staff. A fake gateway was not
+  needed and arrives with the payment adapters (Phase 4).
+- Guests cannot change dates themselves; they cancel and book again, or contact the hotel.
+- Every room in one online search has the same number of guests.
+- Emails are plain text, in Portuguese or English. Production needs an email provider.
+- Photos are still served by Django, in development only.
+- Public rate limits are per visitor only behind a proxy that sets `X-Forwarded-For` (see README).
+  Before launch (Phase 7), consider a bot check on holds and bookings: someone could otherwise hold
+  rooms repeatedly, or send confirmation emails to an address that is not theirs.
+
 Security controls are built in from Phase 1. Phase 7 reviews them rather than adding them.
 
 ## Phase 1 work breakdown

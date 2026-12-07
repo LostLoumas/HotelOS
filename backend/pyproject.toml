@@ -52,7 +52,9 @@ name = "Modules only depend downwards"
 type = "layers"
 layers = [
     "apps.maintenance",
+    "apps.notifications",
     "apps.reservations",
+    "apps.website",
     "apps.payments",
     "apps.pricing",
     "apps.services",

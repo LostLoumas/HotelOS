@@ -1,7 +1,6 @@
 from drf_spectacular.utils import extend_schema
 from rest_framework import generics
 from rest_framework.response import Response
-from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from apps.core.errors import DomainError
@@ -20,7 +19,7 @@ from .serializers import (
 )
 
 
-def _public_hotel() -> Hotel:
+def public_hotel() -> Hotel:
     # Version 1 serves exactly one hotel.
     hotel = Hotel.objects.exclude(country_code="").order_by("id").first()
     if not hotel:
@@ -29,18 +28,15 @@ def _public_hotel() -> Hotel:
 
 
 class PublicHotelView(PublicAPIView):
-    throttle_classes = [ScopedRateThrottle]
-    throttle_scope = "public"
-
     @extend_schema(responses=PublicHotelSerializer)
     def get(self, request):
-        return Response(PublicHotelSerializer(_public_hotel()).data)
+        return Response(PublicHotelSerializer(public_hotel()).data)
 
 
 class PublicLocalesView(PublicAPIView):
     @extend_schema(responses=LocalesSerializer)
     def get(self, request):
-        hotel = _public_hotel()
+        hotel = public_hotel()
         return Response(
             {"default": hotel.default_locale, "enabled": hotel.settings.enabled_locales}
         )

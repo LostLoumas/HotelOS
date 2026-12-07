@@ -91,6 +91,9 @@ export default function ReservationPage() {
               [f("full_name"), reservation.guest.full_name],
               [f("email"), reservation.guest.email || "—"],
               [f("phone"), reservation.guest.phone || "—"],
+              ...(reservation.payment_method
+                ? [[f("payment_method"), option(reservation.payment_method)]]
+                : []),
               ...(reservation.payment_due_at
                 ? [[f("payment_due_at"), stamp(reservation.payment_due_at)]]
                 : []),

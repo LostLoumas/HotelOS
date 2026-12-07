@@ -3,9 +3,9 @@
 Hotel reservation and management system for a hotel in Portugal or Angola.
 
 - Design documents: [docs/](docs/README.md)
-- Current state: **Phases 1 and 2** (foundation and hotel core): rooms, rates, taxes, availability,
-  staff reservations, calendar and maintenance blocks. There is no public booking website and no
-  payment or fiscal integration yet.
+- Current state: **Phases 1 to 3**: rooms, rates, taxes, availability, staff reservations,
+  calendar, maintenance blocks, and the public website with online booking. Guests pay at the hotel
+  or by bank transfer; there is no online payment or fiscal integration yet.
 
 ## Run it locally
 
@@ -37,11 +37,18 @@ Web:
 npm install --prefix frontend && npm run dev --prefix frontend
 ```
 
-Open <http://localhost:3000>, sign in, set up two-factor authentication, then run the hotel setup.
+Open <http://localhost:3000/pt-PT/dashboard>, sign in, set up two-factor authentication, then run
+the hotel setup. The public website is at <http://localhost:3000>.
 
 To take a first booking, add in this order: tax rates (**Taxes**), a room category and rooms
 (**Rooms**), a cancellation policy, rate plan and nightly price (**Rates**). Tax rates are never
-pre-filled; ask an accountant for them. Run `uv run --directory backend python manage.py migrate`
+pre-filled; ask an accountant for them.
+
+To open online booking, also publish a room category, then go to **Website**: write the privacy
+notice and booking terms, choose how guests pay, have the accountant verify the tax rate (**Taxes**),
+and press **Open online booking**. From then on only verified tax rates are used.
+
+Run `uv run --directory backend python manage.py migrate`
 again after pulling changes.
 
 In development, emails (invitations, password links) are printed in the API terminal, and without

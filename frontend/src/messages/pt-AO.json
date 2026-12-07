@@ -14,5 +14,10 @@
   },
   "resource": {
     "actions": "Acções"
+  },
+  "site": {
+    "flow": {
+      "phone": "Telemóvel"
+    }
   }
 }

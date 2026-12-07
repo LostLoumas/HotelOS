@@ -11,6 +11,7 @@ import { request, type Schemas } from "@/lib/api/client";
 import { useMessages } from "@/lib/forms";
 import { addDays, today, useDisplay } from "@/lib/format";
 import { useSession } from "@/lib/session";
+import { randomKey } from "@/lib/random";
 import { useLoad } from "@/lib/use-load";
 
 type RoomRequest = {
@@ -141,7 +142,7 @@ export default function NewReservationPage() {
       };
       const serialised = JSON.stringify(body);
       if (attempt.current.body !== serialised)
-        attempt.current = { body: serialised, key: crypto.randomUUID() };
+        attempt.current = { body: serialised, key: randomKey() };
       const made = await request<{ id: string }>("POST", "/reservations", body, {
         "Idempotency-Key": attempt.current.key,
       });

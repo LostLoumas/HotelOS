@@ -167,6 +167,7 @@ class ReservationSerializer(ReservationSummarySerializer):
             "promo_code",
             "special_requests",
             "payment_due_at",
+            "payment_method",
             "guest",
             "rooms",
             "notes",

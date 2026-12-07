@@ -145,7 +145,7 @@ class PhotoUploadSerializer(serializers.Serializer):
     image = serializers.FileField()
 
 
-def _clean_image(upload) -> ContentFile:
+def clean_image(upload) -> ContentFile:
     """Re-encode, so only pixels are stored: no location metadata and no disguised files."""
     if upload.size > MAX_PHOTO_BYTES:
         raise DomainError("photo_too_large", "The photo is larger than 8 MB.")
@@ -176,7 +176,7 @@ class PhotoUpload(APIView):
         photo = CategoryPhoto.objects.create(
             hotel_id=category.hotel_id,
             category=category,
-            image=_clean_image(serializer.validated_data["image"]),
+            image=clean_image(serializer.validated_data["image"]),
         )
         audit.record(
             "categoryphoto.created", actor=request.user, hotel_id=category.hotel_id, obj=photo

@@ -28,7 +28,8 @@
     "rooms": "Rooms",
     "rates": "Rates",
     "taxes": "Taxes",
-    "maintenance": "Maintenance"
+    "maintenance": "Maintenance",
+    "website": "Website"
   },
   "login": {
     "title": "Sign in",
@@ -206,7 +207,14 @@
     "room_has_bookings": "This room has upcoming stays. Move them first.",
     "room_not_free": "Stays in this room cannot be moved elsewhere. Reassign them first.",
     "photo_too_large": "The photo is larger than 8 MB.",
-    "photo_format": "Use a JPEG, PNG or WebP photo."
+    "photo_format": "Use a JPEG, PNG or WebP photo.",
+    "booking_closed": "Online booking isn't open yet. Contact the hotel to reserve.",
+    "too_many_rooms": "You can book up to 5 rooms online. Contact us for larger groups.",
+    "hold_expired": "Your rooms are no longer held. Choose them again.",
+    "quote_expired": "That price has expired. Check it again.",
+    "payment_method": "That way of paying isn't available for these dates.",
+    "link_invalid": "This link is no longer valid. Ask for a new one.",
+    "not_ready": "Complete the checklist first."
   },
   "fields": {
     "required": "Fill in this field.",
@@ -321,7 +329,21 @@
     "payment_due_at": "Payment deadline",
     "group_name": "Group name",
     "special_requests": "Special requests",
-    "total": "Total"
+    "total": "Total",
+    "tagline": "Short line under the hotel name",
+    "dining": "Restaurant and services",
+    "location": "Getting here",
+    "privacy_policy": "Privacy notice",
+    "terms": "Booking terms",
+    "map_url": "Map link",
+    "pay_at_hotel": "Guests may pay at the hotel (not for rates with a deposit)",
+    "bank_transfer": "Guests may pay by bank transfer",
+    "bank_details": "Bank details sent to the guest",
+    "transfer_days": "Days to make the transfer",
+    "quote": "Quote",
+    "author": "Guest name",
+    "payment_method": "Payment method",
+    "sort_order": "Order"
   },
   "opt": {
     "in_service": "In service",
@@ -377,7 +399,9 @@
     "room": "Room",
     "extra_guest": "Extra guest",
     "service": "Service",
-    "tourist_tax": "Tourist tax"
+    "tourist_tax": "Tourist tax",
+    "at_hotel": "At the hotel",
+    "bank_transfer": "Bank transfer"
   },
   "weekdays": {
     "1": "Mon",
@@ -537,5 +561,175 @@
     "total": "Total",
     "deposit": "Deposit",
     "unverified": "Calculated with tax rates your accountant has not verified."
+  },
+  "site": {
+    "nav": {
+      "rooms": "Rooms",
+      "myBooking": "My booking",
+      "book": "Book",
+      "menu": "Main"
+    },
+    "footer": {
+      "privacy": "Privacy",
+      "terms": "Booking terms",
+      "staff": "Staff sign in",
+      "checkTimes": "Check-in from {checkIn}, check-out by {checkOut}."
+    },
+    "search": {
+      "checkIn": "Arrival",
+      "checkOut": "Departure",
+      "adults": "Adults",
+      "children": "Children",
+      "childAge": "Age of child {n}",
+      "submit": "Check availability",
+      "nights": "{count, plural, one {# night} other {# nights}}",
+      "closed": "Online booking isn't open yet. Contact us to reserve.",
+      "legend": "Your stay"
+    },
+    "home": {
+      "rooms": "Rooms",
+      "allRooms": "See all rooms",
+      "amenities": "In the house",
+      "dining": "Dining and services",
+      "gallery": "Gallery",
+      "testimonials": "From our guests",
+      "location": "Where we are",
+      "map": "Open the map",
+      "contact": "Contact",
+      "about": "The hotel"
+    },
+    "room": {
+      "from": "From {price} a night",
+      "view": "View room",
+      "book": "Book this room",
+      "sleeps": "Up to {count, plural, one {# guest} other {# guests}}",
+      "size": "{size} m²",
+      "beds": "Beds",
+      "amenities": "In the room",
+      "occupancy": "Who can stay",
+      "occupancyText": "Up to {adults, plural, one {# adult} other {# adults}} and {children, plural, =0 {no children} one {# child} other {# children}}, {total} in total.",
+      "terms": "Cancellation and deposit",
+      "extras": "Extras you can add",
+      "calendar": "Availability",
+      "taxIncluded": "Prices include VAT. Any tourist tax is added.",
+      "taxExcluded": "Prices are before taxes.",
+      "none": "No rooms are listed yet.",
+      "previous": "Earlier",
+      "next": "Later",
+      "full": "Full",
+      "notFound": "This room isn't listed."
+    },
+    "terms": {
+      "free": "Free cancellation up to arrival.",
+      "freeUntil": "Free cancellation until {days, plural, one {# day} other {# days}} before arrival.",
+      "percent": "Fewer than {days, plural, one {# day} other {# days}} before: {value}% of the room price.",
+      "nights": "Fewer than {days, plural, one {# day} other {# days}} before: {value} night(s).",
+      "fixed": "Fewer than {days, plural, one {# day} other {# days}} before: {amount}.",
+      "depositPercent": "Deposit: {value}% of the stay.",
+      "depositNights": "Deposit: {value} night(s).",
+      "depositFixed": "Deposit: {value}.",
+      "noDeposit": "No deposit."
+    },
+    "flow": {
+      "title": "Book your stay",
+      "steps": {
+        "search": "Dates",
+        "rooms": "Room",
+        "details": "Details",
+        "extras": "Extras",
+        "review": "Review"
+      },
+      "held": "Your rooms are held until {time}.",
+      "choose": "Choose your room",
+      "left": "{count, plural, one {Last one} other {# left}}",
+      "quantity": "Rooms",
+      "perRoom": "{price} for {count, plural, one {# night} other {# nights}}",
+      "deposit": "Deposit {amount}",
+      "nothing": "Nothing is free for these dates. Try others, or contact us.",
+      "perSearch": "Prices are per room, for the guests you chose.",
+      "continue": "Continue",
+      "back": "Back",
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Telephone",
+      "residence": "Country of residence (2 letters)",
+      "nif": "Tax number (optional)",
+      "requests": "Anything we should know? (optional)",
+      "requestsHint": "We try to meet requests but can't promise them.",
+      "noExtras": "No extras can be booked online.",
+      "units": "Quantity",
+      "promo": "Promotion code",
+      "apply": "Apply",
+      "room": "Room {n}",
+      "pay": "How you'll pay",
+      "at_hotel": "Pay at the hotel",
+      "bank_transfer": "Bank transfer",
+      "bankHint": "We hold your rooms and send you the bank details. The booking is confirmed when the money arrives.",
+      "noMethod": "These dates can't be paid for online. Contact us to reserve.",
+      "accept": "I accept the booking terms and have read the privacy notice.",
+      "confirm": "Confirm booking",
+      "confirming": "Confirming…",
+      "summary": "Your stay"
+    },
+    "done": {
+      "confirmed": "You're booked",
+      "awaiting_payment": "Almost there",
+      "reference": "Booking reference",
+      "email": "We've sent the details to {email}.",
+      "transfer": "Transfer {amount} by {date}, quoting your reference.",
+      "manage": "View or cancel this booking",
+      "again": "Make another booking"
+    },
+    "find": {
+      "title": "My booking",
+      "text": "Enter the email you booked with. We'll send you a link that works for 24 hours.",
+      "email": "Email",
+      "send": "Send me the link",
+      "sent": "If there are bookings under that address, the link is on its way."
+    },
+    "manage": {
+      "title": "Your bookings",
+      "none": "There are no current bookings here.",
+      "total": "Total",
+      "pay": "To pay by transfer",
+      "cancel": "Cancel booking",
+      "penalty": "Cancelling now costs {amount}.",
+      "free": "Cancelling now is free.",
+      "confirm": "Yes, cancel it",
+      "keep": "Keep booking",
+      "cancelled": "Your booking is cancelled.",
+      "ask": "Send a new link",
+      "guests": "{count, plural, one {# guest} other {# guests}}"
+    },
+    "legal": {
+      "empty": "The hotel hasn't published this yet."
+    }
+  },
+  "web": {
+    "title": "Website",
+    "tabs": {
+      "booking": "Online booking",
+      "content": "Texts",
+      "photos": "Photos",
+      "testimonials": "Guest quotes"
+    },
+    "live": "Online booking is open.",
+    "closed": "Online booking is closed.",
+    "open": "Open online booking",
+    "close": "Close online booking",
+    "check": "Before you can open",
+    "items": {
+      "contact": "The hotel has a name and an email address",
+      "rooms": "A published room type has rooms and a public price",
+      "tax": "A verified VAT rate for accommodation applies today",
+      "payment": "Guests have at least one way to pay",
+      "legal": "Privacy notice and booking terms are written"
+    },
+    "fiscal": "Certified invoicing isn't connected yet: issue invoices with your own certified software.",
+    "view": "View website",
+    "upload": "Add a photo",
+    "hero": "Large photo at the top",
+    "heroNew": "Use as the large photo at the top",
+    "testimonialsHint": "Only publish quotes your guests really gave, with their permission."
   }
 }

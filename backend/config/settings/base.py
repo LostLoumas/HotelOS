@@ -42,7 +42,9 @@ INSTALLED_APPS = [
     "apps.services",
     "apps.pricing",
     "apps.payments",
+    "apps.website",
     "apps.reservations",
+    "apps.notifications",
     "apps.maintenance",
 ]
 
@@ -118,7 +120,14 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "apps.core.pagination.CursorPagination",
     "PAGE_SIZE": 50,
     "EXCEPTION_HANDLER": "apps.core.errors.problem_exception_handler",
-    "DEFAULT_THROTTLE_RATES": {"auth": "20/min", "public": "120/min"},
+    # "search", "booking" and "links" guard the public booking pages.
+    "DEFAULT_THROTTLE_RATES": {
+        "auth": "20/min",
+        "public": "120/min",
+        "search": "300/min",
+        "booking": "60/min",
+        "links": "20/min",
+    },
     # Reverse proxies that overwrite or append X-Forwarded-For. 0 ignores the header, which
     # a client can forge. The Next.js rewrite passes it through untouched, so it never counts.
     "NUM_PROXIES": int(env("NUM_PROXIES", "0")),

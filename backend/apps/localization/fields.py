@@ -19,3 +19,10 @@ class I18nField(serializers.DictField):
         if self.required and not value:
             raise serializers.ValidationError("required")
         return value
+
+
+@extend_schema_field(OpenApiTypes.OBJECT)
+class LongI18nField(I18nField):
+    """For whole documents, such as the privacy notice."""
+
+    child = serializers.CharField(max_length=40_000, allow_blank=True)
