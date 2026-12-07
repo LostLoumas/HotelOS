@@ -151,10 +151,10 @@ Cancelling a reservation releases only its own allocation, so a maintenance bloc
 
 | Area | Design |
 |---|---|
-| Passwords | Argon2id, minimum length 12 for staff, breached-password check |
+| Passwords | Argon2id, minimum length 12 for staff, common-password list |
 | Tokens | Access token 10 minutes; rotating refresh token with reuse detection; both `httpOnly`, `Secure`, `SameSite=Lax`; CSRF token on unsafe methods |
-| Sessions | Each refresh-token family is a revocable session, listed in the user's profile |
-| 2FA (proposed addition) | TOTP, mandatory for administrator, owner, manager and accountant |
+| Sessions | Each sign-in is a revocable session with a single-use refresh token, listed in the user's profile |
+| 2FA | TOTP, mandatory for anyone who can manage accounts, roles, hotel or finance settings, payment providers or refunds (by default: administrator, owner, manager, accountant) |
 | Guests | No account needed. "Manage booking" sends a signed, expiring link to the booking email |
 | Rate limits | Redis-backed, per IP and per account, strict on login, quote, hold and booking-link requests |
 | Sensitive data | ID document numbers and provider secrets encrypted at application level (AES-GCM, rotatable keys), with an HMAC blind index for exact search |

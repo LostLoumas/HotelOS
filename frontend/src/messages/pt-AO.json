@@ -1,0 +1,12 @@
+{
+  "roles": {
+    "receptionist": "Recepcionista",
+    "manager": "Director"
+  },
+  "users": {
+    "active": "Activo"
+  },
+  "overview": {
+    "statusLive": "Activo"
+  }
+}

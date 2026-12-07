@@ -16,7 +16,7 @@ Design-level schema. Django migrations become the source of truth from Phase 1.
 | Table | Columns | Constraints |
 |---|---|---|
 | `user` | email, password_hash, full_name, preferred_locale, is_active, totp_secret🔒, last_login_at | unique lower(email) |
-| `user_session` | user_id, refresh_family, user_agent, ip, expires_at, revoked_at | unique refresh_family |
+| `user_session` | user_id, refresh_hash, previous_hash, rotated_at, user_agent, ip, expires_at, revoked_at | only hashes of tokens are stored |
 | `role` | code, name i18n, is_system | unique (hotel_id, code) |
 | `permission` | code, description | unique code |
 | `role_permission` | role_id, permission_id | unique pair |

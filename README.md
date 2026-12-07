@@ -1,0 +1,70 @@
+# HotelOS
+
+Hotel reservation and management system for a hotel in Portugal or Angola.
+
+- Design documents: [docs/](docs/README.md)
+- Current state: **Phase 1 (foundation)**. Rooms, rates and reservations are not built yet.
+
+## Run it locally
+
+Needs [uv](https://docs.astral.sh/uv/) and Node 24. Each block that starts a server needs its own terminal.
+
+Database (a private PostgreSQL inside the project; with Docker you can use `docker compose -f infra/compose.yml up -d` instead):
+
+```bash
+npm install --prefix infra/devdb && npm start --prefix infra/devdb
+```
+
+API:
+
+```bash
+uv sync --directory backend && uv run --directory backend python manage.py migrate
+```
+
+```bash
+uv run --directory backend python manage.py bootstrap --email you@example.com --name "Your Name"
+```
+
+```bash
+uv run --directory backend python manage.py runserver 127.0.0.1:8000
+```
+
+Web:
+
+```bash
+npm install --prefix frontend && npm run dev --prefix frontend
+```
+
+Open <http://localhost:3000>, sign in, set up two-factor authentication, then run the hotel setup.
+
+In development, emails (invitations, password links) are printed in the API terminal, and without
+`REDIS_URL` background jobs run inline. Production needs Redis plus a Celery worker and beat:
+`celery -A config worker -B`. Set `DJANGO_SETTINGS_MODULE=config.settings.prod` for every production process.
+
+## Production note
+
+Put a reverse proxy (Caddy, nginx or a load balancer) in front that sends `/api` straight to Django
+and **overwrites** `X-Forwarded-For`, then set `NUM_PROXIES=1`. Without it, rate limits and the
+audit log cannot tell visitors apart.
+
+## Check it
+
+```bash
+uv run --directory backend pytest
+```
+
+```bash
+npm test --prefix frontend
+```
+
+After changing the API:
+
+```bash
+uv run --directory backend python manage.py spectacular --file openapi.yaml && npm run api:types --prefix frontend
+```
+
+## Lost two-factor device
+
+```bash
+uv run --directory backend python manage.py reset_2fa --email you@example.com
+```

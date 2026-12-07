@@ -20,6 +20,7 @@ In the tables, **Access** is a permission code from [05-permissions.md](05-permi
 
 | Method and path | Access | Purpose |
 |---|---|---|
+| `GET /auth/csrf` | public | Issue the CSRF cookie |
 | `POST /auth/login`, `/auth/refresh` | public | Sign in, rotate tokens |
 | `POST /auth/logout` | auth | Revoke session |
 | `POST /auth/password/forgot`, `/auth/password/reset` | public | Reset password |
@@ -27,7 +28,9 @@ In the tables, **Access** is a permission code from [05-permissions.md](05-permi
 | `GET, PATCH /auth/me` | auth | Profile and effective permissions |
 | `GET /auth/sessions`, `DELETE /auth/sessions/{id}` | auth | Own sessions |
 | `GET, POST /users`, `GET, PATCH /users/{id}` | `accounts.manage` | Staff accounts (deactivate, never delete) |
-| `GET, POST /roles`, `PATCH /roles/{id}` | `roles.manage` | Role permissions |
+| `POST /users/{id}/reset-2fa` | `accounts.manage` | Lost authentication device |
+| `GET /roles` | `accounts.manage` | List roles |
+| `POST /roles`, `PATCH /roles/{id}` | `roles.manage` | Role permissions |
 
 ## 4.3 Configuration
 

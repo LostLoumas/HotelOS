@@ -1,6 +1,6 @@
 # HotelOS design pack
 
-Status: **awaiting review**. No application code has been written yet.
+Status: approved. **Phase 1 is built**; later phases are not.
 
 | # | Deliverable |
 |---|---|
