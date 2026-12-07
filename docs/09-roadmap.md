@@ -1,0 +1,43 @@
+# 9. Development roadmap
+
+Each phase ends with passing tests, updated docs and a demonstration for review.
+
+| Phase | Delivers | Done when |
+|---|---|---|
+| **1. Foundation** | Repository, local stack, CI; `core`, `accounts`, `audit`, `hotels`, `localization`; auth, roles, permissions; setup wizard; dashboard shell; design tokens | An owner can sign in, run setup for PT or AO, create staff, and the interface switches between PT and EN; every matrix cell is tested |
+| **2. Hotel core** | Rooms, photos, rates, policies, **tax and tourist-tax engine**, availability, holds, reservations, calendar | Concurrent booking tests show no double booking; quotes match hand-worked examples including tax |
+| **3. Booking website** | Public pages, booking flow, manage-booking link, optional guest account, confirmation emails | A guest books end to end in PT and EN on mobile, using offline or fake payment |
+| **4. Financial** | Folios, payments, webhooks, refunds, reconciliation, Stripe sandbox, EMIS (if specification received), fiscal adapters | Sandbox payments and test fiscal documents work end to end |
+| **5. Operations** | Front desk, check-in and check-out, housekeeping, maintenance, services, guest-reporting export, GDPR tools | A full day (arrivals, charges, departures, cleaning) runs in the dashboard |
+| **6. Analytics** | Dashboards, financial, occupancy and operational reports | Figures reconcile with the ledger, per currency |
+| **7. Production** | Security review, load test, deployment, backups and restore drill, monitoring, user guides | Restore drill passed; go-live checklist green |
+
+Two changes from the brief's ordering:
+
+- The tax engine moves from Phase 4 to Phase 2, because prices cannot be correct without it.
+- Folio charges are created in Phase 2; payments against them arrive in Phase 4.
+
+Security controls are built in from Phase 1. Phase 7 reviews them rather than adding them.
+
+## Phase 1 work breakdown
+
+1. Monorepo, linting, formatting, type checks, CI, `.env.example`, local PostgreSQL and Redis.
+2. `core`: money type, base model, problem-details errors, outbox, idempotency.
+3. `audit`: append-only log and trigger.
+4. `accounts`: custom user, JWT cookies, refresh rotation, sessions, password reset, rate limits, TOTP.
+5. `accounts`: permissions, seeded roles, DRF permission class, matrix-driven tests.
+6. `hotels` and `localization`: country profiles, setup, settings, NIF validation, exchange rates.
+7. Database design: migrations for the Phase 1 tables.
+8. Frontend: Next.js, i18n (`pt-PT`, `pt-AO`, `en`), design system, login, setup wizard, user management.
+
+## Start now (external lead times)
+
+| Item | Why now |
+|---|---|
+| Choose the first country | Decides which integrations are built first |
+| Angola: open GPO onboarding with the merchant bank | Certification time is outside our control |
+| Portugal: create the payment processor account | Business verification takes time |
+| Choose a certified invoicing provider and get test access | Needed for Phase 4 |
+| Accountant review of tax and tourist-tax rates | Needed to go live |
+| Hotel photography, texts and policies in PT and EN | Needed for Phase 3 |
+| Domain, email sending domain, hosting region | Needed for Phases 3 and 7 |
