@@ -28,6 +28,7 @@ erDiagram
 erDiagram
   GUEST ||--o{ RESERVATION : books
   GUEST ||--o{ GUEST_DOCUMENT : holds
+  GUEST ||--o{ DATA_REQUEST : raises
   RESERVATION ||--|{ RESERVATION_ROOM : contains
   RESERVATION ||--o{ STATUS_HISTORY : tracks
   RESERVATION ||--o{ RESERVATION_NOTE : annotated_by
@@ -36,7 +37,6 @@ erDiagram
   RESERVATION_ROOM ||--o{ ROOM_ALLOCATION : occupies
   RESERVATION_ROOM }o--o{ GUEST : "occupied by"
   RESERVATION_ROOM ||--o{ PRICE_SNAPSHOT : priced_by
-  RESERVATION_ROOM ||--o{ STAY_NIGHT : yields
   QUOTE ||--o| RESERVATION : converts_to
   HOLD ||--|{ ROOM_ALLOCATION : reserves
   HOLD ||--o| RESERVATION : becomes
@@ -65,7 +65,6 @@ erDiagram
 erDiagram
   FOLIO ||--o{ FOLIO_CHARGE : accrues
   FOLIO ||--o{ PAYMENT : settled_by
-  PAYMENT ||--o{ PAYMENT_ATTEMPT : tries
   PAYMENT ||--o{ REFUND : reversed_by
   PROVIDER_ACCOUNT ||--o{ PAYMENT : processes
   PROVIDER_ACCOUNT ||--o{ WEBHOOK_EVENT : receives
@@ -85,8 +84,8 @@ erDiagram
   ROOM ||--o{ HOUSEKEEPING_TASK : needs
   USER ||--o{ HOUSEKEEPING_TASK : assigned
   HOUSEKEEPING_TASK ||--o{ TASK_EVENT : logs
-  HOUSEKEEPING_TASK ||--o| INSPECTION : checked_by
   ROOM ||--o{ MAINTENANCE_REQUEST : reports
+  MAINTENANCE_REQUEST ||--o{ MAINTENANCE_COMMENT : discussed_in
   USER ||--o{ MAINTENANCE_REQUEST : handles
   SERVICE ||--o{ FOLIO_CHARGE : sold_as
   OUTBOX_EVENT ||--o{ NOTIFICATION : produces

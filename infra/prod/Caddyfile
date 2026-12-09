@@ -1,0 +1,26 @@
+# Terminates HTTPS and overwrites X-Forwarded-For, which the rate limits depend on.
+{$DOMAIN} {
+	encode zstd gzip
+	header {
+		?Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	request_body {
+		max_size 10MB
+	}
+
+	handle /api/v1/schema {
+		respond 404
+	}
+	handle_path /api/media/* {
+		root * /srv/media
+		header X-Content-Type-Options nosniff
+		file_server
+	}
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

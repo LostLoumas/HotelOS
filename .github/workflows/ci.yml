@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: hotelos
+          POSTGRES_PASSWORD: hotelos
+          POSTGRES_DB: hotelos
+        ports: ["54329:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.test
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run lint-imports
+      - run: uv run python manage.py makemigrations --check --dry-run
+      - name: API schema is up to date
+        run: |
+          uv run python manage.py spectacular --file openapi.yaml --validate --fail-on-warn
+          git diff --exit-code openapi.yaml
+      - run: uv run pytest --cov --cov-fail-under=85
+      - run: uvx pip-audit -r <(uv export --no-hashes --no-dev --no-emit-project)
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: API types are up to date
+        run: npm run api:types && git diff --exit-code src/lib/api/schema.d.ts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  # Builds the production images, starts the whole system and restores a backup.
+  production:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/prod
+    steps:
+      - uses: actions/checkout@v5
+      - name: Throwaway settings
+        run: |
+          cat > .env <<EOF
+          DOMAIN=localhost
+          POSTGRES_PASSWORD=$(openssl rand -hex 24)
+          SECRET_KEY=$(openssl rand -base64 48 | tr -d '\n')
+          JWT_SIGNING_KEY=$(openssl rand -base64 48 | tr -d '\n')
+          FIELD_ENCRYPTION_KEYS=ci:$(openssl rand -base64 32)
+          BACKUP_PASSPHRASE=$(openssl rand -hex 24)
+          EOF
+      - run: docker compose up --build --detach --wait --wait-timeout 300
+      - name: Uploads can be saved
+        run: docker compose exec -T api sh -c 'touch /media/ci && rm /media/ci'
+      - name: Create a hotel
+        run: >
+          docker compose exec -T -e HOTELOS_BOOTSTRAP_PASSWORD="$(openssl rand -hex 16)"
+          api python manage.py bootstrap --email owner@example.test --name "CI Owner"
+      - name: Site, API and background jobs answer through the proxy
+        run: |
+          get() { curl --fail --silent --insecure --retry 12 --retry-delay 5 --retry-all-errors -o /dev/null "https://localhost$1"; }
+          get /api/v1/health/ready
+          get /api/v1/health/jobs
+          get /en
+      - name: Restore drill
+        run: docker compose exec -T backup bash /scripts/drill.sh
+      - if: failure()
+        run: docker compose logs --tail 100

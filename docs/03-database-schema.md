@@ -16,7 +16,7 @@ Design-level schema. Django migrations become the source of truth from Phase 1.
 | Table | Columns | Constraints |
 |---|---|---|
 | `user` | email, password_hash, full_name, preferred_locale, is_active, totp_secret🔒, last_login_at | unique lower(email) |
-| `user_session` | user_id, refresh_family, user_agent, ip, expires_at, revoked_at | unique refresh_family |
+| `user_session` | user_id, refresh_hash, previous_hash, rotated_at, user_agent, ip, expires_at, revoked_at | only hashes of tokens are stored |
 | `role` | code, name i18n, is_system | unique (hotel_id, code) |
 | `permission` | code, description | unique code |
 | `role_permission` | role_id, permission_id | unique pair |
@@ -24,6 +24,11 @@ Design-level schema. Django migrations become the source of truth from Phase 1.
 | `hotel` | name, legal_name, country_code, nif, address, municipality, phone, email, timezone, default_currency, default_locale, status (`setup`, `live`) | country_code IN (`PT`,`AO`) |
 | `hotel_settings` | check_in_time, check_out_time, hold_minutes, prices_include_tax, enabled_locales, retention_days_documents, retention_years_guest, booking_cutoff, branding JSONB | one per hotel |
 | `exchange_rate` | base, quote, rate NUMERIC(18,8), effective_at, source, entered_by | rate > 0; rows are immutable |
+
+Website (one `site_content` per hotel): translated tagline, description, dining, location, privacy
+notice and booking terms; map link; `pay_at_hotel`, `bank_transfer`, `bank_details`, `transfer_days`.
+`gallery_photo` (image, alt, sort_order, is_hero) and `testimonial` (quote, author, source,
+sort_order, is_published).
 
 ## 3.3 rooms and availability
 
@@ -47,8 +52,8 @@ of type `block`, so the "exactly one source" rule always holds.
 |---|---|---|
 | `cancellation_policy` | name i18n, tiers JSONB (`days_before`, `penalty_type`, `value`), no_show_penalty | validated schema |
 | `deposit_policy` | type (`percent`,`nights`,`fixed`), value, due (`on_booking`,`days_before`), due_days | |
-| `rate_plan` | code, name i18n, currency, cancellation_policy_id, deposit_policy_id, min_stay, max_stay, channels[], is_active | unique (hotel_id, code) |
-| `rate_rule` | rate_plan_id, category_id, kind (`standard`,`seasonal`,`weekend`,`event`,`promo`), dates `DATERANGE`, weekdays[], nightly_price money, priority, closed_to_arrival | price ≥ 0 |
+| `rate_plan` | code, name i18n, currency, cancellation_policy_id, deposit_policy_id, min_stay, max_stay, is_public, is_active | unique (hotel_id, code) |
+| `rate_rule` | rate_plan_id, category_id, kind (`standard`,`seasonal`,`weekend`,`event`,`promo`), start_date, end_date (inclusive), weekdays[], nightly_price money, priority, closed_to_arrival | price ≥ 0 |
 | `occupancy_fee` | rate_plan_id, guest_type (`adult`,`child`), age_from, age_to, amount money, basis | no overlapping age bands |
 | `promotion` | code, discount_type, value, booking_window, stay_window, min_nights, usage_limit, used_count | unique (hotel_id, code) |
 | `length_discount` | rate_plan_id, min_nights, percent | unique (rate_plan_id, min_nights) |
@@ -64,10 +69,12 @@ used, tourist tax, deposit terms and cancellation terms.
 
 | Table | Columns | Constraints |
 |---|---|---|
-| `guest` | full_name, email, phone, nationality, residence_country, birth_date, address JSONB, nif, preferred_locale, user_id, merged_into_id, anonymised_at | index lower(email), phone, name (trigram) |
-| `guest_document` | guest_id, type, number🔒, number_index (HMAC), issuing_country, expires_on, scan_key, purge_after | |
-| `consent` | guest_id, purpose, granted, source, recorded_at | append-only |
-| `data_request` | guest_id, type (`access`,`correction`,`erasure`), status, due_at, resolved_by, outcome_note | |
+| `guest` | full_name, email, phone, nationality, residence_country, residence_place, surname, given_name, birth_date, birth_place, address JSONB, nif, preferred_locale, anonymised_at | index lower(email) |
+| `guest_document` | guest_id, type, number🔒, issuing_country, expires_on | |
+| `data_request` | guest_id, type (`access`,`correction`,`erasure`), status, due_on, resolved_by, resolved_at, outcome_note | |
+
+Consents, document scans, guest accounts and profile merging are not built. Documents are purged by the
+hotel's `retention_days_documents` setting.
 
 Erasure **anonymises** the guest where invoices or legal registers must be kept. Reservation history
 and special requests come from reservations. `birth_date` is collected only when a legal register or
@@ -77,12 +84,11 @@ a child or tourist-tax rule needs it.
 
 | Table | Columns | Constraints |
 |---|---|---|
-| `reservation` | reference, booker_guest_id, status, source (`website`,`walk_in`,`phone`,`email`,`staff`,`other`), is_group, group_name, locale, currency, special_requests, payment_due_at, quote_id, created_by, cancelled_at, cancel_reason, version | unique reference; `version` for optimistic locking |
+| `reservation` | reference, booker_guest_id, status, source (`website`,`walk_in`,`phone`,`email`,`staff`,`other`), is_group, group_name, locale, currency, special_requests, payment_due_at, payment_method, terms_accepted_at, quote_id, created_by, cancelled_at, cancel_reason, version | unique reference; `version` for optimistic locking |
 | `reservation_room` | reservation_id, category_id, rate_plan_id, check_in, check_out, adults, children_ages[], status, arrived_at, departed_at, currency | check_out > check_in; adults ≥ 1 |
 | `reservation_room_guest` | reservation_room_id, guest_id, is_primary | one primary per room |
 | `status_history` | reservation_id, reservation_room_id, from_status, to_status, actor_id, reason | append-only |
 | `reservation_note` | reservation_id, author_id, body, pinned | internal only |
-| `stay_night` | reservation_room_id, date, category_id, net_room_revenue money, state | unique (reservation_room_id, date) |
 
 ## 3.7 taxation
 
@@ -90,29 +96,29 @@ a child or tourist-tax rule needs it.
 |---|---|---|
 | `tax_jurisdiction` | country_code, region, municipality | unique triple |
 | `tax_category` | code (`accommodation`,`food`,`beverage`,`spa`,`transport`,`other`…), name i18n | |
-| `tax_rate` | jurisdiction_id, category_id, tax_code, rate NUMERIC(7,4), exemption_reason, conditions JSONB, valid `DATERANGE`, verified_by, verified_at | no overlap for (jurisdiction, category, conditions) |
-| `tourist_tax_rule` | jurisdiction_id, basis (`person_night`,`room_night`,`percent`), amount, currency, max_nights, min_age, exemptions JSONB, season JSONB, vat_treatment, valid `DATERANGE`, verified_by | no overlap per jurisdiction |
+| `tax_rate` | jurisdiction_id, category_id, tax_code, rate NUMERIC(7,4), exemption_reason, note, valid_from, valid_to (inclusive), verified_by, verified_at | no overlap for (jurisdiction, category); verified rows only allow ending the period |
+| `tourist_tax_rule` | jurisdiction_id, basis (`person_night`,`room_night`,`percent`), amount, currency, max_nights, min_age, months[], vat_category_id, note, valid_from, valid_to, verified_by, verified_at | no overlap per jurisdiction |
 
 ## 3.8 payments
 
 | Table | Columns | Constraints |
 |---|---|---|
-| `folio` | reservation_id, currency, status (`open`,`closed`), payment_status | unique (reservation_id, currency); unique (id, currency) |
-| `folio_charge` | folio_id, currency, type (`room`,`service`,`tourist_tax`,`penalty`,`discount`,`adjustment`), description, service_date, quantity, unit_price, net, tax, gross, tax_rate_id, reverses_id, posted_by | FK (folio_id, currency) → folio; immutable, corrected by reversal |
-| `provider_account` | provider, method_types[], country_code, mode (`sandbox`,`live`), credentials🔒, is_active | |
-| `payment` | folio_id, currency, amount, method, provider_account_id, purpose (`deposit`,`balance`,`full`), status, provider_ref, idempotency_key, expires_at, paid_at, recorded_by, instructions JSONB | FK (folio_id, currency) → folio; amount > 0; unique idempotency_key; unique (provider_account_id, provider_ref) |
-| `payment_attempt` | payment_id, request_meta, response_meta, error_code | secrets and personal data redacted |
-| `refund` | payment_id, currency, amount, status, reason, provider_ref, requested_by, approved_by, idempotency_key | sum of refunds ≤ payment (checked under row lock) |
-| `webhook_event` | provider_account_id, external_id, signature_ok, payload, received_at, processed_at, error | unique (provider_account_id, external_id) |
-| `reconciliation_batch` | provider_account_id, currency, period, source_file_key, status | |
-| `reconciliation_line` | batch_id, payment_id, external_ref, amount, fee, status (`matched`,`mismatch`,`unmatched`) | |
+| `folio` | reservation_id, currency, status (`open`,`closed`); payment status is computed | unique (reservation_id, currency); unique (id, currency) |
+| `folio_charge` | folio_id, currency, type (`room`,`service`,`tourist_tax`,`penalty`,`adjustment`), source_id, description, service_date, quantity, unit_price, net, tax, gross, tax_rate_id, reverses_id, posted_by | FK (folio_id, currency) → folio; immutable, corrected by reversal |
+| `provider_account` | provider, method_types[], mode (`sandbox`,`live`), credentials🔒, is_active | unique (hotel_id, provider) |
+| `payment` | folio_id, currency, amount, method, provider_account_id, purpose (`deposit`,`balance`,`full`), status, provider_ref, reference, attention, idempotency_key, expires_at, paid_at, recorded_by, instructions JSONB | FK (folio_id, currency) → folio; amount > 0; unique idempotency_key; unique (provider_account_id, provider_ref) |
+| `refund` | payment_id, currency, amount, status, reason, reference, provider_ref, requested_by, approved_by, idempotency_key, completed_at | sum of refunds ≤ payment (checked under row lock) |
+| `webhook_event` | provider_account_id, external_id, kind, object_ref, event_type, processed_at (verified events only; bodies are not kept) | unique (provider_account_id, external_id) |
+| `payment_settings` | refund_approval_above JSONB (per currency) | one per hotel |
+| `reconciliation_batch` | provider_account_id (empty for a bank statement), currency, label, created_by | |
+| `reconciliation_line` | batch_id, payment_id, external_ref, amount, fee, status (`matched`,`mismatch`,`unmatched`) | a payment is matched once |
 
 ## 3.9 invoicing
 
 | Table | Columns | Constraints |
 |---|---|---|
-| `fiscal_provider_config` | adapter, country_code, mode, credentials🔒, series_map JSONB | |
-| `fiscal_document` | folio_id, type, status, customer JSONB, currency, net, tax, gross, provider_number, series, atcud, qr_payload, certification_ref, pdf_key, issued_at, corrects_id, idempotency_key | immutable once issued; unique (hotel_id, provider_number) |
+| `fiscal_provider_config` | adapter, credentials🔒, software_name | one per hotel |
+| `fiscal_document` | folio_id, type, status, customer JSONB, currency, net, tax, gross, provider_number, series, atcud, qr_payload, certification_ref, adapter, reason, error, issued_at, corrects_id, idempotency_key, created_by | immutable once issued; unique (hotel_id, provider_number) |
 | `fiscal_document_line` | document_id, folio_charge_id, description, quantity, unit_price, net, tax_code, tax_rate, tax, exemption_reason | |
 | `fiscal_submission` | document_id, attempt, request_hash, response, status, error | append-only |
 
@@ -120,11 +126,10 @@ a child or tourist-tax rule needs it.
 
 | Table | Columns |
 |---|---|
-| `housekeeping_task` | room_id, date, type (`departure`,`stayover`,`deep`,`inspection`), status, priority, assignee_id, notes |
-| `task_event` | task_id, actor_id, from_status, to_status, note |
-| `inspection` | task_id, inspector_id, passed, notes |
+| `housekeeping_task` | room_id, date, type (`departure`,`stayover`,`deep`,`inspection`), status, priority, assignee_id, notes; one open task per room, date and type |
+| `task_event` | task_id, actor_id, from_status, to_status, note (inspections are recorded here) |
 | `maintenance_request` | room_id, type (`repair`,`block`), title, description, priority (`low`,`normal`,`high`,`urgent`), status, reported_by, assignee_id, blocks_room, resolved_at |
-| `maintenance_comment` | request_id, author_id, body, attachment_key |
+| `maintenance_comment` | request_id, author_id, body |
 | `outbox_event` | topic, payload, processed_at, attempts |
 | `notification` | event_id, channel, recipient, template, locale, status, dedupe_key (unique), sent_at, error |
 | `idempotency_record` | key, scope, request_hash, response, expires_at |

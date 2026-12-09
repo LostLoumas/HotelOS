@@ -1,6 +1,8 @@
 # HotelOS design pack
 
-Status: **awaiting review**. No application code has been written yet.
+Status: approved. **Phases 1 to 7 are built**; nothing is deployed. Phase 4 has not met its exit
+test: no payment has run against a real Stripe sandbox, and no certified invoicing provider is
+connected (see [09-roadmap.md](09-roadmap.md)).
 
 | # | Deliverable |
 |---|---|
@@ -14,6 +16,8 @@ Status: **awaiting review**. No application code has been written yet.
 | 8 | [Fiscal integration architecture](08-fiscal.md) |
 | 9 | [Development roadmap](09-roadmap.md) |
 | 10 | [Testing strategy](10-testing.md) |
+| 11 | [Running in production](11-operations.md) |
+| 12 | Staff guide: [English](12-staff-guide.md), [Português](12-staff-guide.pt.md) |
 
 ## Decisions to review
 

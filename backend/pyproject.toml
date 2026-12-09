@@ -1,0 +1,76 @@
+[project]
+name = "hotelos-backend"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "django>=5.2,<6.0",
+    "djangorestframework>=3.16",
+    "pyjwt>=2.10",
+    "drf-spectacular>=0.28",
+    "psycopg[binary]>=3.2",
+    "celery>=5.5",
+    "redis>=5",
+    "argon2-cffi>=25",
+    "cryptography>=45",
+    "pyotp>=2.9",
+    "dj-database-url>=2.3",
+    "tzdata",
+    "pillow>=11",
+    "stripe>=12",
+    "gunicorn>=23",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-django>=4.11", "pytest-cov>=6", "ruff>=0.12", "import-linter>=2.3"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["**/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ", "S"]
+ignore = ["DJ001"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S608"]
+"config/settings/*" = ["F403", "F405", "S105"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+testpaths = ["tests"]
+filterwarnings = ["error::RuntimeWarning"]
+
+[tool.coverage.run]
+source = ["apps"]
+branch = true
+omit = ["*/migrations/*"]
+
+[tool.importlinter]
+root_package = "apps"
+
+[[tool.importlinter.contracts]]
+name = "Modules only depend downwards"
+type = "layers"
+layers = [
+    "apps.analytics",
+    "apps.privacy",
+    "apps.housekeeping",
+    "apps.maintenance",
+    "apps.notifications",
+    "apps.invoicing",
+    "apps.reservations",
+    "apps.website",
+    "apps.payments",
+    "apps.pricing",
+    "apps.services",
+    "apps.taxation",
+    "apps.guests",
+    "apps.availability",
+    "apps.rooms",
+    "apps.accounts",
+    "apps.hotels",
+    "apps.localization",
+    "apps.audit",
+    "apps.core",
+]

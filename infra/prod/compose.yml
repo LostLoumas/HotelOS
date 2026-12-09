@@ -1,0 +1,123 @@
+# The whole system on one server. See docs/11-operations.md.
+name: hotelos
+
+x-api: &api
+  build: ../../backend
+  image: hotelos-api
+  restart: unless-stopped
+  environment:
+    DATABASE_URL: postgresql://hotelos:${POSTGRES_PASSWORD:?}@db:5432/hotelos
+    REDIS_URL: redis://redis:6379/0
+    SECRET_KEY: ${SECRET_KEY:?}
+    JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?}
+    FIELD_ENCRYPTION_KEYS: ${FIELD_ENCRYPTION_KEYS:?}
+    ALLOWED_HOSTS: ${DOMAIN:?},api,localhost
+    FRONTEND_URL: https://${DOMAIN:?}
+    NUM_PROXIES: "1"
+    EMAIL_HOST: ${EMAIL_HOST:-}
+    EMAIL_PORT: ${EMAIL_PORT:-587}
+    EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+    EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+    DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-}
+  volumes: ["media:/media"]
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hotelos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: hotelos
+    volumes: ["pgdata:/var/lib/postgresql"]
+    healthcheck:
+      # Over TCP, so that the temporary server of the first start does not count.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "hotelos"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:8
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+
+  migrate:
+    <<: *api
+    restart: "no"
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    <<: *api
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health/ready')"
+      interval: 15s
+      retries: 10
+
+  # One worker with the scheduler inside it. Never run two of these.
+  worker:
+    <<: *api
+    command: ["celery", "-A", "config", "worker", "-B", "--schedule", "/tmp/beat", "-l", "info"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+
+  web:
+    build: ../../frontend
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://api:8000
+    depends_on:
+      api: {condition: service_healthy}
+
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - media:/srv/media:ro
+      - caddy:/data
+    depends_on: [api, web]
+
+  backup:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://hotelos:${POSTGRES_PASSWORD:?}@db:5432/hotelos
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:?}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-30}
+      MEDIA_DIR: /media
+    volumes:
+      - ../backup:/scripts:ro
+      - ${BACKUP_DIR:-./backups}:/backups
+      # The database image has an empty /media of its own. Without nocopy, Docker could give the
+      # still empty volume that folder's owner, and the API could no longer save uploads.
+      - {type: volume, source: media, target: /media, read_only: true, volume: {nocopy: true}}
+    entrypoint: ["bash", "-c", "while true; do bash /scripts/backup.sh || echo BACKUP FAILED >&2; sleep 86400; done"]
+    healthcheck:
+      # Unhealthy when the newest database backup is more than 26 hours old.
+      test: ["CMD-SHELL", "find /backups -name 'db-*.enc' -mmin -1560 | grep -q ."]
+      interval: 60s
+      start_period: 120s
+      start_interval: 5s
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+volumes:
+  pgdata:
+  media:
+  caddy:

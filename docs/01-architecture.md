@@ -68,7 +68,7 @@ those; they do not write another app's tables. An import-linter contract enforce
 |---|---|
 | 5. Reporting | analytics |
 | 4. Operations | housekeeping, maintenance, invoicing, notifications |
-| 3. Booking | reservations, payments |
+| 3. Booking | reservations, website, payments |
 | 2. Domain | availability, pricing, taxation, services, guests, rooms |
 | 1. Foundation | core, audit, accounts, hotels, localization |
 
@@ -105,7 +105,9 @@ day do not collide. No application bug can get two active claims on one room pas
 
 Guests book a **category**. The room number is provisional until check-in, or until staff pin it.
 Step 4 means early provisional assignment never makes a sellable stay look unavailable.
-Checked-in and pinned allocations never move.
+Checked-in and pinned allocations never move, and neither does a stay arriving today or earlier,
+because the guest may already be in the room; staff reassign those by hand. Repacking is therefore
+best effort around the stays that are fixed.
 
 **Holds** expire after a configurable time (default 15 minutes). Offline methods get their own
 deadline (for example, a Multibanco reference or a bank transfer measured in days). When a hold
@@ -151,17 +153,17 @@ Cancelling a reservation releases only its own allocation, so a maintenance bloc
 
 | Area | Design |
 |---|---|
-| Passwords | Argon2id, minimum length 12 for staff, breached-password check |
+| Passwords | Argon2id, minimum length 12 for staff, common-password list |
 | Tokens | Access token 10 minutes; rotating refresh token with reuse detection; both `httpOnly`, `Secure`, `SameSite=Lax`; CSRF token on unsafe methods |
-| Sessions | Each refresh-token family is a revocable session, listed in the user's profile |
-| 2FA (proposed addition) | TOTP, mandatory for administrator, owner, manager and accountant |
+| Sessions | Each sign-in is a revocable session with a single-use refresh token, listed in the user's profile |
+| 2FA | TOTP, mandatory for anyone who can manage accounts, roles, hotel or finance settings, payment providers or refunds (by default: administrator, owner, manager, accountant) |
 | Guests | No account needed. "Manage booking" sends a signed, expiring link to the booking email |
 | Rate limits | Redis-backed, per IP and per account, strict on login, quote, hold and booking-link requests |
 | Sensitive data | ID document numbers and provider secrets encrypted at application level (AES-GCM, rotatable keys), with an HMAC blind index for exact search |
 | Documents | Private bucket, short-lived signed URLs, every access audited |
 | Audit | Append-only table; a trigger blocks `UPDATE` and `DELETE` |
 | Card data | Hosted fields or redirect only. Card numbers never reach our servers |
-| Backups | Continuous WAL archiving plus nightly dump, encrypted, off-site, with a scheduled restore test |
+| Backups | Nightly encrypted dump with a restore drill ([operations](11-operations.md)). Continuous WAL archiving and automatic off-site copies are not set up |
 
 ## 1.7 Cross-cutting rules
 
@@ -169,4 +171,4 @@ Cancelling a reservation releases only its own allocation, so a maintenance bloc
 - **Time:** timestamps in UTC. Stay dates are plain dates in the hotel's timezone.
 - **Future multi-hotel:** every business table carries `hotel_id` and every query is scoped by it. Version 1 creates one hotel and has no hotel switcher.
 - **Side effects:** events are written to an outbox table in the same transaction as the change, then delivered by Celery. A rolled-back booking never sends an email.
-- **Analytics:** reads from transactional tables and a `stay_night` fact table. No separate warehouse in version 1.
+- **Analytics:** reads the transactional tables directly. No fact table or separate warehouse in version 1.

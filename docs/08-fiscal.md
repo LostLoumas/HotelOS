@@ -20,8 +20,11 @@ class FiscalProvider(Protocol):
     def export_saft(self, period: DateRange) -> bytes: ...
 ```
 
-Adapters: `fake` (development, documents watermarked as invalid), `manual` (staff issue the invoice
-in the certified tool and record its number), then one real provider per country.
+Adapters: `fake` (development only, documents marked as invalid) and `manual` (staff issue the invoice
+in the certified tool and record its number) are built. One real provider per country is still to be
+chosen and built; until then SAF-T export answers `saft_not_supported`.
+
+With `manual`, a document stays in Draft until its number is recorded, or it is discarded.
 
 ## 8.3 Issue flow
 

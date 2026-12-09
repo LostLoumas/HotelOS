@@ -1,0 +1,23 @@
+{
+  "roles": {
+    "receptionist": "Recepcionista",
+    "manager": "Director"
+  },
+  "users": {
+    "active": "Activo"
+  },
+  "overview": {
+    "statusLive": "Activo"
+  },
+  "f": {
+    "is_active": "Activo"
+  },
+  "resource": {
+    "actions": "Acções"
+  },
+  "site": {
+    "flow": {
+      "phone": "Telemóvel"
+    }
+  }
+}
